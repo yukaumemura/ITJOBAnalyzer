@@ -199,7 +199,8 @@ export const fields={
   from:['入校年月','month'],to:['修了・退校年月','month'],
   school:['職業訓練校名'],course:['訓練科・コース名'],
   status:['受講状況',['受講予定','受講中','修了','中途退校','中止']],
-  skills:['習得スキル','textarea',0,1000],result:['訓練内容・成果','textarea',0,1000]
+  skills:['習得スキル','textarea',0,1000],
+  content:['訓練内容','textarea',0,1000],result:['成果','textarea',0,1000]
  },
  careers:{
   from:['入社年月','month'],to:['退社年月','month'],company:['会社名'],role:['職種・業務'],
@@ -361,7 +362,7 @@ export function trainingSchoolFromCourse(course){
  return {
    school:course.org||'',course:course.name,from:course.start.slice(0,7),
    to:['修了','中途退校','中止'].includes(course.status)?(course.end||'').slice(0,7):'',
-   status:course.status,skills:course.skills||'',result:course.result||''
+   status:course.status,skills:course.skills||'',content:'',result:course.result||''
  }
 }
 export function trainingPeriodError({from,to}){

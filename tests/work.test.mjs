@@ -4692,7 +4692,7 @@ test('職業訓練校の通学歴を独立して保存し、既存の学歴・�
  const course={org:'試作 <情報> 訓練校',name:'開発実習',start:'2020-04-12',end:'2020-10-22',status:'修了',skills:'Python、SQL',result:'設計課題'}
  const log=await call(ownDesk,'training','',course)
  const record=trainingSchoolFromCourse(log.engineer.courses.find(c=>c.name===course.name))
- assert.deepEqual(record,{school:course.org,course:course.name,from:'2020-04',to:'2020-10',status:'修了',skills:course.skills,result:course.result})
+ assert.deepEqual(record,{school:course.org,course:course.name,from:'2020-04',to:'2020-10',status:'修了',skills:course.skills,content:'',result:course.result})
  const other={...record,school:'架空職業能力開発校',from:'2026-10',to:'',status:'受講中',result:'設計\n検証'}
  const schools=[{school:'テスト高校',outYear:'2019',outMonth:'3'}]
  const career={company:'架空会社',role:'運用',from:'2021-02',environment:'【OS】Linux'}
@@ -4723,6 +4723,28 @@ test('職業訓練校の通学歴を独立して保存し、既存の学歴・�
  assert.deepEqual(removed.engineer.courses,log.engineer.courses)
 })
 
+test('通学歴の7番は訓練内容、8番は成果。旧欄の文章を残し、個別に更新できる',async t=>{
+ const call=trial(t)
+ await call(ownDesk)
+ const save=record=>call(ownDesk,'engineerSection','education',{schools:[],trainingSchools:[record]})
+ const old={school:'架空訓練校',result:'旧欄の実習内容\n成果物'}
+ const saved=await save(old)
+ const table=engineerPage('education',saved).split('<table class="eg-training-sheet"')[1].split('</table>')[0]
+ const rows=table.split('<tr><td>')
+ assert.equal(rows.length,9)
+ assert.match(rows[7],/^7<\/td><th[^>]*>訓練内容<\/th>.*<textarea [^>]*name="trainingSchools-0-content"[^>]*><\/textarea>/s)
+ assert.match(rows[8],/^8<\/td><th[^>]*>成果<\/th>.*<textarea [^>]*name="trainingSchools-0-result"[^>]*>旧欄の実習内容\n成果物<\/textarea>/s)
+ const content='画面設計\nWeb開発演習'
+ await save({...old,content})
+ const [record]=(await call(ownDesk)).engineer.education.trainingSchools
+ assert.equal(record.content,content)
+ assert.equal(record.result,old.result)
+ await save({...record,result:'在庫管理アプリ'})
+ const [edited]=(await call(ownDesk)).engineer.education.trainingSchools
+ assert.equal(edited.content,content)
+ assert.equal(edited.result,'在庫管理アプリ')
+})
+
 test('通学歴は期間・状況・文字数を検証し、最大50校、空行除外、旧画面からの更新にも対応',async t=>{
  const call=trial(t)
  await call(ownDesk)
@@ -4733,7 +4755,7 @@ test('通学歴は期間・状況・文字数を検証し、最大50校、空行
  const page=engineerPage('education',w)
  assert.match(page,/data-eg="newTrainingSchool" disabled/)
  assert.equal((page.match(/data-eg="copyTrainingSchool"[^>]*disabled/g)||[]).length,50)
- for(const change of [{from:'2021-10'},{to:'2021-13'},{from:'2021-00'},{from:'20-01'},{school:'  '},{status:'不明'},{course:'X'.repeat(151)},{result:'実'.repeat(1001)},{skills:[]}])
+ for(const change of [{from:'2021-10'},{to:'2021-13'},{from:'2021-00'},{from:'20-01'},{school:'  '},{status:'不明'},{course:'X'.repeat(151)},{content:'訓'.repeat(1001)},{result:'実'.repeat(1001)},{skills:[]}])
    await save([{...base,...change}],400)
  for(const invalid of [[null],{},null,[...list,base]])await save(invalid,400)
  assert.deepEqual((await call(ownDesk)).engineer.education.trainingSchools,w.engineer.education.trainingSchools)
