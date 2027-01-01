@@ -324,6 +324,7 @@ function careerBar(item,index){
    <div class="eg-employer-actions">
      <button type="button" data-eg="removeCareer" class="eg-btn eg-danger" aria-label="${index+1}社目の職歴を削除">${I('minus',16)}この職歴を削除</button>
      <button type="button" data-eg="addEmployer" class="eg-btn">${I('plus',16)}1社追加</button>
+     <button type="button" data-eg="copyCareer" class="eg-btn">${I('copy',16)}この職歴を複製</button>
    </div>
  </div>`
 }
@@ -363,7 +364,13 @@ function historySheet(kind,item,index){
 function historyList(kind,items){
  const {title,action,add,limit,note}=entryTables[kind]
  const career=kind==='careers',slots=Math.max(1,items.length),used=items.filter(segmentStarted).length
- const tools=`<span role="status" data-trip-count="${kind}">${career?careerCount(slots,used):used+' / '+limit+' 件'}</span>
+ const count=`<span role="status" data-trip-count="${kind}">${career?careerCount(slots,used):used+' / '+limit+' 件'}</span>`
+ const tools=`${career?`<div class="eg-career-order">${count}
+     <div class="eg-tools eg-career-sort" role="group" aria-label="入社年月で並べ替え">
+       <button type="button" class="eg-btn" data-eg="sortCareersDesc">新しい順に並替</button>
+       <button type="button" class="eg-btn" data-eg="sortCareersAsc">古い順に並替</button>
+     </div>
+   </div>`:count}
    <div class="eg-tools" role="group" aria-label="${title}の編集">
      <button type="button" class="eg-btn eg-danger" data-eg="deleteRows" data-id="${kind}" disabled>${career?'選択を削除':'削除'}</button>
      ${career?`<span class="input-group eg-qty-box"><select class="form-select eg-career-quantity" data-career-quantity aria-label="追加する社数"${slots>=limit?' disabled':''}>${careerQuantity(limit-slots)}</select></span>`:''}
@@ -658,6 +665,9 @@ export function engineerPage(tab,w,plans,draft){
  return `<${tag} data-section="${tab}" ${draft?'data-dirty="yes"':''} class="eg${editable?' eg-edit':''}" autocomplete="off">${caption(...heading,editable)}${['vehicles','vehicleRegister','vehicleInbox'].includes(tab)?shortcuts(w):''}${body}
  ${editable?'<div class="eg-foot"><div role="alert" class="pt-error"></div><button type="submit" class="eg-btn eg-primary">変更を保存</button></div>':''}</${tag}>`
 }
+const segmentInputs=row=>Array.from(row.querySelectorAll('input[name],select[name],textarea[name]'))
+const inputKey=el=>el.name.split('-').pop()
+const inputValues=controls=>Object.fromEntries(controls.map(el=>[inputKey(el),el.value]))
 // Blank input rows are UI only. Preserve 0 yen and keep validation on partially filled rows.
 function readSegments(form,kind,refresh=false,keepBlanks=false){
  const items=[]
@@ -666,9 +676,9 @@ function readSegments(form,kind,refresh=false,keepBlanks=false){
  const amounts=refresh&&selector?form.querySelectorAll(selector):null
  const rows=form.querySelectorAll(`[data-segment="${kind}"]`)
  rows.forEach((row,i)=>{
-   const controls=Array.from(row.querySelectorAll('input[name],select[name],textarea[name]'))
-   const key=el=>el.name.split('-').pop()
-   const item=Object.fromEntries(controls.map(el=>[key(el),el.value]))
+   const controls=segmentInputs(row)
+   const key=inputKey
+   const item=inputValues(controls)
    if(kind==='schools'){
      Object.assign(item,graduationParts(controls.find(el=>key(el)==='outDate')))
      delete item.outDate
@@ -975,7 +985,8 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
    const quantity=view.querySelector('[data-career-quantity]')
    quantity.innerHTML=careerQuantity(available)
    quantity.disabled=!available
-   for(const button of view.querySelectorAll('[data-eg="addEmployer"],[data-eg="newCareer"]'))button.disabled=!available
+   for(const button of view.querySelectorAll('[data-eg="addEmployer"],[data-eg="newCareer"],[data-eg="copyCareer"]'))button.disabled=!available
+   for(const button of view.querySelectorAll('.eg-career-sort button'))button.disabled=slots<2
  }
  if(tab==='education')syncEmployerTools()
  function removeEmployers(targets){
@@ -991,11 +1002,53 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
      apply()
    }
  }
+ function renumberSegments(kind,rows,index=0){
+   for(let i=index;i<rows.length;i++){
+     const row=rows[i],label=segmentName(kind,i)
+     if(historyKind(kind))row.querySelector('table').setAttribute('aria-label',label)
+     else row.querySelector('.eg-row-select span').textContent=i+1
+     row.querySelector('[data-pick-row]').setAttribute('aria-label',label+'を選択')
+     if(kind==='careers'){
+       row.querySelector('[data-employer-number]').textContent=(i+1)+'社目'
+       row.querySelector('[data-eg="removeCareer"]').setAttribute('aria-label',(i+1)+'社目の職歴を削除')
+     }
+     for(const el of segmentInputs(row)){
+       const key=inputKey(el)
+       el.name=`${kind}-${i}-${key}`
+       const title=kind==='schools'&&key==='outDate'?'卒業年月':fields[kind][key][0]
+       el.setAttribute('aria-label',label+'の'+title)
+       if(historyKind(kind)&&el.nextElementSibling?.matches('.eg-month-open'))el.nextElementSibling.setAttribute('aria-label',label+'の'+title+'を選択')
+       if((kind==='interviewLegs'||kind==='routes')&&key==='to'){
+         row.querySelector(`[data-eg="searchEndpoint"][data-id="${key}"]`).setAttribute('aria-label',label+'の'+fields[kind][key][0]+'を検索')
+       }
+     }
+   }
+ }
+ function copyCareer(row){
+   // Record IDs live on the sheet, never on the editable controls.
+   const clonedItem=inputValues(segmentInputs(row))
+   segment('careers',null,[clonedItem])
+ }
+ function sortCareers(descending){
+   const box=view.querySelector('[data-segments="careers"]')
+   // Move the original sheets to preserve partial dates, checkboxes and the active skill target.
+   const entries=readSegments(view,'careers',false,true).map(({from},i)=>({from,row:box.children[i]}))
+   entries.sort((a,b)=>{
+     if(!a.from||!b.from)return Number(!a.from)-Number(!b.from)
+     return descending?b.from.localeCompare(a.from):a.from.localeCompare(b.from)
+   })
+   box.replaceChildren(...entries.map(entry=>entry.row))
+   renumberSegments('careers',box.children)
+   careerPicker.refresh()
+   dirty()
+   toast(`入社年月（${descending?'新しい順':'古い順'}）に並び替えました。`)
+ }
  function segment(kind,removed,copied,amount=1){
    const box=view.querySelector(`[data-segments="${kind}"]`)
    const {action}=entryTables[kind],limit=entryLimit(kind)
    const button=view.querySelector(`[data-eg="${action}"]`)
    const rows=box.rows??box.children
+   const replaceRoute=kind==='routes'&&copied
    let focus
    if(removed){
      const targets=Array.isArray(removed)?removed:[removed]
@@ -1005,26 +1058,7 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
      const index=targets[0].sectionRowIndex??Array.from(rows).indexOf(targets[0])
      if(kind==='stops')releaseTransfers(targets)
      for(const row of targets)row.remove()
-     for(let i=index;i<rows.length;i++){
-       const row=rows[i],label=segmentName(kind,i)
-       if(historyKind(kind))row.querySelector('table').setAttribute('aria-label',label)
-       else row.querySelector('.eg-row-select span').textContent=i+1
-       row.querySelector('[data-pick-row]').setAttribute('aria-label',label+'を選択')
-       if(kind==='careers'){
-         row.querySelector('[data-employer-number]').textContent=(i+1)+'社目'
-         row.querySelector('[data-eg="removeCareer"]').setAttribute('aria-label',(i+1)+'社目の職歴を削除')
-       }
-       for(const el of row.querySelectorAll('input[name],select[name],textarea[name]')){
-         const key=el.name.split('-').pop()
-         el.name=`${kind}-${i}-${key}`
-         const title=kind==='schools'&&key==='outDate'?'卒業年月':fields[kind][key][0]
-         el.setAttribute('aria-label',label+'の'+title)
-         if(historyKind(kind)&&el.nextElementSibling?.matches('.eg-month-open'))el.nextElementSibling.setAttribute('aria-label',label+'の'+title+'を選択')
-         if((kind==='interviewLegs'||kind==='routes')&&key==='to'){
-           row.querySelector(`[data-eg="searchEndpoint"][data-id="${key}"]`).setAttribute('aria-label',label+'の'+fields[kind][key][0]+'を検索')
-         }
-       }
-     }
+     renumberSegments(kind,rows,index)
      view.querySelector(`[data-eg="deleteRows"][data-id="${kind}"]`).disabled=kind!=='careers'||!box.querySelector('[data-pick-row]:checked')
      if(!rows.length){
        box.insertAdjacentHTML('beforeend',entryRow(kind,{},0))
@@ -1032,17 +1066,21 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
      }else focus=rows[Math.min(index,rows.length-1)].querySelector('[data-pick-row]')
    }else{
      // An existing route is replaced only after confirmation.
-     if(copied)box.replaceChildren()
+     if(replaceRoute)box.replaceChildren()
      if(rows.length>=limit)return toast('登録できるのは'+limit+'件までです。')
      const start=rows.length
      const last=['routes','interviewLegs'].includes(kind)&&box.lastElementChild?.querySelector('[name$="-to"]')?.value
      const additions=copied||Array.from({length:Math.min(limit-start,Math.max(1,amount))},()=>({}))
-     box.insertAdjacentHTML('beforeend',additions.map((r,i)=>entryRow(kind,r,start+i,copied&&i<(p[kind]?.length||0)?i:null)).join(''))
+     box.insertAdjacentHTML('beforeend',additions.map((r,i)=>entryRow(kind,r,start+i,replaceRoute&&i<(p[kind]?.length||0)?i:null)).join(''))
      if(last){
        box.lastElementChild.dataset.suggestedFrom=last
        box.lastElementChild.querySelector('[name$="-from"]').value=last
      }
-     if(!copied)focus=rows[start].querySelector(last?'[name$="-to"]':'input[name],select[name],textarea[name]')
+     if(kind==='careers'&&copied){
+       // Keep free text exactly as typed, including unsaved environment edits.
+       for(const el of segmentInputs(rows[start]))el.value=copied[0][inputKey(el)]
+     }
+     if(!replaceRoute)focus=rows[start].querySelector(last?'[name$="-to"]':'input[name],select[name],textarea[name]')
    }
    button.disabled=rows.length>=limit
    if(kind==='careers'){
@@ -1051,17 +1089,17 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
    }
    sheets[kind]?.sync()
    dirty()
-   if(copied)return
+   if(replaceRoute)return
    focus.focus({preventScroll:true})
    if(kind==='careers'){
      focus.closest('[data-segment]').scrollIntoView({block:'start',inline:'nearest'})
-     if(!removed)toast('職務経歴を'+amount+'社分追加しました。')
+     if(copied)toast('職務経歴を1社複製しました。')
+     else if(!removed)toast('職務経歴を'+amount+'社分追加しました。')
    }else focus.scrollIntoView({block:'nearest',inline:'nearest'})
  }
  function insertCareerExample(){
    const box=view.querySelector('[data-segments="careers"]')
    const rows=Array.from(box.children)
-   const inputs=row=>Array.from(row.querySelectorAll('input[name],select[name],textarea[name]'))
    const current=rows.find(row=>row.querySelector('[name$="-company"]').value===careerExample.company)
    if(current){
      current.scrollIntoView({block:'center'})
@@ -1069,7 +1107,7 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
    }
    // Do not reuse stored rows, partial month inputs, or rows marked for deletion.
    let row=rows.find(row=>!row.dataset.careerId&&!row.querySelector('[data-pick-row]').checked&&
-     inputs(row).every(el=>!el.value&&el.validity.valid))
+     segmentInputs(row).every(el=>!el.value&&el.validity.valid))
    if(!row){
      if(rows.length>=entryLimit('careers'))return toast('職務経歴は50件まで登録できます。')
      segment('careers')
@@ -1077,7 +1115,7 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
    }
    const example=splitCareer(careerExample)
    example.environment=orderedEnvironment(example.environment)
-   for(const el of inputs(row))el.value=example[el.name.split('-').pop()]
+   for(const el of segmentInputs(row))el.value=example[inputKey(el)]
    careerPicker.refresh()
    dirty()
    row.querySelector('[name$="-company"]').focus({preventScroll:true})
@@ -1284,6 +1322,9 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
     case 'newSchool':return segment('schools')
     case 'newCareer':return segment('careers',null,null,Number(view.querySelector('[data-career-quantity]').value))
     case 'addEmployer':return segment('careers')
+    case 'copyCareer':return copyCareer(target.closest('[data-segment]'))
+    case 'sortCareersDesc':return sortCareers(true)
+    case 'sortCareersAsc':return sortCareers(false)
     case 'removeCareer':return removeEmployers([target.closest('[data-segment]')])
     case 'careerExample':return insertCareerExample()
     case 'careerSkills':return careerPicker.open()

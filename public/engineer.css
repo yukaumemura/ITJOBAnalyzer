@@ -1131,6 +1131,11 @@ dialog.eg-stop-dialog[open]:has(.eg-destinations){height:min(805px,94dvh)}
 /* The entry count includes unsaved sheets, even before typing. */
 .eg-history-card:has([data-eg=careerSkills]) .eg-cap{grid-template-columns:1fr auto 1fr}
 .eg-history-card [data-trip-count="careers"]{font-size:.9rem;line-height:1.6;text-wrap:balance}
+.eg-career-order{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.eg .eg-career-order .eg-career-sort{gap:0;flex-wrap:nowrap;max-width:100%}
+.eg .eg-career-sort .eg-btn{min-height:36px;padding:6px 12px;font-size:.875rem;color:#076d68;border-color:#aacfc9;border-radius:8px 0 0 8px}
+.eg .eg-career-sort .eg-btn+.eg-btn{border-radius:0 8px 8px 0;margin-inline-start:-1px}
+.eg .eg-career-sort .eg-btn:disabled{cursor:default;opacity:1;background:#f6f9f9;color:#687b80;border-color:#dae3e5}
 .eg .eg-tools .eg-qty-box{flex:0 0 auto;width:5rem}
 .eg .eg-qty-box .eg-career-quantity{appearance:auto;flex:1;width:100%;min-width:4.6rem;min-height:42px;padding:6px 8px;background:white;color:var(--ink);border:1px solid #b8d0ce;border-radius:8px;cursor:pointer;font-weight:600;font-size:.94rem}
 .eg .eg-career-quantity:disabled{cursor:default;color:#637775;background:#f2f6f7}
@@ -1139,21 +1144,21 @@ dialog.eg-stop-dialog[open]:has(.eg-destinations){height:min(805px,94dvh)}
 .eg .eg-employer-bar h3{display:flex;align-items:center;gap:9px;min-width:0;flex:1;color:#06665f}
 .eg .eg-employer-bar h3 svg,.eg [data-employer-number]{flex:none}
 .eg [data-employer-name]{min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border-left:1px solid #b1d1ce;padding-left:12px;color:var(--ink);font-weight:550;font-size:1rem}
-.eg .eg-employer-actions{display:flex;align-items:center;gap:8px}
+.eg .eg-employer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .eg .eg-employer-actions .eg-btn{min-height:36px;font-size:.88rem;padding:7px 11px}
-.eg .eg-employer-actions [data-eg=addEmployer],.eg .eg-career-more{color:#06746e;border-color:#98c7bf}
+.eg .eg-employer-actions :is([data-eg=addEmployer],[data-eg=copyCareer]),.eg .eg-career-more{color:#06746e;border-color:#98c7bf}
 .eg .eg-career-more{border-style:dashed;min-height:46px;font-size:1rem}
 .eg .eg-career-example{margin-bottom:0}
 .eg-removal-list{overflow-wrap:anywhere;max-height:40vh;overflow:auto;line-height:1.9}
 @container employee (max-width:76rem){
  .eg-history-card:has([data-eg=careerSkills]) .eg-cap{grid-template-columns:auto minmax(0,1fr)}
  .eg-history-card:has([data-eg=careerSkills]) h2{grid-column:1/-1;justify-self:center}
- .eg-history-card:has([data-eg=careerSkills]) [data-trip-count]{grid-row:2}
- .eg-history-card:has([data-eg=careerSkills]) .eg-tools{grid-column:2;grid-row:2}
+ .eg-career-order{grid-row:2}
+ .eg-history-card:has([data-eg=careerSkills]) .eg-cap>.eg-tools{grid-column:2;grid-row:2}
 }
 @container employee (max-width:56rem){
- .eg-history-card:has([data-eg=careerSkills]) .eg-tools{grid-column:1/-1;grid-row:3;justify-self:stretch;justify-content:center}
- .eg-history-card:has([data-eg=careerSkills]) [data-trip-count]{grid-column:1/-1;justify-self:center}
+ .eg-history-card:has([data-eg=careerSkills]) .eg-cap>.eg-tools{grid-column:1/-1;grid-row:3;justify-self:stretch;justify-content:center}
+ .eg-career-order{grid-column:1/-1;flex-flow:row wrap;justify-content:space-between;align-items:center;gap:8px}
  .eg-history-card .eg-tools:has([data-eg=careerSkills]) .eg-btn{padding:8px;font-size:.88rem}
 }
 @container employee (max-width:37rem){
@@ -1161,7 +1166,10 @@ dialog.eg-stop-dialog[open]:has(.eg-destinations){height:min(805px,94dvh)}
  .eg .eg-employer-bar h3{flex-basis:100%}
  .eg .eg-employer-actions{flex-basis:100%}
  .eg .eg-employer-actions .eg-btn{flex:1 0 auto;min-height:42px;padding:7px}
- .eg-history-card:has([data-eg=careerSkills]) .eg-tools{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px}
+ .eg-career-order{justify-content:center}
+ .eg .eg-career-order .eg-career-sort{width:100%}
+ .eg .eg-career-sort .eg-btn{flex:1;min-height:42px;padding-inline:4px}
+ .eg-history-card:has([data-eg=careerSkills]) .eg-cap>.eg-tools{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px}
  .eg-history-card .eg-tools:has([data-eg=careerSkills]) .eg-btn{padding-inline:5px;font-size:.83rem}
  .eg .eg-tools .eg-qty-box{width:4.2rem}
  .eg .eg-qty-box .eg-career-quantity{min-width:3.5rem;padding-inline:2px}

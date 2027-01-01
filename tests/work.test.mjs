@@ -4214,3 +4214,120 @@ test('職務経歴の複数社の一括追加と個別・複数削除で残る�
  assert.match(max,/data-career-quantity aria-label="追加する社数" disabled/)
  assert.match(max,/data-eg="newCareer" disabled/)
 })
+
+// Exercise the same click handlers and named form controls as the education page.
+function careerEditor(t,items){
+ const button=()=>({setAttribute(key,value){this[key]=value}})
+ const messages=[],picker={parentElement:{},replaceChildren(...options){this.options=options}}
+ const rows=[],added=[]
+ const box={children:rows,get childElementCount(){return rows.length},
+   replaceChildren(...next){rows.splice(0,rows.length,...next)},
+   insertAdjacentHTML(where,html){
+     assert.equal(where,'beforeend')
+     added.push(html)
+     rows.push(sheet({id:html.match(/data-career-id="([^"]+)"/)?.[1]},rows.length))
+   }}
+ function sheet(item,i){
+   const nodes={'[data-employer-number]':{textContent:(i+1)+'社目'},'[data-employer-name]':{},
+     '[data-eg="removeCareer"]':button(),'[data-eg="copyCareer"]':button(),'[data-pick-row]':button(),table:button()}
+   const controls=Object.keys(profileFields.careers).map(key=>({
+     ...button(),name:`careers-${i}-${key}`,value:item[key]??'',closest:()=>row,focus(){row.focused=true}
+   }))
+   const row={dataset:{careerId:item.id},nodes,controls,querySelectorAll:()=>controls,
+     querySelector:s=>s==='[name$="-company"]'?controls[2]:nodes[s]??controls[0],
+     scrollIntoView(){this.scrolled=true}}
+   return row
+ }
+ rows.push(...items.map(sheet))
+ const nodes={'[data-segments="careers"]':box,'[data-skill-target]':picker,'[data-career-quantity]':{},
+   '[data-eg="newCareer"]':button(),'[data-trip-count="careers"]':{},'[data-trip-count="schools"]':{}}
+ const form={dataset:{section:'education'},matches:s=>s==='form',addEventListener(){},
+   elements:{namedItem:k=>({value:k==='judge'?'手動設定':'就業中'})},
+   querySelector:s=>nodes[s],querySelectorAll:s=>s==='[data-segment="careers"]'?rows:
+     s.includes('[data-eg="copyCareer"]')?rows.map(r=>r.nodes['[data-eg="copyCareer"]']):[]}
+ const root={querySelector:()=>form}
+ const previous={CSS:globalThis.CSS,Option:globalThis.Option}
+ globalThis.CSS={supports:()=>true}
+ globalThis.Option=class{constructor(text){this.text=text}}
+ t.after(()=>{
+   for(const [key,value] of Object.entries(previous)){
+     if(value===undefined)delete globalThis[key]
+     else globalThis[key]=value
+   }
+ })
+ bindEngineer({root,tab:'education',w:{engineer:{careers:items}},toast:s=>messages.push(s)})
+ const click=(eg,index=0)=>{
+   const target={dataset:{eg},closest:s=>s==='[data-segment]'?rows[index]:target}
+   form.onclick({target})
+ }
+ return {form,rows,picker,added,click,messages}
+}
+
+test('この職歴を複製は編集中の1社を末尾に追加し保存時に別のIDを発行する',async t=>{
+ const call=trial(t)
+ const save=async careers=>(await call(ownDesk,'engineerSection','education',{schools:[],careers})).engineer.careers
+ const items=await save([{company:'甲社',role:'開発',from:'2021-03',to:'2022-10',environment:'Linux',detail:'設計',workMode:'出社'},
+   {company:'乙社',role:'保守',from:'2024-04'}])
+ const page=engineerPage('education',await call(ownDesk))
+ assert.equal((page.match(/data-eg="copyCareer"/g)||[]).length,2)
+ assert.match(page,/data-eg="sortCareersDesc"[^>]*>新しい順に並替/)
+ assert.match(page,/data-eg="sortCareersAsc"[^>]*>古い順に並替/)
+ const {rows,added,click,form,messages}=careerEditor(t,items)
+ const source=rows[0]
+ source.controls.find(el=>el.name.endsWith('-company')).value='甲社（編集）'
+ source.controls.find(el=>el.name.endsWith('-environment')).value='【OS】Linux\n【言語・スクリプト】Python'
+ click('copyCareer',0)
+ assert.equal(rows.length,3)
+ assert.equal(rows[0],source)
+ assert.equal(rows[1].dataset.careerId,items[1].id)
+ assert.doesNotMatch(added[0],/data-career-id=/)
+ assert.match(added[0],/name="careers-2-company" value="甲社（編集）"/)
+ assert.match(added[0],/name="careers-2-environment"[^>]*>【OS】Linux/)
+ assert.deepEqual(rows[2].controls.map(e=>e.value),source.controls.map(e=>e.value))
+ assert.ok(rows[2].focused&&rows[2].scrolled)
+ assert.equal(form.dataset.dirty,'yes')
+ assert.equal(messages.at(-1),'職務経歴を1社複製しました。')
+ const values=rows.map(row=>Object.fromEntries(row.controls.map(e=>[e.name.split('-').pop(),e.value])))
+ const saved=await save(values.map((item,i)=>({...item,id:rows[i].dataset.careerId})))
+ assert.equal(saved[0].id,items[0].id)
+ assert.ok(saved[2].id)
+ assert.equal(new Set(saved.map(c=>c.id)).size,3)
+ assert.deepEqual(saved[2],{...saved[0],id:saved[2].id})
+})
+test('入社年月の新しい順と古い順で未入力は末尾、同月は安定、番号・ID・反映先を維持',t=>{
+ const {rows,click,form,picker,messages}=careerEditor(t,[
+   {company:'入力中'}, {id:'A',company:'甲社',from:'2016-06'}, {id:'B',company:'乙社',from:'2020-09'},
+   {},{id:'C',company:'丙社',from:'2020-09'},{company:'未保存',from:'2020-01'}])
+ const initial=[...rows]
+ initial[1].controls[0].value='2020-10'
+ initial[4].nodes['[data-pick-row]'].checked=true
+ function checkOrder(action,order,direction){
+   delete form.dataset.dirty
+   click(action)
+   assert.equal(form.dataset.dirty,'yes')
+   assert.equal(messages.at(-1),'入社年月（'+direction+'）に並び替えました。')
+   assert.deepEqual(rows.map(row=>row.dataset.careerId),order.map(i=>initial[i].dataset.careerId))
+   for(const [i,original] of order.entries()){
+     const {nodes,controls}=rows[i]
+     assert.equal(rows[i],initial[original])
+     assert.equal(nodes['[data-employer-number]'].textContent,(i+1)+'社目')
+     assert.equal(nodes.table['aria-label'],'職務経歴 '+(i+1))
+     assert.deepEqual(controls.map(e=>e.name),Object.keys(profileFields.careers).map(k=>'careers-'+i+'-'+k))
+     assert.equal(controls[2]['aria-label'],'職務経歴 '+(i+1)+'の会社名')
+     assert.ok(picker.options[i].text.includes(controls[2].value))
+   }
+   assert.ok(rows[order.indexOf(4)].nodes['[data-pick-row]'].checked)
+ }
+ checkOrder('sortCareersDesc',[1,2,4,5,0,3],'新しい順')
+ checkOrder('sortCareersAsc',[5,2,4,1,0,3],'古い順')
+ assert.equal(rows[3].controls[0].value,'2020-10')
+})
+test('50社に達すると全社の複製ボタンが無効になり、上限を超えて増えない',t=>{
+ const {rows,click}=careerEditor(t,Array.from({length:49},()=>({company:'テスト'})))
+ const disabled=row=>row.nodes['[data-eg="copyCareer"]'].disabled
+ assert.ok(rows.every(row=>!disabled(row)))
+ click('copyCareer')
+ assert.ok(rows.every(disabled))
+ click('copyCareer')
+ assert.equal(rows.length,50)
+})
