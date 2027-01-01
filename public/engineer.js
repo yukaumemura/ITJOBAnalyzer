@@ -22,7 +22,7 @@ import {states,certificates} from './development-model.js'
 import {lookupLicense,licenseId,matching} from './license-catalog.js'
 import {licenseFields,bindLicenses,licenseNote} from './license-fields.js'
 import {licenseState,norm} from './work-model.js'
-import {fields,careerExample,careerDetails,splitCareer,transportOperator,buildingDetails,isHouse,contactFullName,sharedPhones,samePhoneText,addressDigits,addressPartValues,streetFromParts,addressLineLimit,profileSections,ageOn,totals,legFare,commuteCost,interviewCost,interviewLegForEntry,asCommute,employed,schoolRows,legacyHomeFields,contactRows,skillGroups,licenseGroups,levels,completeness} from './engineer-model.js'
+import {fields,careerExample,careerDetails,splitCareer,transportOperator,buildingDetails,isHouse,contactFullName,sharedPhones,samePhoneText,addressDigits,addressPartValues,streetFromParts,addressLineLimit,profileSections,overviewFields,birthText,ageOn,totals,legFare,commuteCost,interviewCost,interviewLegForEntry,asCommute,employed,schoolRows,legacyHomeFields,contactRows,skillGroups,licenseGroups,levels,completeness} from './engineer-model.js'
 
 const day=v=>h(v||'').replaceAll('-','/')
 const number=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2})
@@ -130,8 +130,39 @@ const headingMap={
  wishes:['希望条件・スカウト','案件探しに必要な条件を設定します。']
 }
 
-function overview(w,plans){
- const p=w.engineer,b=p.basic,c=p.contract
+function birthControl(value){
+ const text=birthText(value)
+ return `<label class="eg-line eg-birth"><span>生年月日</span><button type="button" data-birth-open aria-haspopup="dialog" aria-label="生年月日を選択" aria-describedby="eg-birth-value"><span id="eg-birth-value" data-birth-value>${h(text||'年月を選択')}</span>${I('calendar-days',19)}</button><input type="hidden" name="birth" aria-label="生年月日" value="${h(value||'')}"></label>`
+}
+function personalCard(w,draft){
+ const {basic:b,contract:c}=w.engineer
+ const identity=fixed('会員番号',w.planning.memberNumber)+fixed('会員種別','エンジニア会員（派遣元所属社員）')
+ const heading='エンジニアの基本情報'
+ const name=[b.family,b.given].filter(Boolean).join(' ')||b.display||w.me.name
+ if(!draft){
+   const info=grid(identity+fixed('氏名',name)+fixed('職種',b.role??w.person.role)+
+     fixed('生年月日',birthText(b.birth))+fixed('所属企業・雇用元',c.employer)+fixed('自社所属部署',c.department)+
+     fixed('派遣・常駐先企業',c.host)+fixed('契約終了日',day(c.end)))
+   const bottom=`<div class="eg-profile-actions">${commands('editOverview','基本情報を修正','','eg-primary')}</div>`
+   return card(heading,info+bottom,commands('editOverview','基本情報を編集'),'eg-personal')
+ }
+ const basic={...b,...draft},contract={...c,...draft}
+ const f=control('basic',basic),work=control('contract',contract)
+ const fields=grid(identity+f('family')+f('given')+f('display')+f('role')+birthControl(basic.birth)+
+   fixed('現在の年齢',ageText(basic.birth,w.today),'data-age')+overviewFields.contract.map(work).join(''))
+ return card(heading,`<form class="eg-edit eg-profile-edit" data-section="home" autocomplete="off">
+   ${hint('会員番号と会員種別は変更できません。更新内容は本人のマイページに保存されます。')}
+   ${fields}
+   <div class="pt-error" role="alert"></div>
+   <div class="eg-profile-actions">${commands('cancelOverview','キャンセル')}<button type="submit" class="eg-btn eg-primary">更新する</button></div>
+ </form>`, '<span class="eg-tag">編集中</span>','eg-personal')
+}
+function ageText(value,today){
+ const age=ageOn(value,today)
+ return age===''?'未登録':age+' 歳'
+}
+function overview(w,plans,draft){
+ const p=w.engineer,b=p.basic
  const data=completeness(p,w.licenses)
  const offers=w.planning.intros||[],pending=offers.filter(plans.needs).length
  const active=w.active+offers.filter(o=>o.status==='希望'&&!o.plan.result).length
@@ -142,12 +173,6 @@ function overview(w,plans){
  const notes=w.messages.filter(m=>m.to===w.me.key).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,3).map(m=>row(m.read?'check':'messages-square',m.title,day(m.at.slice(0,10)),commands('notice',m.read?'詳細':'未読',m.thread,m.read?'':'eg-quiet'))).join('')
  const progress=data.rows.map(([label,percent,key])=>commands('to',`<span>${label}</span><progress max="100" value="${percent}">${percent}%</progress><b>${percent}%</b>`,key,'eg-meter')).join('')
  const name=b.display||w.me.name
- const personal=card('エンジニアの基本情報',grid([
-   ['会員番号',w.planning.memberNumber],['会員種別','エンジニア会員（派遣元所属社員）'],
-   ['氏名',[b.family,b.given].filter(Boolean).join(' ')||name],['職種',w.person.role],
-   ['所属企業・雇用元',c.employer],['自社所属部署',c.department],['派遣・常駐先企業',c.host],
-   ['契約終了日',day(c.end)]
- ].map(([k,v])=>fixed(k,v)).join('')),jump('basic','基本情報を編集'))
  return `<div class="eg-welcome">おかえりなさい、${h(name)} さん</div>
  <section class="eg-status"><div><h2>現在の就業ステータス　${h(b.status||'未設定')}</h2><p>プロフィールと希望条件を更新し、今後の案件探しに備えましょう。</p></div>${jump('contract','就業情報を確認')}</section>
  ${tiles([['未回答オファー',pending,'件・要確認','pending'],['進行中の案件',active,'件','progress'],['今後の予定',upcoming.length,'件','calendar'],['プロフィール充実度',data.percent+'%','入力状況','completion']])}
@@ -156,7 +181,7 @@ function overview(w,plans){
   ${card('直近の予定',recent||blank('今後の予定はありません。'),jump('calendar','カレンダー'))}
   ${card('プロフィール登録状況',progress,jump('basic','確認する'),'eg-completion')}
   ${card('お知らせ',notes||blank('お知らせはありません。'),jump('inbox','すべて見る'))}
- </div>${personal}`
+ </div>${personalCard(w,draft)}`
 }
 function identityCard(w,kind,details){
  const photo=`<div class="eg-photo" data-eg-photo role="group" aria-label="顔写真登録・変更">${portraitButtons}</div>`
@@ -182,21 +207,20 @@ function employmentStatus(current){
  return `<fieldset class="eg-employment"><legend>${label}</legend><div>${choices}</div></fieldset>`
 }
 function birthAndGender(b,today){
- const age=ageOn(b.birth,today)
  const [label,options]=fields.basic.gender
  const choices=options.map(value=>`<label><input type="radio" name="gender" value="${value}"${value===b.gender?' checked':''}>${value}</label>`).join('')
  return `<div class="eg-grid eg-bio">
-   ${control('basic',b)('birth')}
+   ${birthControl(b.birth)}
    <div class="eg-line eg-gender" role="radiogroup" aria-labelledby="eg-gender-label">
      <span id="eg-gender-label">${label}</span><div>${choices}</div>
    </div>
-   ${fixed('現在の年齢',age===''?'':age+' 歳','data-age')}
+   ${fixed('現在の年齢',ageText(b.birth,today),'data-age')}
  </div>`
 }
 function basic(w){
  const b=w.engineer.basic,f=control('basic',b)
  const details=['family','given','familyKana','givenKana'].map(f).join('')+
-   birthAndGender(b,w.today)+f('display')+f('handle')+employmentStatus(b.status)
+   birthAndGender(b,w.today)+f('display')+f('handle')+f('role')+employmentStatus(b.status)
  return identityCard(w,'エンジニア会員',details)+
    card('公開・共有設定',grid(f('scout')+f('sharing'))+hint('スカウト受付は「希望条件・スカウト」と共通です。現在は本人限定の試作版のため、企業への公開や送信は行いません。'))
 }
@@ -601,6 +625,7 @@ function courses(p){
  return card('職業訓練・研修',table(['研修・講座名','実施機関','期間・進捗','操作'],p.courses.map(x=>[h(x.name),h(x.org),day(x.start)+' ～ '+day(x.end)+'　'+badge(x.status),listButtons('course',x.id)]),'受講履歴は未登録です。'),add('course','新規登録'))
 }
 function sectionValues(form,tab,draft=false){
+ if(tab==='home')return Object.fromEntries(Array.from(form.querySelectorAll('[data-overview-change]'),el=>[el.name,el.value]))
  if(tab==='skills')return {skills:readSegments(form,'skills',false,draft)}
  if(tab==='education')return {
    judge:form.elements.namedItem('judge').value,employment:form.elements.namedItem('employment').value,
@@ -654,7 +679,7 @@ export function captureDraft(root,drafts){
 }
 export function engineerPage(tab,w,plans,draft){
  const desk=w.me.desk
- if(tab==='home'&&desk==='engineer')return `<div class="eg">${overview(w,plans)}</div>`
+ if(tab==='home'&&desk==='engineer')return `<div class="eg">${overview(w,plans,draft)}</div>`
  if(!profileSections(desk).some(([key])=>key===(travelPage(tab)?'commute':tab)))return ''
  const freeBasic=desk==='freelance'&&tab==='basic'
  const heading=freeBasic?['本人基本情報','顔写真、生年月日と性別を管理します。']:headingMap[tab]
@@ -795,8 +820,7 @@ function setupForm(form,tab,w,save,drafts,syncClaim){
  const refreshStreets=()=>streetEditors.forEach(refresh=>refresh())
  function sync(){
    if(tab==='basic'){
-     const age=ageOn(val('birth'),w.today)
-     form.querySelector('[data-age]').textContent=age===''?'未登録':age+' 歳'
+     form.querySelector('[data-age]').textContent=ageText(val('birth'),w.today)
    }
    if(tab==='address'){
      const same=field('same').checked,current=form.querySelector('.eg-current')
@@ -916,11 +940,55 @@ function setupForm(form,tab,w,save,drafts,syncClaim){
    await save(change,()=>{
      delete form.dataset.dirty
      drafts.delete(tab)
+     const home=drafts.get('home')
+     if(home&&overviewFields[tab]){
+       for(const key of overviewFields[tab])if(data[key]!==w.engineer[tab][key])delete home[key]
+       if(!Object.keys(home).length)drafts.delete('home')
+     }
      for(const key of ['basic','wishes'])if('scout' in data&&drafts.has(key))drafts.get(key).scout=data.scout||'受け付けない'
    },form)
    if(form.isConnected)form.querySelector('.pt-error').scrollIntoView({block:'nearest'})
  }
  return dirty
+}
+function bindOverview(view,w,save,drafts){
+ const form=view.querySelector('.eg-profile-edit')
+ if(!form)return
+ // Only send values changed here. The full profile and contract forms
+ // can each hold an independent, unsaved draft.
+ function sync(){
+   let dirty=false
+   for(const [section,keys] of Object.entries(overviewFields)){
+     for(const key of keys){
+       const field=form.elements.namedItem(key)
+       const changed=field.value!==(w.engineer[section][key]??'')
+       field.toggleAttribute('data-overview-change',changed)
+       if(changed)dirty=true
+     }
+   }
+   form.querySelector('[data-age]').textContent=ageText(form.elements.namedItem('birth').value,w.today)
+   form.toggleAttribute('data-dirty',dirty)
+   if(!dirty)drafts.delete('home')
+ }
+ form.oninput=form.onchange=sync
+ sync()
+ form.onsubmit=async e=>{
+   e.preventDefault()
+   sync()
+   const data=sectionValues(form,'home')
+   const cancel=form.querySelector('[data-eg="cancelOverview"]')
+   cancel.disabled=true
+   try{
+     await save({action:'engineerSection',id:'overview',data},()=>{
+       form.removeAttribute('data-dirty')
+       drafts.delete('home')
+       for(const [section,keys] of Object.entries(overviewFields)){
+         const draft=drafts.get(section)
+         if(draft)for(const key of keys)if(key in data)draft[key]=data[key].trim()
+       }
+     },form)
+   }finally{cancel.disabled=false}
+ }
 }
 export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,modal,editForm,toast,openMessage,compose,portrait,drafts=new Map()}){
  const view=root.querySelector('#pt-view>.eg')
@@ -946,7 +1014,8 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
    return
  }
  if(tab==='address')return
- if(tab==='education')bindHistoryMonths(view,w.today)
+ if(['education','basic','home'].includes(tab))bindHistoryMonths(view,w.today)
+ if(tab==='home')bindOverview(view,w,save,drafts)
  const careerPicker=tab==='education'?careerSkillTargets(view):null
  const sheets={}
  let releaseTransfers
@@ -1307,6 +1376,19 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
    if(!target)return
    const {eg:op,id}=target.dataset
    switch(op){
+    case 'editOverview':
+    case 'cancelOverview':{
+     const editing=op==='editOverview'
+     drafts.delete('home')
+     target.closest('.eg-personal').outerHTML=personalCard(w,editing?{}:null)
+     if(editing)bindOverview(view,w,save,drafts)
+     const panel=view.querySelector('.eg-personal')
+     const focus=panel.querySelector(editing?'h2':'[data-eg="editOverview"]')
+     if(editing)focus.tabIndex=-1
+     focus.focus({preventScroll:true})
+     panel.scrollIntoView({block:'start'})
+     return
+    }
     case 'to':
      if(id==='completion')return view.querySelector('.eg-completion').scrollIntoView({block:'center'})
      if(id==='pending')return plans.action('pl-todo','')

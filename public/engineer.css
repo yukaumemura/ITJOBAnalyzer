@@ -1290,3 +1290,26 @@ dialog.eg-month-picker{position:fixed;inset:auto;margin:0;padding:12px;width:min
  .eg-school-date{grid-template-columns:minmax(0,1fr)}
  .eg-school-date .eg-line+.eg-line{border-left:0;border-top:1px solid #cad8d6}
 }
+
+/* 「概要」で基本情報と就業先をまとめて更新 */
+.eg-personal{scroll-margin-top:clamp(90px,20vh,170px)}
+.eg-profile-edit{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.eg-profile-edit .pt-error:empty{display:none}
+.eg-profile-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;border-top:1px solid var(--border);padding-top:14px}
+.eg-profile-actions .eg-btn{min-height:46px}
+.eg-profile-edit .eg-line:has([data-overview-change]){border-color:#76b5ae}
+.eg-profile-edit .eg-line input{background:white}
+.eg .eg-birth>button{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:1;min-width:0;min-height:48px;padding:0 0 0 12px;background:white;border:0;color:var(--ink);cursor:pointer;text-align:left;font-size:1rem;font-variant-numeric:tabular-nums}
+.eg .eg-birth>button:focus-visible{outline-offset:-3px}
+.eg-birth>button svg{box-sizing:content-box;flex:none;align-self:stretch;padding:0 12px;height:auto;background:#edf8f6;border-left:1px solid #cad8d6;color:#066c66}
+.eg-birth>button:hover svg{background:#d8f1ec}
+.eg .eg-birth>input[type=hidden]{display:none}
+.eg-birth-detail{display:grid;gap:6px;margin-bottom:8px}
+.eg-birth-detail label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}
+.eg-birth-detail select{font:inherit;font-size:1rem;border-radius:7px;padding:6px 10px;min-height:42px;min-width:8.5rem;border:1px solid #84b4ae;color:#133547;background:white}
+.eg-birth-detail output{text-align:center;color:#075e59;font-weight:700;background:#e8f7f3;padding:6px;border-radius:6px}
+.eg-month-picker:has(.eg-birth-detail) .eg-month-grid button{min-height:42px}
+@container employee (max-width:540px){
+ .eg-profile-actions .eg-btn{flex:1 1 auto}
+ .eg-birth>button svg{padding-inline:10px}
+}

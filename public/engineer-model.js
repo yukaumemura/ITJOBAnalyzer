@@ -126,7 +126,7 @@ const tripField=['交通区分',['片道','往復']]
 export const fields={
  basic:{
   family:['姓'],given:['名'],familyKana:['姓（フリガナ）'],givenKana:['名（フリガナ）'],
-  birth:['生年月日','date'],gender:['性別',['男性','女性','否回答']],display:['表示名'],handle:['ユーザー名'],
+  role:['職種'],birth:['生年月日','date'],gender:['性別',['男性','女性','否回答']],display:['表示名'],handle:['ユーザー名'],
   status:['現在の就業ステータス',['就業中','待機中','フリー探索中','案件決定済み','休職中','研修中','退職予定','離職中']],
   scout:['スカウト受付',scout],sharing:['プロフィールの共有',['非公開','所属企業のみ','承認済みの企業のみ']]
  },
@@ -230,8 +230,21 @@ export function streetFromParts([chome,lot,unit]){
 }
 // Only older clients posted current-address fields alone when the addresses matched.
 export const legacyHomeFields={homeZip:'zip',homePref:'pref',homeCity:'city',homeTown:'town',homeAza:'aza',homeStreet:'street',homeType:'building',homeBuilding:'buildingName',homeRoom:'room'}
+// Only the member's private profile is editable from the dashboard.
+export const overviewFields={basic:['family','given','display','role','birth'],contract:['employer','department','host','end']}
+export function birthText(value){
+ if(!value)return ''
+ const [year,month,day]=value.split('-')
+ return year+'年'+month+'月'+(day?day+'日':'')
+}
 export function ageOn(birth,today){
  if(!birth||!today||birth>today)return ''
+ // Without the day the exact age may be unknown during the birth month.
+ if(birth.length===7&&birth.slice(5)===today.slice(5,7)){
+   const age=Number(today.slice(0,4))-Number(birth.slice(0,4))
+   const last=new Date(Date.UTC(+today.slice(0,4),+today.slice(5,7),0)).getUTCDate()
+   return age&&Number(today.slice(8))<last?(age-1)+'〜'+age:age
+ }
  return +today.slice(0,4)- +birth.slice(0,4)-(today.slice(5)<birth.slice(5)?1:0)
 }
 // The expense sheets use the short railway name. Bus and ferry names

@@ -4497,3 +4497,79 @@ test('学歴は50校で追加・複製を停止し、1校削除すると再開�
  assert.equal(rows.length,49)
  assert.ok(!rows.some(locked)&&!quantity.disabled&&!add.disabled)
 })
+
+import {birthValue} from '../public/career-month.js'
+import {birthText} from '../public/engineer-model.js'
+test('生年月日は卒業年月と同じ西暦4桁・12か月に対応し、日を補わず未来や存在しない日を拒否する',()=>{
+ const now='2026-07-17'
+ for(let m=1;m<=12;m++)assert.equal(birthValue('１９９０',m,'',now),historyMonthValue('1990',m))
+ assert.equal(birthValue('2000',2,'29',now),'2000-02-29')
+ assert.equal(birthValue('2026',7,'17',now),now)
+ for(const args of [['1900',2,'29'],['2001',2,'29'],['1999',4,'31'],['1999',13,''],['1899',1,''],['999',2,''],['2026',8,''],['2026',7,'18']])assert.equal(birthValue(...args,now),'')
+ assert.equal(birthText('2000-02'),'2000年02月')
+ assert.equal(birthText('2000-02-29'),'2000年02月29日')
+ assert.equal(ageOn('1999-06',now),27)
+ assert.equal(ageOn('1999-07',now),'26〜27')
+ assert.equal(ageOn('1999-07','2026-07-31'),27)
+ assert.equal(ageOn('1999-08',now),26)
+})
+test('概要の修正と更新は氏名・職種・誕生日・就業先を連動し、他の項目と台帳を維持する',async t=>{
+ const call=trial(t),save=(id,data,code)=>call(ownDesk,'engineerSection',id,data,code)
+ const plans={events:()=>[],needs:()=>false,statusOf:()=>''}
+ const w=await call(ownDesk)
+ const page=engineerPage('home',w,plans)
+ assert.match(page,/基本情報を編集[\s\S]*契約終了日[\s\S]*基本情報を修正/)
+ const form=engineerPage('home',w,plans,{role:'新職種',birth:'1998-02'})
+ assert.match(form,/新職種/)
+ assert.match(form,/生年月日を選択[\s\S]*1998年02月/)
+ assert.match(form,/キャンセル[\s\S]*type="submit"[^>]*>更新する/)
+ assert.doesNotMatch(form,/name="(?:memberNumber|memberType)"/)
+ const profile={...w.engineer.basic,gender:'否回答',familyKana:'テスト',birth:'2000-02-29',scout:'受け付ける'}
+ await save('basic',profile)
+ await save('contract',{...w.engineer.contract,start:'2023-04-01',end:'2024-03-31',hostDept:'保存部署',renewal:'確認中'})
+ const patch={family:'試験',given:'太郎',role:'職種サンプル',employer:'架空の派遣会社',department:'自社の部署',host:'架空の派遣先',end:'2024-04-30'}
+ await save('overview',patch)
+ const result=await call(ownDesk)
+ const {basic,contract}=result.engineer
+ assert.equal(basic.birth,profile.birth)
+ assert.equal(basic.familyKana,profile.familyKana)
+ assert.equal(basic.gender,profile.gender)
+ assert.equal(basic.scout,profile.scout)
+ assert.equal(contract.hostDept,'保存部署')
+ assert.equal(contract.renewal,'確認中')
+ for(const [key,value] of Object.entries(patch))assert.equal(basic[key]??contract[key],value)
+ assert.equal(result.person.role,w.person.role)
+ assert.match(engineerPage('home',result,plans),/試験 太郎[\s\S]*職種サンプル[\s\S]*2000年02月29日/)
+ await save('overview',{birth:'1995-06'})
+ const after=await call(ownDesk)
+ assert.equal(after.engineer.basic.birth,'1995-06')
+ assert.match(engineerPage('basic',after),/1995年06月/)
+ assert.deepEqual(after.engineer.contract,contract)
+ for(const role of ['hr','sales',desk('engineer','e:E02')])assert.doesNotMatch(JSON.stringify(await call(role)),/職種サンプル|架空の派遣会社|自社の部署/)
+})
+test('概要では権限外の更新・不正な日付を拒否し、一部だけ保存しない',async t=>{
+ const call=trial(t)
+ const update=(p,code)=>call(ownDesk,'engineerSection','overview',p,code)
+ const end=day(today,30)
+ const before=await call(ownDesk,'engineerSection','contract',{start:today,end})
+ await update({family:'反映不可',end:day(today,-1)},400)
+ for(const birth of ['1988-00','1999-13','2001-02-29',day(today,40).slice(0,7)])await update({birth,host:'反映不可'},400)
+ for(const key of ['memberNumber','memberType','scout','gender','start','__proto__'])await update({[key]:'不可'},400)
+ for(const role of [desk('freelance'),desk('sales'),desk('hr')])await call(role,'engineerSection','overview',{family:'反映不可'},403)
+ const after=await call(ownDesk)
+ assert.deepEqual(after.engineer.basic,before.engineer.basic)
+ assert.deepEqual(after.engineer.contract,before.engineer.contract)
+})
+test('本人基本情報は派遣社員・フリーランスともに生年月のみ、年月日、解除に対応',async t=>{
+ const call=trial(t)
+ for(const role of [ownDesk,desk('freelance')]){
+   const basic=w=>w.freelanceBasic??w.engineer?.basic??{}
+   for(const birth of ['1998-11','1998-11-30','']){
+     const data=basic(await call(role))
+     await call(role,'engineerSection','basic',{...data,birth})
+     const w=await call(role)
+     assert.equal(basic(w).birth,birth)
+     assert.ok(engineerPage('basic',w).includes(birthText(birth)||'年月を選択'))
+   }
+ }
+})

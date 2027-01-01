@@ -1,5 +1,5 @@
 import {icon} from './icons.js'
-import {addressDigits,fields} from './engineer-model.js'
+import {addressDigits,fields,birthText} from './engineer-model.js'
 
 // School dates allow 2100. Employment dates end at 2099.
 export const graduationMaxYear=fields.schools.outYear[3]
@@ -17,8 +17,18 @@ export function graduationParts(field){
  return {outYear,outMonth:month?String(Number(month)):''}
 }
 
+export function birthValue(year,month,day,today){
+ const ym=historyMonthValue(year,month,Number(today.slice(0,4)))
+ if(!ym||ym>today.slice(0,7))return ''
+ if(!day)return ym
+ const limit=new Date(Date.UTC(Number(ym.slice(0,4)),month,0)).getUTCDate()
+ const value=ym+'-'+String(day).padStart(2,'0')
+ return Number.isInteger(+day)&&+day>=1&&+day<=limit&&value<=today?value:''
+}
+
 function openMonth(field,today){
- const maxYear=Number(field.max.slice(0,4))
+ const birthday=field.name==='birth'
+ const maxYear=Number((birthday?today:field.max).slice(0,4))
  const dialog=document.createElement('dialog')
  dialog.className='eg-month-picker'
  dialog.setAttribute('aria-label',field.getAttribute('aria-label')+'を選択')
@@ -31,6 +41,10 @@ function openMonth(field,today){
  <div class="eg-month-grid" role="group" aria-label="月">
    ${Array.from({length:12},(_,i)=>`<button type="button" data-month="${i+1}">${i+1}月</button>`).join('')}
  </div>
+ ${birthday?`<div class="eg-birth-detail">
+   <label>日（任意）<select aria-label="生まれた日"><option value="">指定しない</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}日</option>`).join('')}</select></label>
+   <output aria-live="polite"></output>
+ </div>`:''}
  <div class="eg-month-actions">
    <button type="button" data-clear>削除</button>
    <button type="button" data-now>今月</button>
@@ -39,6 +53,9 @@ function openMonth(field,today){
  </div>`
  const year=dialog.querySelector('input')
  const error=dialog.querySelector('[role=alert]')
+ const date=dialog.querySelector('select')
+ const result=dialog.querySelector('output')
+ const yearMessage=error.textContent
  const months=dialog.querySelectorAll('[data-month]')
  let month
  function updateYear(){
@@ -48,6 +65,14 @@ function openMonth(field,today){
    dialog.querySelector('[data-step="1"]').disabled=!valid||Number(year.value)===maxYear
    year.removeAttribute('aria-invalid')
    error.hidden=true
+   if(birthday){
+     const ym=historyMonthValue(year.value,month,maxYear)
+     for(const b of months)b.disabled=year.value===today.slice(0,4)&&Number(b.dataset.month)>Number(today.slice(5,7))
+     for(const option of date.options)option.disabled=!!(ym&&option.value&&!birthValue(year.value,month,option.value,today))
+     const value=birthValue(year.value,month,date.value,today)
+     result.textContent=value?birthText(value):!ym?'西暦4桁を入力':ym>today.slice(0,7)?'月を選び直してください':'日を選び直してください'
+     date.removeAttribute('aria-invalid')
+   }
  }
  function setMonth(value){
    month=value
@@ -66,16 +91,36 @@ function openMonth(field,today){
      field.type='month'
    }else if(field.value===value)return
    field.value=value
+   if(birthday)field.parentElement.querySelector('[data-birth-value]').textContent=birthText(value)||'年月を選択'
    field.dispatchEvent(new Event('input',{bubbles:true}))
    field.dispatchEvent(new Event('change',{bubbles:true}))
  }
  function confirm(){
    const value=historyMonthValue(year.value,month,maxYear)
+   if(birthday&&value){
+     const selected=birthValue(year.value,month,date.value,today)
+     if(selected)return commit(selected)
+     error.hidden=false
+     if(value>today.slice(0,7)){
+       error.textContent='今月以前の月を選択してください。'
+       year.focus()
+     }else{
+       error.textContent='有効な日を選ぶか「指定しない」にしてください。'
+       date.setAttribute('aria-invalid','true')
+       date.focus()
+     }
+     return
+   }
    if(value)return commit(value)
+   error.textContent=yearMessage
    year.setAttribute('aria-invalid','true')
    error.hidden=false
    year.focus()
    year.select()
+ }
+ if(birthday){
+   date.value=String(Number(field.value.slice(8))||'')
+   date.onchange=updateYear
  }
  year.oninput=e=>{if(!e.isComposing)updateYear()}
  year.oncompositionend=updateYear
@@ -92,7 +137,7 @@ function openMonth(field,today){
    if(!b)return
    const data=b.dataset
    if(data.step){year.value=String(Number(year.value)+Number(data.step));updateYear()}
-   else if(data.month)setMonth(Number(data.month))
+   else if(data.month){setMonth(Number(data.month));updateYear()}
    else if('now' in data)selectDate(today)
    else if('clear' in data)commit('')
    else if('cancel' in data)dialog.close()
@@ -142,10 +187,11 @@ export function bindHistoryMonths(view,today){
  const selector='.eg-history-card input[type="month"],.eg-history-card input[data-partial]'
  // Delegate so additional schools, employers and renumbered rows work identically.
  function open(event){
-   const trigger=event.target.closest(selector+',.eg-month-open')
+   const trigger=event.target.closest(selector+',.eg-month-open,[data-birth-open]')
    if(!trigger)return
    event.preventDefault()
-   const field=trigger.matches('input')?trigger:trigger.previousElementSibling
+   const field=trigger.hasAttribute('data-birth-open')?trigger.nextElementSibling:
+     trigger.matches('input')?trigger:trigger.previousElementSibling
    openMonth(field,today)
  }
  view.addEventListener?.('click',open)
