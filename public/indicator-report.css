@@ -1,0 +1,99 @@
+/* The same dialog opens from each report. Keep long labels within the pane. */
+#dialog.ix-dialog{width:min(1080px,96vw);max-width:96vw;max-height:94dvh;overflow:hidden;color:#16314e}
+#dialog.ix-dialog .modalContent{padding:0;overflow:hidden}
+#dialog.ix-dialog .modalHd{padding:12px 20px;min-height:60px}
+#dialog.ix-dialog #dialogTitle{font-size:1.17rem;line-height:1.5}
+.ix{display:grid;grid-template-columns:215px minmax(0,1fr);height:min(745px,calc(93dvh - 66px));background:white;line-height:1.55;font-size:1rem;min-width:0}
+.ix *{box-sizing:border-box}
+.ix .ix-nav{overflow:auto;min-height:0;padding:16px 0;background:#f6f9fd;border-right:1px solid #dae4f1}
+.ix-nav label{display:flex;align-items:center;gap:7px;background:#fff;color:#536e8c;margin:0 12px 16px;border:1px solid #cdd9e7;padding:0 10px;border-radius:9px}
+.ix-nav input{min-width:0;width:100%;padding:0;background:white;color:#183551;height:39px;font:inherit;font-size:.88rem;border:none}
+.ix-nav label:focus-within{outline:2px solid #2969dc}
+.ix-nav input:focus{outline:none}
+.ix-nav button{display:flex;align-items:center;width:100%;gap:10px;padding:14px 16px;border:0;border-left:3px solid transparent;font-size:.94rem;font-weight:650;color:#35516f;background:none;text-align:left;white-space:nowrap}
+.ix-nav button:hover,.ix-item>summary:hover{background:#f1f6fe}
+.ix-nav button[aria-pressed=true]{color:#154fb7;background:#e4efff;border-color:#2065df}
+.ix-nav button.ix-export{justify-content:center;margin:20px 12px 0;border:1px solid #cdddf6;border-radius:8px;padding:10px 6px;color:#1858bf;background:#fff;width:calc(100% - 24px);font-size:.88rem}
+.ix .ix-body{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 24px 18px;scrollbar-gutter:stable;overflow-wrap:anywhere}
+.ix-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;background:#fff;z-index:1;padding:14px 0 10px;gap:5px}
+.ix-title .textBtn{font-size:.9rem}
+.ix h3,.ix h4,.ix p{margin:0}
+.ix h3{font-size:1.13rem;color:#122d4c}
+.ix h4{font-size:1rem;font-weight:700;margin:17px 0 9px}
+.ix-context{padding:12px 15px;background:#f1f6fe;border-radius:9px;margin:0 0 12px;color:#254166;font-variant-numeric:tabular-nums}
+.ix-context strong{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ix-context strong span,.ix-comparison h3 span{background:#fff5dd;color:#89510e;font-size:.8rem;border-radius:5px;padding:2px 7px}
+.ix-context p,.ix-comparison p,.ix .ix-note{color:#465f78;font-size:.89rem;line-height:1.66;margin-top:6px}
+.ix .ix-note{margin:10px 0}
+.ix-gov{background:#eaf7f6;color:#075e61}
+.ix-links{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:.875rem;margin:7px 0 0}
+.ix-links a{color:#1757bb;text-decoration:underline;text-underline-offset:3px}
+.ix-fields{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:11px}
+.ix-fields label{font-weight:600;flex:1 1 154px;min-width:0;color:#375472;font-size:.9rem}
+.ix-fields select{display:block;appearance:none;width:100%;max-width:100%;text-overflow:ellipsis;height:40px;padding:0 34px 0 10px;margin-top:5px;border:1px solid #cbd9eb;border-radius:8px;color:#173657;font-size:1rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23245082' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center}
+.ix-items{border:1px solid #dbe5f1;border-radius:11px;overflow:hidden;font-variant-numeric:tabular-nums}
+.ix-item+ .ix-item{border-top:1px solid #e1e9f3}
+.ix-item summary{display:grid;grid-template-columns:26px minmax(0,1fr) auto 18px;gap:10px;list-style:none;align-items:center;cursor:pointer;padding:13px 14px}
+.ix-item summary::-webkit-details-marker{display:none}
+.ix-item[open] summary{background:#f5f9ff}
+.ix-item[open] summary>svg{transform:rotate(180deg)}
+.ix-item summary:focus-visible{outline:2px solid #2364cc;outline-offset:-2px}
+.ix-item summary>svg,.ix-n{color:#567296}
+.ix-n{font-size:.88rem;text-align:center;font-weight:600}
+.ix-main small{display:block;margin-top:3px;font-size:.86rem;color:#526985;line-height:1.55}
+.ix-value{font-weight:700;min-width:102px;font-size:1.12rem;text-align:right;color:#1756bd}
+.ix-na{font-size:.9rem;color:#5f7189}
+.ix-bar{overflow:hidden;display:block;background:#e6eefb;border-radius:5px;height:6px;margin-top:5px}
+.ix-bar i{height:100%;background:#296be2;border-radius:5px;display:block}
+.ix-help{padding:0 24px 15px 50px;background:#f5f9ff;line-height:1.78;font-size:1rem;color:#203e60}
+.ix-help div{font-size:.91rem;padding:8px 12px;color:#284773;border-left:3px solid #89b5f6;background:#fff;margin:9px 0 0}
+.ix-help b{color:#1459bc;margin-right:14px}
+.ix-help small{display:block;color:#4d6888;margin-top:5px}
+.ix-comparison{margin-top:23px;border-top:1px solid #d9e5f4;padding:16px 0 10px}
+.ix-comparison h3 span{background:#e4f4f0;color:#096a68;margin-left:4px}
+.ix-table{overflow:auto;margin:10px 0}
+.ix-table table{width:100%;font-variant-numeric:tabular-nums;min-width:450px;border-collapse:collapse}
+.ix-table :is(td,th){text-align:right;padding:9px 7px;font-size:.88rem;white-space:nowrap;border-bottom:1px solid #dee8f2}
+.ix-table th:first-child{text-align:left}
+.ix-table td .ix-bar{display:inline-block;width:58px;vertical-align:middle;margin:0 8px 0 0}
+.ix-leaders>div{display:grid;grid-template-columns:minmax(0,1fr) 30% 76px;gap:10px;align-items:center;font-size:.89rem;padding:6px 0}
+.ix-leaders b{text-align:right}
+.ix-leaders .ix-bar{margin:0}
+.ix-info{display:inline-flex;vertical-align:middle;padding:2px 5px;color:#3368ad;align-items:center}
+.ix-info:hover{color:#124ac1}
+#toolbar .ix-button{white-space:nowrap}
+@media(max-width:730px){
+ #dialog.ix-dialog .modalHd{padding:9px 12px;min-height:53px}
+ #dialog.ix-dialog #dialogTitle{font-size:1.02rem}
+ .ix{height:calc(94dvh - 56px);display:flex;flex-direction:column}
+ .ix .ix-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;flex-shrink:0;max-height:36dvh;align-items:center;gap:9px;padding:10px 12px 0;border-right:0;border-bottom:1px solid #dce6f2}
+ .ix-nav label{margin:0;padding:0 6px}
+ .ix-nav input{height:36px;font-size:1rem}
+ .ix-nav .ix-export.ix-export{margin:0;width:auto;font-size:.82rem;padding:8px}
+ .ix-nav div{grid-area:2/1/3/3;display:flex;overflow-x:auto}
+ .ix-nav div button{flex:0 0 auto;width:auto;font-size:.89rem;padding:9px 10px;border:0;border-bottom:3px solid transparent}
+ .ix-nav button svg{display:none}
+ .ix .ix-body{padding:0 12px 12px;scrollbar-gutter:auto}
+ .ix-title{padding:10px 0}
+ .ix h3{font-size:1rem}
+ .ix-title .textBtn{padding:2px;font-size:.85rem}
+ .ix-context{padding:10px 12px}
+ .ix-fields{gap:7px}
+ .ix-fields label{flex-basis:122px;font-size:.82rem}
+ .ix-item summary{grid-template-columns:20px minmax(0,1fr) auto 14px;gap:6px;padding:12px 8px}
+ .ix-main strong{font-size:.94rem}
+ .ix-value{min-width:64px;font-size:1rem}
+ .ix-help{padding:0 12px 12px}
+ .ix-table td .ix-bar{display:none}
+ .ix-table table{min-width:356px}
+ .ix-table :is(td,th){padding:7px 4px;font-size:.82rem}
+}
+@media(max-width:385px){
+ .ix-nav .ix-export.ix-export{font-size:.78rem}
+ .ix-nav input{font-size:.86rem}
+ .ix-title h3{font-size:.91rem}
+ .ix-item summary{grid-template-columns:19px minmax(0,1fr) 15px}
+ .ix-value{grid-column:2;display:flex;align-items:center;gap:12px}
+ .ix-value .ix-bar{flex:1}
+ .ix-item summary>svg{grid-column:3;grid-row:1}
+}

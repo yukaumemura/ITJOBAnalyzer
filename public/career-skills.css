@@ -1,0 +1,195 @@
+/* 開発・運用環境ピッカー。親フォームのスタイルは変更しない。 */
+/* 職務経歴 8〜14行目を内容に合わせる。高さの上限を設けない。 */
+.eg-history-card .eg-career-sheet .eg-line.input-group>textarea,
+[data-segment="careers"] textarea{
+ box-sizing:border-box;field-sizing:content;height:auto;max-height:none;resize:none;
+ white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden
+}
+body:has(dialog.cs-picker[open]){overflow:hidden}
+dialog.cs-picker{
+ --cs-ink:#153449;--cs-main:#087c75;--cs-dark:#03665f;--cs-line:#d6e3e5;--cs-muted:#536d7d;
+ box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;border:0;
+ width:min(1120px,96vw);max-width:96vw;height:min(810px,94dvh);max-height:94dvh;
+ color:var(--cs-ink);background:white;border-radius:16px;box-shadow:0 16px 68px #0b31484a;
+ font:400 15px/1.5 "Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+ overflow:hidden;overscroll-behavior:contain;
+}
+dialog.cs-picker[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+dialog.cs-picker::backdrop{background:#102f46a1}
+.cs-picker *{box-sizing:border-box;min-width:0}
+.cs-picker [hidden]{display:none!important}
+.cs-picker :is(button,select,input){font:inherit;color:inherit;min-width:0;margin:0}
+.cs-picker button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:white;
+ border:1px solid transparent;border-radius:8px;font-weight:600;padding:9px 14px}
+.cs-picker button:disabled{opacity:.5;cursor:default}
+.cs-picker button:not(:disabled):hover{background:#e9f6f4;color:var(--cs-dark)}
+.cs-picker :focus-visible{outline:2px solid #008b83;outline-offset:2px}
+.cs-picker .cs-head,.cs-picker .cs-actions{display:block;position:static;width:100%;max-width:none;background:white;box-shadow:none;height:auto;margin:0}
+.cs-picker .cs-head{padding:16px 23px 0;border-bottom:1px solid var(--cs-line)}
+.cs-title,.cs-search,.cs-summary,.cs-custom,.cs-caption,.cs-tags{display:flex;align-items:center;gap:10px}
+.cs-title,.cs-summary,.cs-caption{justify-content:space-between}
+.cs-title h2{font-size:21px;font-weight:700;color:var(--cs-ink);margin:0;line-height:1.5}
+.cs-picker .cs-title button,.cs-picker .cs-search button{width:34px;height:34px;font-size:23px;font-weight:400;padding:0;color:var(--cs-muted);flex:none}
+.cs-picker .cs-search{margin:14px 0 10px;border-radius:9px;border:1px solid #b8cbcf;gap:0;overflow:hidden;color:var(--cs-dark)}
+.cs-search>svg{flex:none;margin-inline:14px}
+.cs-search:focus-within{border-color:var(--cs-main);box-shadow:0 0 0 3px #04867c1a}
+.cs-picker .cs-search input{background:white;flex:1;color:var(--cs-ink);outline:0;border:0;box-shadow:none;padding:10px 0;height:44px;font-size:16px}
+.cs-search input::-webkit-search-cancel-button{display:none}
+.cs-target{font-size:14px;font-weight:600;color:var(--cs-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-workspace{display:grid;grid-template-columns:198px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
+.cs-tabs{min-height:0;overflow:auto;overscroll-behavior:contain;background:#f5f9fa;border-right:1px solid var(--cs-line);scrollbar-width:thin}
+.cs-picker .cs-tabs button{
+ display:flex;justify-content:space-between;gap:5px;text-align:left;width:100%;background:transparent;border:0;border-left:4px solid transparent;
+ border-radius:0;color:#435f73;line-height:1.45;font-size:14px;min-height:40px;padding:9px 10px 9px 12px;
+ text-wrap:balance;line-break:strict;overflow-wrap:anywhere;white-space:normal
+}
+.cs-count,.cs-category{display:inline-block;border-radius:6px;background:#e9f0f4;color:#36566c;padding:2px 6px;font-size:12px;line-height:1.4;font-weight:600}
+.cs-count{flex:none;min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.cs-tabs [aria-selected=true] .cs-count{background:var(--cs-main);color:white}
+.cs-category{display:table;text-wrap:balance;margin-top:4px;max-width:100%;background:#e8f5f3;color:var(--cs-dark)}
+@media(max-width:600px){.cs-picker .cs-tabs button{flex-wrap:wrap}.cs-count{font-size:11px;padding:1px 4px}}
+.cs-picker .cs-tabs button:focus-visible{outline-offset:-3px}
+.cs-picker .cs-tabs button[aria-selected=true]{border-left-color:var(--cs-main);color:var(--cs-dark);background:#def3f0}
+.cs-destination.input-group:not([hidden]){display:flex;align-items:stretch;flex-wrap:nowrap;flex:1 1 14rem;max-width:23rem;min-width:0;width:auto;margin:0}
+.cs-destination[hidden]{display:none!important}
+.cs-destination.input-group .input-group-text{display:flex;align-items:center;flex-shrink:0;border-radius:7px 0 0 7px;padding:7px 10px;background:#e9f4f4;border:1px solid #b7cece;font-size:14px;font-weight:600}
+.cs-destination.input-group select.form-select{appearance:auto;flex:1;min-width:0;max-width:none;text-overflow:ellipsis;background:white;border:1px solid #b7cece;border-left:0;border-radius:0 7px 7px 0;padding:7px;color:#133547;font:inherit;font-size:14px;cursor:pointer}
+.cs-body{min-height:0;min-width:0;display:flex;flex-direction:column;padding:12px 16px 0;overflow:hidden;overflow:clip}
+.cs-picker #cs-results{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:5px 5px 16px}
+.cs-picker .cs-link{color:var(--cs-dark);padding:7px 4px;font-size:14px;text-align:left}
+.cs-summary{flex:none;position:sticky;top:0;z-index:1;background:#fff;padding:0 5px 6px;flex-wrap:wrap;border-bottom:1px solid var(--cs-line);margin-bottom:6px}
+.cs-summary strong{font-weight:700;font-size:16px;line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+.cs-summary [data-action="custom"]{margin-inline-start:auto;max-width:100%}
+.cs-custom{flex:none;max-height:55%;overflow:auto;overscroll-behavior:contain;background:#f0f7f6;border:1px solid #d1e7e4;border-radius:9px;flex-wrap:wrap;padding:10px;margin:0 0 14px}
+.cs-picker .cs-custom :is(input,select){border:1px solid #c0d5d6;background:white;color:var(--cs-ink);border-radius:6px;padding:7px 9px;height:42px}
+.cs-picker .cs-custom input{flex:1 1 10em;font-size:16px}
+.cs-picker [role=alert]{color:#ad3627;flex-basis:100%;font-size:14px}
+.cs-picker #cs-results:focus{outline-offset:-2px}
+.cs-picker #cs-results h3{font-size:15px;color:#25495e;margin:15px 0 7px}
+.cs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cs-picker .cs-grid label:has(:disabled){cursor:default;background:#f5f8fa;color:#506678}
+.cs-picker .cs-grid input:disabled{cursor:default}
+.cs-held{display:block;width:fit-content;font-size:12px;margin-top:4px;color:#465d70;background:#e4edf3;padding:1px 6px;border-radius:4px}
+.cs-picker[data-picker="qualification"] .cs-workspace{grid-template-columns:224px minmax(0,1fr)}
+.cs-picker[data-picker="qualification"] .cs-tabs button{line-height:1.45;text-wrap:pretty}
+.cs-picker .cs-grid label>span{line-break:strict;text-wrap:pretty}
+.cs-picker .cs-tags button span{font-size:12px}
+.eg-history-card .eg-line>.cs-row-pick,.history-example .cs-row-pick{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
+ align-self:stretch;cursor:pointer;min-height:42px;border:0;border-left:1px solid #cadeda;
+ background:#edf8f6;color:#046963;font-size:14px;font-weight:600;line-height:1.5;font-family:inherit;
+ padding:6px 12px;white-space:nowrap
+}
+.eg-history-card .eg-line>.cs-row-pick:hover,.history-example .cs-row-pick:hover{background:#d7f0eb}
+.cs-row-pick:focus-visible{outline:2px solid #008b83;outline-offset:-2px}
+.cs-picker .cs-grid label{display:flex;align-items:center;gap:8px;padding:10px;min-height:47px;border:1px solid var(--cs-line);border-radius:8px;background:white;cursor:pointer;font-size:15px;font-weight:500;overflow-wrap:anywhere;margin:0}
+.cs-grid label:hover{border-color:#80bcb6}
+.cs-grid label:has(:checked){background:#e8f8f4;border-color:#4da79c;color:#045d57}
+.cs-picker .cs-grid input{appearance:auto;cursor:pointer;width:17px;height:17px;flex:none;accent-color:var(--cs-main)}
+.cs-empty{text-align:center;color:var(--cs-muted);padding:24px 0}
+.cs-selection{border-top:1px solid var(--cs-line);padding:12px 23px 14px;background:#f6fafb}
+.cs-caption{font-weight:700;font-size:14px}
+.cs-caption span,.cs-tags>span{font-weight:400;color:var(--cs-muted);font-size:14px}
+.cs-tags{max-height:min(116px,15dvh);min-height:35px;gap:6px;flex-wrap:wrap;overflow:auto;margin-top:6px;padding:2px}
+.cs-picker .cs-tags button{gap:5px;background:white;color:var(--cs-dark);border-color:#aad5cc;border-radius:7px;padding:5px 8px;font-size:13px;overflow-wrap:anywhere;max-width:100%}
+.cs-tags button span{white-space:nowrap;font-weight:500;color:#426c70}
+.cs-tags button b{font-size:17px;line-height:1}
+.cs-picker .cs-actions{display:flex;align-items:center;gap:12px;padding:14px 23px;border-top:1px solid var(--cs-line)}
+.cs-actions [role=status]{margin-left:auto;font-size:15px;white-space:nowrap}
+.cs-actions b{color:var(--cs-main);font-size:19px;font-variant-numeric:tabular-nums}
+.cs-picker .cs-cancel{border-color:#c2d4d6}
+.cs-picker .cs-primary{background:var(--cs-main);color:white;border-color:var(--cs-main);font-weight:700}
+.cs-picker .cs-primary:not(:disabled):hover{background:var(--cs-dark);color:white}
+@media(max-width:1050px){
+ .cs-workspace,.cs-picker[data-picker="qualification"] .cs-workspace{grid-template-columns:182px minmax(0,1fr)}
+}
+@media(max-width:760px){
+ dialog.cs-picker{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+ .cs-picker .cs-head,.cs-picker .cs-actions,.cs-body,.cs-selection{padding-inline:14px}
+ .cs-picker .cs-head{padding-top:10px}
+ .cs-title h2{font-size:18px}
+ .cs-picker .cs-search{margin:8px 0}
+ .cs-workspace,.cs-picker[data-picker="qualification"] .cs-workspace{grid-template-columns:clamp(100px,30vw,168px) minmax(0,1fr)}
+ .cs-picker .cs-tabs button{font-size:13px;line-height:1.4;padding:9px 5px;border-left-width:3px}
+ .cs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .cs-picker .cs-grid label{padding:8px;gap:6px;font-size:14px}
+ .cs-body{padding-block:8px 0}
+ .cs-picker #cs-results{scrollbar-gutter:auto}
+ .cs-picker .cs-summary{flex-wrap:wrap;gap:2px;margin-bottom:6px;padding-inline:0}
+ .cs-summary strong,.cs-picker .cs-link{font-size:13px}
+ .cs-custom{gap:6px;padding:8px}
+ .cs-picker .cs-custom select{width:100%}
+ .cs-picker .cs-custom input{flex-basis:6em}
+ .cs-selection{padding-block:8px}
+ .cs-picker .cs-actions{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;padding-block:7px max(10px,env(safe-area-inset-bottom))}
+ .cs-actions [role=status]{justify-self:end}
+ .cs-picker .cs-actions button{padding:10px 3px;font-size:14px}
+ .cs-picker .cs-actions .cs-link{padding-block:0;font-size:12px;justify-self:start}
+}
+@media(max-width:600px){
+ .cs-grid{grid-template-columns:minmax(0,1fr)}
+ .eg-history-card .eg-line>.cs-row-pick,.history-example .cs-row-pick{padding-inline:9px}
+ .cs-row-pick span{display:none}
+ .cs-picker[data-picker="qualification"] .cs-tabs button>span:first-child{line-height:1.4}
+ .cs-picker .cs-body{padding:8px}
+ .cs-picker .cs-link{line-height:1.5}
+ .cs-picker .cs-custom input{flex-basis:100%}
+ .cs-picker .cs-custom button{width:100%;padding:6px}
+ .cs-picker .cs-custom select{font-size:13px}
+ .cs-picker .cs-tags button{flex-wrap:wrap}
+}
+@media(max-width:430px){
+ .cs-picker .cs-tabs button{font-size:12px;overflow-wrap:anywhere}
+ .cs-search>svg{margin-inline:9px}
+ .cs-picker .cs-search input::placeholder{font-size:13px}
+ .cs-picker .cs-actions button{font-size:13px}
+}
+@media(max-height:630px){
+ dialog.cs-picker[open]{overflow:auto;grid-template-rows:auto minmax(200px,1fr) auto auto}
+ .cs-picker .cs-head{padding-top:6px}
+ .cs-picker .cs-search{margin-block:5px}
+ .cs-tags{max-height:56px}
+}
+
+/* 職歴スキル照合 */
+.ca-panel{border:1px solid #c9dfdf;border-radius:12px;background:#fff;color:#16364a;margin:0 0 16px;padding:20px;min-width:0;overflow-wrap:anywhere}
+.ca-panel h2{margin:0 0 14px;font-size:22px;color:inherit}
+.ca-panel h3{margin:18px 0 8px;font-size:16px;color:inherit}
+.ca-panel p,.ca-panel small{font-size:13px;line-height:1.65;color:#50697b;margin:7px 0}
+.ca-market{padding:0 16px;margin:12px 0}
+.ca-panel summary{color:#066b65;cursor:pointer;font-size:14px;font-weight:650;padding:10px 0}
+.ca-market>summary{font-size:16px}
+.ca-metrics{display:flex;gap:6px 18px;align-items:baseline;flex-wrap:wrap;color:#284b5b;font-size:14px}
+.ca-market .ca-metrics{display:inline-flex;margin-left:12px;max-width:100%}
+.ca-metrics b,.ca-ranks b,.ca-jobs b{color:#056a64;font-variant-numeric:tabular-nums}
+.ca-metrics b{font-size:1.25em}
+.ca-panel ol{margin:0;padding:0;list-style:none}
+.ca-panel li{border-top:1px solid #e1ecec;padding:10px 0;font-size:14px}
+.ca-ranks li{display:grid;align-items:center;gap:12px;grid-template-columns:minmax(0,1.5fr) minmax(60px,1fr) 6em}
+.ca-ranks b{text-align:right}
+.ca-ranks small{display:block;margin:1px 0 0 29px}
+.ca-index{display:inline-block;min-width:29px;color:#587384;font-size:13px}
+.ca-track{height:8px;border-radius:4px;background:#e7f1f1;overflow:hidden}
+.ca-track i{display:block;height:100%;background:#08847a;border-radius:4px}
+.ca-jobs li>div{display:flex;gap:6px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.ca-jobs button{color:#1558ab;font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer;border:0;padding:0;background:transparent}
+.ca-chip{display:inline-block;font-size:13px;margin:4px 5px 0 0;color:#075b57;background:#e6f5f3;border-radius:6px;padding:3px 8px}
+@media(max-width:640px){
+ .ca-panel{padding:12px}
+ .ca-market{padding-block:0}
+ .ca-market .ca-metrics{display:flex;margin:5px 0 0}
+ .ca-ranks li{grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ .ca-ranks .ca-track{grid-row:2;grid-column:1/-1}
+}
+
+/* 工程のみPCで4列。資格と環境は名称が長いため3列。 */
+@media(min-width:960px){.cs-picker[data-picker=phase] .cs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cs-picker .cs-detail-toggle{display:flex;align-items:center;gap:7px;flex:none;cursor:pointer;padding:2px 5px 7px;font-size:14px;color:#285666}
+.cs-detail-toggle input{accent-color:#087c75;width:17px;height:17px;flex:none}
+.cs-picker .cs-tab-family{
+ padding:10px 8px 5px 12px;color:#076d66;font-size:13px;line-height:1.45;
+ font-weight:700;background:#edf6f6;border-block:1px solid #dbe9e9;text-wrap:balance
+}
+.cs-picker .cs-tab-family:first-child{border-top:0}
+.eg-history-card .eg-career-sheet .eg-line>textarea[name$="-style"]{min-height:44px}
+@media(max-width:600px){.cs-picker .cs-tab-family{padding:8px 4px;font-size:12px}}

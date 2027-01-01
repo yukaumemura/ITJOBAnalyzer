@@ -1,0 +1,99 @@
+/* Company details and the sales representative's current affiliation. */
+.biz-card,.biz-banner,.biz-contact,.biz-preview,.biz-guide,.biz-logo-editor{overflow-wrap:anywhere;min-width:0;color:var(--ink)}
+.biz-card{margin:16px 0 14px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.biz-head,.biz-line,.biz-contact,.biz-banner,.biz-logo-ops,.biz-office,.biz-office strong,.biz-summary{display:flex;align-items:center;gap:12px}
+.biz-org,.biz-line h3,.biz-contact>div,.biz-office>div,.biz-banner>div{min-width:0;flex:1}
+.biz-line,.biz-logo-ops,.biz-office{justify-content:space-between;flex-wrap:wrap}
+.biz-line h3{font-size:1.06rem}
+.biz-line .pt-text,.biz-office strong,.biz-contact b{font-size:.9375rem}
+.biz-logo{display:grid;justify-items:center;gap:5px;color:var(--tone,var(--blue2));font-size:.875rem;font-weight:600;flex:none}
+.biz-mark,.biz-logo-preview{display:grid;place-items:center;border-radius:9px;overflow:hidden;background:#f6f9fd;color:#58708f;border:1px solid var(--line);width:116px;height:66px;padding:4px;flex:none}
+.biz-logo:hover .biz-mark{border-color:var(--tone)}
+.biz-mark:has(img),.biz-logo-preview:has(img){background:white}
+.biz-mark img,.biz-logo-preview img{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.biz-summary{gap:6px;flex-wrap:wrap;margin:4px 0}
+.biz-summary span{font-size:.875rem;font-weight:550;color:#254974;background:#edf4ff;padding:3px 8px;border-radius:5px}
+.biz-org .biz-summary p{font-size:.875rem;margin:0}
+.biz-guide-button{margin-top:3px;color:var(--tone,var(--blue2));font-size:.875rem;white-space:normal;text-align:left;font-weight:600}
+.biz-guide-button:hover{text-decoration:underline}
+.biz-office{border-top:1px solid var(--line);padding-top:13px}
+.biz-office strong{gap:6px}
+.biz-office strong svg,.biz-contact>svg{color:var(--tone,var(--blue2))}
+.biz-banner{padding:15px 18px;margin:16px 0;flex-wrap:wrap}
+.biz-from{display:block;overflow-wrap:anywhere;color:#465e79;font-size:.875rem;font-weight:500;line-height:1.5;margin:3px 0;white-space:normal}
+.biz-contact,.biz-preview{border:1px solid #d9e6fb;background:#f4f8ff;padding:12px 14px;border-radius:10px;font-size:.94rem;line-height:1.6}
+.pt-convo .biz-contact{margin-top:10px}
+.biz-contact .biz-mark{width:82px;height:48px;background:white}
+.biz-settings{display:inline-flex;align-items:center;margin:4px 5px 8px 0;white-space:normal}
+.biz-logo-editor{display:grid;gap:16px}
+.biz-logo-editor p,.biz-guide p{color:#445c78;font-size:.94rem;line-height:1.7}
+.biz-logo-preview{width:min(100%,340px);height:auto;aspect-ratio:2;margin:auto;padding:8px}
+.biz-logo-editor [hidden],.w-form fieldset[hidden]{display:none!important}
+.biz-logo-ops{justify-content:center;gap:14px;font-size:.92rem}
+.biz-logo-ops [data-remove]{color:#b73441}
+.biz-logo-ops [data-undo]{color:var(--blue2)}
+.biz-logo-ops:last-child{border-top:1px solid var(--line);padding-top:15px;justify-content:end;gap:8px}
+.biz-logo-ops:last-child button{white-space:normal;padding:8px 11px;min-height:42px;height:auto}
+.biz-checks,.biz-checks legend{padding:0;border:0;margin:0;min-inline-size:0}
+.biz-checks legend{font-size:1rem;font-weight:700;margin-bottom:8px}
+.biz-checks legend small{margin-left:10px;font-weight:400}
+.biz-checks>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.biz-checks label{display:flex;gap:10px;align-items:center;border-radius:9px;padding:10px 12px;cursor:pointer;border:1px solid var(--line);font-size:.96rem;font-weight:650}
+.biz-checks label:has(:checked){background:#f0f6ff;color:var(--blue2);border-color:#6093ee}
+.biz-checks label:hover{border-color:#6093ee}
+.biz-checks input[type=checkbox]{appearance:auto;width:18px;height:18px;margin:0;flex:none;accent-color:var(--blue)}
+.biz-checks label small{display:block;font-size:.875rem;font-weight:400;line-height:1.45;color:#546881}
+.biz-explain summary{font-size:.925rem;color:var(--blue2);font-weight:600;padding:6px 0;cursor:pointer}
+.biz-modal .pt-form>.pt-actions{position:sticky;bottom:0;background:white;border-top:1px solid var(--line);padding:12px 0}
+dialog.wide:has(.modalContent>.biz-guide){width:min(980px,94vw)}
+.biz-guide table{table-layout:fixed;border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem;white-space:normal}
+.biz-guide th,.biz-guide td{white-space:normal;line-height:1.65;text-align:left;vertical-align:top;padding:12px 10px;height:auto;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--ink)}
+.biz-guide thead th{background:#eff5fd;color:#364f71;font-weight:650;font-size:.875rem}
+.biz-guide tbody th{color:var(--blue2);font-weight:700}
+.biz-guide th small{display:block;font-weight:400;color:#506782;font-size:.85rem}
+.biz-guide h3{font-size:1.025rem;margin-top:14px}
+.biz-guide p+p,.biz-guide h3+p{margin-top:10px}
+@media(min-width:1100px){
+ .biz-card:has(.biz-office){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+ .biz-office{padding:0 0 0 22px;border-top:none;border-left:1px solid var(--line)}
+ .biz-head{gap:18px}
+}
+@media(max-width:680px){
+ .biz-card{gap:12px;margin:12px 0;padding:12px}
+ .biz-mark{width:88px;height:52px}
+ .biz-head{align-items:start;gap:12px}
+ .biz-line{display:block}
+ .biz-line h3{font-size:1rem}
+ .biz-line .pt-text{font-size:.875rem}
+ .biz-office{gap:8px;display:grid;grid-template-columns:minmax(0,1fr)}
+ .biz-office .secondary{width:100%;font-size:.9rem}
+ .biz-contact{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ .biz-contact>svg{display:none}
+ .biz-summary span{font-size:.855rem}
+ .biz-banner .pt-text{width:100%;justify-content:center}
+ .biz-checks>div{grid-template-columns:1fr;gap:7px}
+ .biz-checks label{padding:9px}
+ .biz-modal .pt-form>.pt-actions{gap:6px}
+ .biz-modal .pt-form>.pt-actions button{padding:7px 9px;white-space:normal;height:auto;min-height:42px}
+ .biz-guide table,.biz-guide tbody,.biz-guide tr,.biz-guide td,.biz-guide th{display:block;width:100%;border:0;overflow:visible}
+ .biz-guide thead{display:none}
+ .biz-guide tr{padding:14px 0;border-bottom:1px solid var(--line)}
+ .biz-guide tbody th{font-size:1.02rem;background:var(--pale);padding:9px;border-radius:8px}
+ .biz-guide td{padding:10px 0 0}
+ .biz-guide td:before{display:block;content:attr(data-label);font-size:.875rem;font-weight:650;color:#425b78}
+}
+@media(max-width:390px){
+ .biz-guide-button svg{display:none}
+ .biz-logo-ops:last-child button{font-size:.875rem;padding:7px}
+ .biz-checks legend small{margin-left:6px}
+}
+.biz-market-open{display:inline-flex;align-items:center;gap:6px;font-size:.94rem;line-height:1.6;color:var(--blue2);font-weight:650;text-align:left;margin:7px 0}
+.biz-market-open:hover{text-decoration:underline}
+.biz-markets p,.pt-form .biz-link-hint{font-size:.875rem;line-height:1.65;color:#536987;margin:0 0 10px}
+.biz-markets aside{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:.9rem;color:#224a82;font-weight:600}
+.biz-markets aside button{flex:none;color:var(--blue2)}
+.biz-markets aside button:disabled{color:#68778b}
+.biz-markets legend{margin-bottom:5px}
+.biz-markets input{cursor:pointer}
+.pt-form .biz-link-hint{margin-top:-5px}
+@media(min-width:650px){.biz-checks.biz-markets>div{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-markets label{font-size:.925rem;padding-inline:9px;gap:7px}}

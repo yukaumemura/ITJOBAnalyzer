@@ -1,0 +1,40 @@
+@media(min-width:1250px){
+ main.jf-layout:has(>.ep-rail){grid-template-columns:clamp(191px,12.3vw,206px) minmax(0,1fr) clamp(270px,19vw,310px);column-gap:clamp(14px,1.05vw,18px);width:min(calc(100% - 32px),1696px);margin-inline:max(16px,calc(50% - 960px)) auto}
+ main.jf-layout:has(>.ep-rail) #toolbar{grid-area:1/2/2/4}
+ main.jf-layout:has(>.ep-rail) #filters{grid-area:2/3}
+ main.jf-layout:has(>.ep-rail) #content{grid-area:2/2;scroll-margin-top:12px}
+ main.jf-layout>.ep-rail{grid-area:1/1/3/2;position:sticky;top:12px;margin-top:18px;max-height:calc(100dvh - 26px)}
+}
+#nav #entry-links{width:min(18rem,calc(100vw - 16px));overflow-y:auto}
+#nav #entry-links a:last-child{border-top:1px solid #dfe7f3;margin-top:4px}
+.ep-rail{align-self:start;background:white;border:1px solid #dae4f0;border-radius:14px;box-shadow:0 2px 5px #18396606;overflow:auto;scrollbar-width:thin}
+.ep-title{padding:15px 12px 12px;border-bottom:1px solid #dce5ef}
+.ep-title h2,.ep-title strong,.ep-rail a,.ep-rail button{display:flex;align-items:center;gap:6px}
+.ep-title h2{color:#172f52;font-size:1rem;margin:0 0 10px}
+.ep-title h2 svg,.ep-title strong,.ep-rail a{color:#215ed9}
+.ep-title div{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;color:#637893;font-size:.78rem;font-weight:600}
+.ep-title strong{font-size:.85rem}
+.ep-title strong svg{width:14px;flex:none;align-self:start}
+.ep-rail #sections{display:block}
+.ep-rail button,.ep-rail a{border:0;border-bottom:1px solid #e5edf7;background:white;min-height:41px;padding:9px 11px;gap:8px;width:100%;font-size:.87rem;font-weight:650;text-decoration:none;text-align:left;cursor:pointer}
+.ep-rail button{color:#385274}
+.ep-rail button span{font-size:.76rem;color:#6c89ad}
+.ep-rail button:hover,.ep-rail a:hover{background:#f1f6ff}
+.ep-rail button[aria-current=true]{color:white;background:#205bd6}
+.ep-rail button[aria-current=true] span{color:white}
+.ep-rail button:focus-visible{outline:2px solid #169b91;outline-offset:-3px}
+.ep-filter{padding:0 1rem .7rem;color:#253d5d}
+.ep-filter .ep-quick{display:flex;gap:.55rem}
+.ep-quick button{flex:1;background:#f4f8ff;border:1px solid #d6e2f4;color:#1a59c4;border-radius:7px;font-size:.86rem;font-weight:650;cursor:pointer;padding:6px 0}
+.ep-quick button:hover{background:#eaf1ff}
+.ep-filter .filterset{margin-top:.8rem;padding-top:.63rem;border-top:1px solid #e6ecf2}
+.ep-filter h3{margin:0 0 .45rem;font-size:.92rem;font-weight:700}
+.ep-filter h3.green{color:#00786e}
+.ep-filter h3.blue{color:#1959ce}
+.ep-filter label{display:block;font-size:.85rem;font-weight:600;margin:.42rem 0}
+.ep-filter select{appearance:auto;cursor:pointer;display:block;width:100%;background:white;color:#1c3755;font-weight:500;border:1px solid #ccd8e7;border-radius:7px;font-size:.91rem;min-height:37px;padding:4px 7px;margin-top:4px}
+.ep-filter .check{display:flex;align-items:center;gap:8px;min-height:25px}
+.ep-filter input[type=checkbox]{width:17px;height:17px;accent-color:#225ed9;margin:0}
+.ep-filter p{font-size:.78rem;color:#536d89;line-height:1.55;margin:8px 0 0}
+@media(max-width:1249px){main.jf-layout>.ep-rail{display:none}}
+@media(max-width:980px){.ep-filter select{font-size:16px;min-height:43px}.ep-filter .check{min-height:34px}}
