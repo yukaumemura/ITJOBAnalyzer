@@ -342,3 +342,68 @@ test('面接入力が空のときだけ本人の保存済み経路を選択で�
   assert.deepEqual(interviewOptions(list,'A',visit,legs,state),[])
  }
 })
+
+import {expenseSummary,rankClients} from '../public/expense-summary.js'
+import {rankingHTML} from '../public/expense-ranking.js'
+
+test('派遣元の派遣先別集計では本人の申請と面接先・通勤先を結合し、匿名の件数だけを返す',async()=>{
+ const {send,sql,cookies}=sandbox()
+ const provider={desk:'sales',key:'s:0'}
+ const register=(owner,department='派遣元営業',organization=profile.staffingCompanyName)=>sql.prepare("INSERT OR REPLACE INTO member_accounts (owner_id,active,company,revision) VALUES (?,'company',?,'1')").run(owner,JSON.stringify({organization,department}))
+ await send(applicant,'submit',{...data,applicant:profile})
+ const second=await send(applicant,'submit',monthlyData)
+ await send(applicant,'submit',{...data,client:'集計外',applicant:{...profile,staffingCompanyName:'別の派遣元'}})
+ await send(provider,'clientStats',{},'',403)
+ register('a','派遣先担当者')
+ await send(provider,'clientStats',{},'',403)
+ register('a')
+ register('b')
+ delete cookies.a
+ await send(applicant,'clientStats',{},'',403)
+ await send(reviewer,'open',{},'',403)
+ const stats=await send(provider,'clientStats',{provider:'別の派遣元'})
+ assert.deepEqual(stats,{provider:profile.staffingCompanyName,clients:stats.clients})
+ assert.deepEqual(rankClients(stats.clients).rows.map(x=>[x.name,x.interview,x.commute]).sort(),[['テスト社',1,0],['サンプル工業',0,1]].sort())
+ assert.doesNotMatch(JSON.stringify(stats),/集計外|@|applicationId|actor|試験 花子|bankAccount|requestedAmount|routeFile|電話/)
+ assert.deepEqual((await send(provider,'clientStats',{},'',200,'b')).clients,[])
+ await send(applicant,'cancel',{},second.id)
+ assert.equal((await send(reviewer,'clientStats')).clients.length,1)
+ sql.prepare("UPDATE site_memberships SET page_access=? WHERE owner_id='a'").run(JSON.stringify(newProtection(crypto.randomUUID()).lock))
+ await send(provider,'clientStats',{},'',423)
+})
+test('派遣先別は支店、経路、再申請を重複計上せず、企業の表記ゆれ、同順位、分母、保存期限に対応',()=>{
+ const s=blankState(),now=Date.now()
+ function add(id,client,props={}){
+   s.expense_applications.push({applicationId:id,appliedAt:now,updatedAt:now,staffingCompanyName:'（株）派遣元',status:'submitted',...props})
+   if(props.kind==='commute')s.expense_applications.at(-1).client=client
+   else s.interviews.push({applicationId:id,client})
+ }
+ add('a','ＡＢＣ㈱',{status:'paid'})
+ add('b','abc 株式会社',{kind:'commute',status:'under_review'})
+ add('b','abc 株式会社',{kind:'commute'})
+ add('c','会社B',{status:'approved'})
+ add('d','会社C',{status:'returned'})
+ add('e','会社D',{status:'rejected'})
+ add('f','下書き',{status:'draft'})
+ add('g','取消',{status:'cancelled'})
+ add('h','期限切れ',{updatedAt:now-31*86400000})
+ add('i','未提出',{appliedAt:null})
+ add('j','別会社',{staffingCompanyName:'派遣元株式会社'})
+ const summary=expenseSummary(s,'株式会社派遣元',now)
+ const {total,rows}=rankClients(summary.clients)
+ assert.equal(total,5)
+ assert.deepEqual(rows.map(r=>r.rank),[1,2,2,2])
+ assert.deepEqual(rows.map(r=>r.share),[.4,.2,.2,.2])
+ assert.equal(rankClients(summary.clients,'commute').total,1)
+ assert.equal(rankClients(summary.clients,'interview').total,4)
+ assert.match(rankingHTML(summary),/40\.0%/)
+ assert.match(rankingHTML(summary,'commute'),/100\.0%/)
+ assert.equal(rankClients([]).total,0)
+ const empty=rankingHTML({provider:'<b>試作</b>',clients:[]})
+ assert.doesNotMatch(empty,/NaN|Infinity|<b>試作|三河モビリティ/)
+ assert.match(empty,/サンプルで見る/)
+ const many=rankingHTML({provider:'試作',clients:Array.from({length:8},(_,i)=>({name:'<script>'+i,interview:i+1,commute:0}))})
+ assert.equal(many.match(/<circle /g).length,6)
+ assert.match(many,/残り3社/)
+ assert.doesNotMatch(many,/<script>/)
+})

@@ -533,6 +533,11 @@ export function createMembership(data,{apply,modal,toast,careerPage}){
     header()
     return true
   }
+  function providerDesk(){
+    if(!account?.member||account.locked||account.active!=='company'||!account.profiles?.company)return ''
+    const desk=profileDesk('company',account.profiles.company)
+    return typeForDesk(desk)==='provider'?desk:''
+  }
   async function savedSkills(){
     const current=account
     if(!current?.member||current.locked)return null
@@ -562,5 +567,5 @@ export function createMembership(data,{apply,modal,toast,careerPage}){
     }:{}
     return {key,profile,filters}
   }
-  return {header,load,mount,openCalendar,savedSkills,matchContext}
+  return {header,load,mount,openCalendar,savedSkills,matchContext,providerDesk}
 }

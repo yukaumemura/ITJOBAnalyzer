@@ -2,6 +2,7 @@ import {registerFilters,registerRows} from './vehicle-register.js'
 import {withWeekdays} from './weekday-view.js'
 import {dateLabel as fullDay} from './calendar-model.js'
 import {profileSections,sheetActions} from './engineer-model.js'
+import {mountExpenseRanking} from './expense-ranking.js'
 import {openExpenses} from './expenses.js'
 import {openClaim} from './expense-entry.js'
 import {engineerPage,bindEngineer,captureDraft} from './engineer.js'
@@ -197,6 +198,7 @@ export function startPortal(root,account,{page,modal,fresh,toast,refreshBell,not
     const engineerContent=eng&&historyTitle?`<section class="eg eg-card ex-app ex-history" data-section="${tab}" aria-label="${historyTitle}"></section>`:
       profileTabs.length&&!inCalendar?engineerPage(tab,w,plans,drafts.get(tab)):''
     const insights=w.careerStats&&['companySkills','recommendations'].includes(tab)?
+      (provider&&tab==='companySkills'?'<section class="er-panel" data-er-self aria-label="派遣先別の交通費申請"></section>':'')+
       careerPage(w.careerStats,tab==='recommendations'?'recommend':'self'):''
     const contentHtml=`<div id="pt-view">${insights?insights:inCalendar||client&&tab==='home'?'':engineerContent?engineerContent:tab==='staff'&&w.directory?staff.directory():tab==='licenses'&&w.licenses?staff.licenses():tab==='briefing'?briefPage(w,briefPerson,{btn,panel,pick}):['offers','review'].includes(tab)?plans.view(tab):tab==='promo'?business.promo()+company.promo():tab==='voice'?company.voice():tab==='inbox'?inbox():summary()}</div>`
     // Preserve the photo editor only for rerenders of this exact actor snapshot.
@@ -217,6 +219,7 @@ export function startPortal(root,account,{page,modal,fresh,toast,refreshBell,not
     })
     if(person)root.querySelector('.es-person').replaceWith(person)
     rail=bindMemberRail(root,scrollTop)
+    if(provider&&tab==='companySkills')mountExpenseRanking(root.querySelector('[data-er-self]'),desk)
     business.mount()
     if(tab==='staff')staff.mount()
     if(!person){

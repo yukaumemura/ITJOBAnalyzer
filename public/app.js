@@ -1,3 +1,4 @@
+import {mountExpenseRanking} from './expense-ranking.js'
 import {businessWorkspace,desks} from './business-ui.js'
 import {buildDirectory,directoryForRows} from './business-feed.js'
 import {personalCandidate} from './personal-fit.js'
@@ -570,7 +571,7 @@ function renderMain() {
     heat = f.city ? companyHeat(regionData, f, month, a) : []
     $('#content').innerHTML = (region.missing?'':'<section class="rg rg-card" id="rg-top" aria-label="地域分析の視点と絞り込み"></section>') + studio.banner() + areaTitle(region) + '<div id="ca-area"></div>' + intro(region) +
       (region.missing ? unknownArea(region) :
-        '<div id="az-quick">'+kpis()+'</div><div id="rg-spot"></div><div id="az-report"></div><div id="az-old">'+
+        '<div id="az-quick">'+kpis()+'</div><div id="rg-spot"></div><section id="er-area" class="er-panel" aria-label="派遣先別の交通費申請" hidden></section><div id="az-report"></div><div id="az-old">'+
         areaOverview(region) +
         `<div class="grid hero">${mapCard()}${workloadCard(a.rows.map(statusView.enrich),month)}</div>` +
         '<div id="rg-home"><section class="rg rg-card" id="rg-body" aria-label="地域別アクションとグラフ"></section></div>'+
@@ -592,6 +593,14 @@ function renderMain() {
     })
     const dropAtlas=mountAtlas({root:$('#content'),data:regionData,f,month,a,region,enrich:statusView.enrich,choose,modal,toast,openJobs:openAtlasJobs,
       onPage:tab=>{
+        const ranking=$('#er-area')
+        if(ranking){
+          ranking.hidden=tab!==0&&tab!==12
+          if(!ranking.hidden&&!ranking.hasChildNodes())Promise.resolve(initialMember).then(()=>{
+            const desk=membership.providerDesk()
+            if(desk&&ranking.isConnected&&!ranking.hidden&&!ranking.hasChildNodes())mountExpenseRanking(ranking,desk)
+          })
+        }
         if(!pro)return
         const target=$(tab?'#rg-spot':'#rg-home')
         if(extra.parentElement!==target)target.append(extra)
