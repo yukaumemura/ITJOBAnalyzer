@@ -4216,7 +4216,7 @@ test('職務経歴の複数社の一括追加と個別・複数削除で残る�
 })
 
 // Exercise the same click handlers and named form controls as the education page.
-function careerEditor(t,items){
+function careerEditor(t,items,prepare=()=>({})){
  const button=()=>({setAttribute(key,value){this[key]=value}})
  const messages=[],picker={parentElement:{},replaceChildren(...options){this.options=options}}
  const rows=[],added=[]
@@ -4255,7 +4255,7 @@ function careerEditor(t,items){
      else globalThis[key]=value
    }
  })
- bindEngineer({root,tab:'education',w:{engineer:{careers:items}},toast:s=>messages.push(s)})
+ bindEngineer({root,tab:'education',w:{engineer:{careers:items}},toast:s=>messages.push(s),...prepare(form)})
  const click=(eg,index=0)=>{
    const target={dataset:{eg},closest:s=>s==='[data-segment]'?rows[index]:target}
    form.onclick({target})
@@ -4330,4 +4330,170 @@ test('50社に達すると全社の複製ボタンが無効になり、上限を
  assert.ok(rows.every(disabled))
  click('copyCareer')
  assert.equal(rows.length,50)
+})
+
+// Drive the real school actions alongside one employer to catch cross-list changes.
+function schoolEditor(t,records){
+ const rows=[],added=[],confirmations=[],sort=[{},{}],quantity={value:'1'},add={},drop={}
+ const control=()=>({setAttribute(k,v){this[k]=v}})
+ function sheet(item){
+   const i=rows.length,number={textContent:(i+1)+'校目'},pick={...control(),closest:()=>row,focus(){row.focused=true}}
+   const nodes={'[data-school-number]':number,'[data-school-name]':{},'[data-pick-row]':pick,
+     '[data-eg="removeSchool"]':control(),'[data-eg="copySchool"]':{},table:control()}
+   const fields=Object.fromEntries(['outDate','school','degree','faculty','department','major','graduation','inYear','inMonth'].map(key=>[key,{
+     ...control(),name:`schools-${i}-${key}`,value:item[key]??'',dataset:{},validity:{valid:true},
+     focus(){row.focused=true},closest:()=>row
+   }]))
+   fields.outDate.nextElementSibling={...control(),matches:s=>s==='.eg-month-open'}
+   if(item.partial)fields.outDate.dataset.partial=item.partial
+   const row={dataset:{},fields,nodes,pick,number,querySelectorAll:()=>Object.values(fields),
+     querySelector:s=>nodes[s]??fields.outDate,scrollIntoView(){this.scrolled=true},remove(){rows.splice(rows.indexOf(row),1)}}
+   rows.push(row)
+ }
+ records.forEach(sheet)
+ const box={children:rows,get childElementCount(){return rows.length},get lastElementChild(){return rows.at(-1)},
+   querySelector:()=>rows.find(row=>row.pick.checked),replaceChildren(...sorted){rows.splice(0,rows.length,...sorted)},
+   insertAdjacentHTML(where,html){
+     assert.equal(where,'beforeend')
+     added.push(html)
+     for(const record of html.split('<div data-segment="schools">').slice(1)){
+       const item=Object.fromEntries([...record.matchAll(/name="schools-\d+-(\w+)" value="([^"]*)"/g)].map(m=>[m[1],m[2]]))
+       item.partial=record.match(/data-partial="([^"]+)"/)?.[1]
+       sheet(item)
+     }
+   }}
+ const nodes={'[data-segments="schools"]':box,'[data-school-quantity]':quantity,'[data-eg="newSchool"]':add,
+   '[data-eg="deleteRows"][data-id="schools"]':drop,'.pt-error':{}}
+ let saved
+ const employer={id:'unchanged',from:'2020-01',role:'開発',company:'勤務先'}
+ const {form,rows:careers,messages}=careerEditor(t,[employer],form=>{
+   const one=form.querySelector,all=form.querySelectorAll
+   form.querySelector=s=>nodes[s]??one(s)
+   form.querySelectorAll=s=>{
+     if(s==='[data-segment="schools"]')return rows
+     if(s==='[data-pick-row="schools"]:checked')return rows.filter(r=>r.pick.checked).map(r=>r.pick)
+     if(s.includes('copySchool'))return [add,...rows.map(r=>r.nodes['[data-eg="copySchool"]'])]
+     if(s.includes('sortSchools'))return sort
+     return all(s)
+   }
+   return {editForm(title,html){
+     const dialog={title,html,closest:()=>({close(){}})}
+     confirmations.push(dialog)
+     return dialog
+   },save:change=>{saved=change.data}}
+ })
+ function click(eg,i=0){
+   const target={dataset:{eg,id:'schools'},closest:s=>s==='[data-segment]'?rows[i]:target}
+   form.onclick({target})
+ }
+ const save=async()=>{await form.onsubmit({preventDefault(){}});return saved}
+ return {form,rows,added,careers,quantity,add,sort,confirmations,click,save,messages}
+}
+
+test('学校を複製すると編集中の卒業年月・学校名・学部・専攻・区分と旧入学年月を引き継ぎ、職歴には影響しない',async t=>{
+ const call=trial(t)
+ const editor=schoolEditor(t,[{school:'初期名',degree:'大学卒業',outDate:'2021-02',inYear:'2017',inMonth:'4',faculty:'工学部',department:'情報学科',major:'情報工学',graduation:'卒業'}])
+ const {rows,form,click,added,messages}=editor
+ const first=rows[0]
+ first.fields.school.value='編集後の学校'
+ first.fields.outDate.value='2021-10'
+ first.pick.checked=true
+ click('copySchool')
+ assert.equal(rows.length,2)
+ assert.equal(rows[0],first)
+ assert.ok(rows[1].focused&&rows[1].scrolled&&!rows[1].pick.checked)
+ assert.equal(messages.at(-1),'学歴を1校複製しました。')
+ assert.equal(form.dataset.dirty,'yes')
+ assert.match(added[0],/name="schools-1-outDate" value="2021-10"/)
+ assert.match(added[0],/name="schools-1-degree"[^]*?value="大学卒業" selected/)
+ assert.match(added[0],/name="schools-1-graduation"[^]*?value="卒業" selected/)
+ for(const k of ['school','faculty','department','major','inYear','inMonth'])assert.equal(rows[1].fields[k].value,first.fields[k].value)
+ rows[1].fields.school.value='別の学校'
+ const values=await editor.save()
+ assert.equal(values.careers[0].id,'unchanged')
+ assert.deepEqual(values.schools.map(s=>[s.school,s.outYear,s.outMonth]),[['編集後の学校','2021','10'],['別の学校','2021','10']])
+ const w=await call(ownDesk,'engineerSection','education',{schools:values.schools})
+ assert.deepEqual(w.engineer.education.schools.map(s=>s.school),['編集後の学校','別の学校'])
+ const page=engineerPage('education',w)
+ assert.match(page,/入力欄 2校分 \/ 最大50校　入力済み 2校/)
+ assert.equal((page.match(/data-eg="copySchool"/g)||[]).length,2)
+ assert.equal((page.match(/data-eg="addSchool"/g)||[]).length,3)
+ assert.match(page,/aria-label="2校目の学歴を削除"/)
+ assert.match(page,/aria-label="卒業年月で並べ替え"/)
+})
+
+test('卒業年月を数値順に並替、同月は安定、年だけの学歴は同年の最後、年なしは末尾で再採番',async t=>{
+ const e=schoolEditor(t,[
+   {school:'在学中'},{school:'二月',outDate:'2023-02'},{school:'年のみ',partial:'2023-',outDate:'2023年--月'},
+   {school:'一校目',outDate:'2023-10'},{school:'前年',outDate:'2022-12'},{school:'二校目',outDate:'2021-01'},
+   {school:'月のみ',partial:'-03',outDate:'----年03月'},{}
+ ])
+ const {rows,careers,click,form,messages}=e,original=[...rows]
+ original[5].fields.outDate.value='2023-10'
+ original[5].pick.checked=true
+ for(const [suffix,order,label] of [['Desc',[3,5,1,2,4,0,6,7],'新しい順'],['Asc',[4,1,3,5,2,0,6,7],'古い順']]){
+   delete form.dataset.dirty
+   click('sortSchools'+suffix)
+   assert.equal(form.dataset.dirty,'yes')
+   assert.equal(messages.at(-1),'卒業年月（'+label+'）に並び替えました。')
+   for(const [i,source] of order.entries()){
+     const row=rows[i]
+     assert.equal(row,original[source])
+     assert.equal(row.number.textContent,(i+1)+'校目')
+     assert.equal(row.pick['aria-label'],'学歴 '+(i+1)+'を選択')
+     assert.equal(row.nodes['[data-eg="removeSchool"]']['aria-label'],(i+1)+'校目の学歴を削除')
+     assert.equal(row.fields.outDate.nextElementSibling['aria-label'],'学歴 '+(i+1)+'の卒業年月を選択')
+     for(const [k,el] of Object.entries(row.fields))assert.equal(el.name,'schools-'+i+'-'+k)
+   }
+   assert.ok(rows[order.indexOf(5)].pick.checked)
+   assert.equal(careers[0].dataset.careerId,'unchanged')
+   const values=await e.save()
+   assert.deepEqual(values.schools.map(s=>s.school),order.slice(0,-1).map(i=>original[i].fields.school.value))
+ }
+ click('copySchool',4)
+ assert.equal(rows.at(-1).fields.outDate.dataset.partial,'2023-')
+ const data=await e.save()
+ assert.deepEqual(data.schools.slice(-2).map(s=>[s.outYear,s.outMonth]),[['','3'],['2023','']])
+})
+test('1校追加・まとめて追加・個別削除と選択削除は他の学校を保持し、全削除後は空の1校を表示',async t=>{
+ const e=schoolEditor(t,[{school:'甲校'},{school:'乙校'},{school:'丙校'}])
+ const {rows,click,confirmations,sort}=e
+ click('addSchool')
+ assert.equal(rows.length,4)
+ e.quantity.value='2'
+ click('newSchool')
+ assert.equal(rows.length,6)
+ click('removeSchool',3)
+ assert.equal(rows.length,5)
+ assert.equal(confirmations.length,0)
+ click('removeSchool',1)
+ assert.equal(rows.length,5)
+ assert.match(confirmations[0].html,/乙校/)
+ assert.doesNotMatch(confirmations[0].html,/甲校|丙校/)
+ confirmations[0].onsubmit({preventDefault(){}})
+ assert.equal(rows.length,4)
+ assert.equal(rows[1].fields.school.value,'丙校')
+ assert.equal(rows[1].fields.school.name,'schools-1-school')
+ for(const r of rows)r.pick.checked=true
+ click('deleteRows')
+ assert.match(confirmations[1].html,/甲校.*丙校/)
+ confirmations[1].onsubmit({preventDefault(){}})
+ assert.equal(rows.length,1)
+ assert.equal(rows[0].number.textContent,'1校目')
+ assert.ok(sort.every(b=>b.disabled))
+ assert.deepEqual((await e.save()).schools,[])
+})
+test('学歴は50校で追加・複製を停止し、1校削除すると再開できる',t=>{
+ const {rows,click,quantity,add,sort}=schoolEditor(t,Array.from({length:49},()=>({})))
+ const locked=row=>row.nodes['[data-eg="copySchool"]'].disabled
+ assert.ok(!quantity.disabled&&!add.disabled)
+ click('copySchool')
+ assert.equal(rows.length,50)
+ assert.ok(rows.every(locked)&&quantity.disabled&&add.disabled)
+ assert.ok(sort.every(b=>!b.disabled))
+ click('copySchool')
+ assert.equal(rows.length,50)
+ click('removeSchool',0)
+ assert.equal(rows.length,49)
+ assert.ok(!rows.some(locked)&&!quantity.disabled&&!add.disabled)
 })
