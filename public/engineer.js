@@ -22,7 +22,7 @@ import {states,certificates} from './development-model.js'
 import {lookupLicense,licenseId,matching} from './license-catalog.js'
 import {licenseFields,bindLicenses,licenseNote} from './license-fields.js'
 import {licenseState,norm} from './work-model.js'
-import {fields,careerExample,careerDetails,splitCareer,projectKeys,projectMeta,projectLimit,projectPeriodError,careerProjects,transportOperator,buildingDetails,isHouse,contactFullName,sharedPhones,samePhoneText,addressDigits,addressPartValues,streetFromParts,addressLineLimit,profileSections,overviewFields,birthText,ageOn,totals,legFare,commuteCost,interviewCost,interviewLegForEntry,asCommute,employed,schoolRows,legacyHomeFields,contactRows,skillGroups,licenseGroups,levels,completeness} from './engineer-model.js'
+import {fields,trainingPeriodError,trainingSchoolFromCourse,careerExample,careerDetails,splitCareer,projectKeys,projectMeta,projectLimit,projectPeriodError,careerProjects,transportOperator,buildingDetails,isHouse,contactFullName,sharedPhones,samePhoneText,addressDigits,addressPartValues,streetFromParts,addressLineLimit,profileSections,overviewFields,birthText,ageOn,totals,legFare,commuteCost,interviewCost,interviewLegForEntry,asCommute,employed,schoolRows,legacyHomeFields,contactRows,skillGroups,licenseGroups,levels,completeness} from './engineer-model.js'
 
 const day=v=>h(v||'').replaceAll('-','/')
 const number=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2})
@@ -52,6 +52,7 @@ function graduationDate({outYear,outMonth},index,label){
  const value=partial?`${year||'----'}年${month||'--'}月`:date
  return `<div class="eg-line eg-contact-input input-group"><input ${attr} name="schools-${index}-outDate" value="${h(value)}" class="form-control" aria-label="${label}の卒業年月" min="1900-01" max="${graduationMaxYear}-12">${historyMonthButton(label,'卒業年月')}</div>`
 }
+const trainingMonth=value=>value?value.replace('-','年')+'月':'----年--月'
 const control=(group,values,prefix='',cell=false)=>key=>{
  const [label,type='text',min,max,step=1]=fields[group][key],name=prefix+key
  const isStopName=group==='stops'&&key==='name'
@@ -65,7 +66,7 @@ const control=(group,values,prefix='',cell=false)=>key=>{
  let input
  if(legCell&&['from','to','operator','line'].includes(key)){
    input=`<textarea name="${name}" class="form-control eg-leg-text" aria-label="${label}" rows="1" maxlength="150"${required?' required':''}>${h(value)}</textarea>`
- }else if(group==='careers'&&type==='textarea'){
+ }else if(historyKind(group)&&type==='textarea'){
    const rows=key==='detail'?4:key==='environment'?5:2
    const text=key==='environment'?orderedEnvironment(value):value
    input=`<textarea name="${name}" class="form-control" aria-label="${label}" rows="${rows}" maxlength="${max}">${h(text)}</textarea>`
@@ -89,8 +90,9 @@ const control=(group,values,prefix='',cell=false)=>key=>{
  if(group==='careers'&&(key==='phase'||key==='style')){
    input+=`<button type="button" class="cs-row-pick" data-career-picker="${key}" aria-label="${label}を選択" title="${label}を選択" aria-haspopup="dialog">${I('search',17)}<span>選択</span></button>`
  }
- if(group==='careers'&&type==='month'){
+ if(historyKind(group)&&type==='month'){
    input+=historyMonthButton(segmentName(group,Number(prefix.split('-')[1])),label)
+   if(group==='trainingSchools')input+=`<span class="eg-training-month" aria-hidden="true">${h(trainingMonth(value))}</span>`
  }
  if(legCell&&key==='to'){
    const action=segmentName(group,Number(prefix.split('-')[1]))+'の'+label+'を検索'
@@ -122,7 +124,7 @@ const headingMap={
  commute:['交通費','最寄り交通機関の№を選ぶと、「派遣面接の交通費（1回分）」の経路に反映されます。'],
  interviewExpense:['面接交通費申請','最寄り交通機関で選んだ区間に出発地や運賃を入力し、面接1回分の交通費を申請できます。'],
  monthlyCommute:['通勤費申請','「面接の経路を使う」で、申請者情報・案件先情報・経路を引き継げます。'],
- education:['学歴・職務経歴','学歴は学校ごとに、職務経歴は勤務先ごとに追加できます。年月欄を開き、西暦4桁を入力して月を選び、「決定」を押してください。'],
+ education:['学歴・職務経歴','学校・職業訓練校・勤務先ごとに追加できます。年月欄を開き、西暦4桁を入力して月を選び、「決定」を押してください。'],
  skills:['ITスキル・開発経験','1行に1つずつ入力してください。保存すると本人のスキルシートにも反映されます。空行は保存されません。'],
  licenses:['ライセンス','資格・免許・検定の取得状況と更新期限を管理します。'],
  courses:['職業訓練・研修','受講した講座と研修の進捗を管理します。'],
@@ -317,6 +319,7 @@ const entryTables={
  skills:{title:'保有スキル',action:'newSkill',add:'スキル追加',row:'スキル',limit:50,
    note:'経験期間は年と月（0〜11）に分けて入力します。最終使用年は西暦で入力してください。'},
  schools:{title:'学歴',action:'newSchool',add:'学歴を追加',row:'学歴',limit:50},
+ trainingSchools:{title:'職業訓練校通学歴',action:'newTrainingSchool',add:'通学歴を追加',row:'職業訓練校',limit:50},
  careers:{title:'職務経歴',action:'newCareer',add:'職務経歴を追加',row:'職務経歴',limit:50,
    note:'在職中の勤務先は退社年月を空欄にしてください。'},
  stops:{title:'最寄り交通機関',action:'newStop',add:'新規交通機関を追加',row:'交通機関',
@@ -327,16 +330,18 @@ const entryTables={
    note:'定期代は1か月分、距離と時間は片道分を入力します。表の金額は1日分、月額は下の比較欄に表示します。'}
 }
 const segmentRequired=(kind,key)=>kind==='skills'?['name','level'].includes(key):kind==='stops'?key==='name':
- kind==='careers'?['from','company','role'].includes(key):['routes','interviewLegs'].includes(kind)&&['from','to'].includes(key)
+ kind==='trainingSchools'?key==='school':kind==='careers'?['from','company','role'].includes(key):['routes','interviewLegs'].includes(kind)&&['from','to'].includes(key)
 const entryLimit=kind=>entryTables[kind].limit??30
 const segmentStarted=item=>Object.entries(item).some(([key,v])=>key!=='id'&&key!=='suggestedFrom'&&String(v??'').trim()!=='')
 const segmentName=(kind,index)=>`${entryTables[kind].row} ${index+1}`
 const amountCell=v=>v==null?'—':number(v)
 const yen=v=>v==null?'—':number(v)+' 円'
 const entryColumns=kind=>sheetKinds.includes(kind)?displayColumns(kind):Object.keys(fields[kind])
-// Schools and employers each use one numbered sheet per record.
-const historyKind=kind=>kind==='schools'||kind==='careers'
+// All three histories share the same numbered sheet and editing controls.
+const historyKind=kind=>Object.hasOwn(historyTypes,kind)
 const historyTypes={
+ trainingSchools:{unit:'校',record:'通学歴',place:'訓練校',name:'school',placeholder:'訓練校名未入力',icon:'clipboard-list',date:'入校年月',
+   tag:'training',quantity:'training',addOne:'addTrainingSchool',copy:'copyTrainingSchool',remove:'removeTrainingSchool',sort:'sortTrainingSchools'},
  schools:{unit:'校',record:'学歴',place:'学校',name:'school',placeholder:'学校名未入力',icon:'book-open',date:'卒業年月',
    tag:'school',quantity:'school',addOne:'addSchool',copy:'copySchool',remove:'removeSchool',sort:'sortSchools'},
  careers:{unit:'社',record:'職歴',place:'勤務先',name:'company',placeholder:'会社名未入力',icon:'briefcase-business',date:'入社年月',
@@ -349,14 +354,14 @@ function historyCount(kind,slots,used){
 function historyQuantity(available,unit){
  return Array.from({length:available||1},(_,i)=>`<option value="${available?i+1:0}">${available?i+1:0}${unit}</option>`).join('')
 }
-function historyBar(kind,item,index){
+function historyBar(kind,item,index,full){
  const {unit,record,name,placeholder,icon,tag,addOne,copy,remove}=historyTypes[kind]
  return `<div class="eg-history-bar">
    <h3>${I(icon,18)}<span data-${tag}-number>${index+1}${unit}目</span><span data-${tag}-name>${h(item[name]?.trim()||placeholder)}</span></h3>
    <div class="eg-history-actions">
      <button type="button" data-eg="${remove}" class="eg-btn eg-danger" aria-label="${index+1}${unit}目の${record}を削除">${I('minus',16)}この${record}を削除</button>
-     <button type="button" data-eg="${addOne}" class="eg-btn">${I('plus',16)}1${unit}追加</button>
-     <button type="button" data-eg="${copy}" class="eg-btn">${I('copy',16)}この${record}を複製</button>
+     <button type="button" data-eg="${addOne}" class="eg-btn"${full?' disabled':''}>${I('plus',16)}1${unit}追加</button>
+     <button type="button" data-eg="${copy}" class="eg-btn"${full?' disabled':''}>${I('copy',16)}この${record}を複製</button>
    </div>
  </div>`
 }
@@ -395,9 +400,9 @@ function projectPanel(item){
  </section>`
 }
 
-function historySheet(kind,item,index){
- const school=kind==='schools',label=segmentName(kind,index)
- if(!school)item=splitCareer(item)
+function historySheet(kind,item,index,full=false){
+ const school=kind==='schools',career=kind==='careers',label=segmentName(kind,index)
+ if(career)item=splitCareer(item)
  const controlFor=control(kind,item,kind+'-'+index+'-',true)
  const input=key=>controlFor(key).replace('aria-label="',`aria-label="${label}の`)
  const withUnit=(key,unit)=>input(key).replace('</div>',`<span class="input-group-text">${unit}</span></div>`)
@@ -410,26 +415,38 @@ function historySheet(kind,item,index){
  ]:entryColumns(kind).map(key=>[fields[kind][key][0],input(key),segmentRequired(kind,key)])
  const id=kind==='careers'&&item.id?` data-career-id="${h(item.id)}"`:''
  const columns=school?'<col class="eg-school-group"><col class="eg-school-key">':'<col class="eg-career-group"><col class="eg-career-key">'
- const detailStart=lines.length-Object.keys(careerDetails).length
+ const detailStart=career?lines.length-Object.keys(careerDetails).length:lines.length
  const body=lines.map(([title,field,required],i)=>{
-   const heading=!school&&i>=detailStart?title.replace('・','・<wbr>'):title
+   const heading=career&&i>=detailStart?title.replace('・','・<wbr>'):title
    const group=school&&i===1?'<th rowspan="4" scope="rowgroup">名前</th>':
-     !school&&i===detailStart?`<th rowspan="${Object.keys(careerDetails).length}" scope="rowgroup"><span class="eg-career-detail-title">担当業務・実績</span></th>`:''
+     career&&i===detailStart?`<th rowspan="${Object.keys(careerDetails).length}" scope="rowgroup"><span class="eg-career-detail-title">担当業務・実績</span></th>`:''
    const span=(school?i===0||i===5:i<detailStart)?' colspan="2"':''
    const mark=required?'<span class="eg-required">必須</span>':''
    return `<tr><td>${i+1}</td>${group}<th scope="row"${span}>${mark}${heading}</th><td>${field}</td></tr>`
  }).join('')
  return `<div data-segment="${kind}"${id}>
-   ${historyBar(kind,item,index)}
-   ${school?'':projectPanel(item)}
-   <table class="${school?'eg-school-sheet':'eg-career-sheet'}" aria-label="${label}">
+   ${historyBar(kind,item,index,full)}
+   ${career?projectPanel(item):''}
+   <table class="${school?'eg-school-sheet':career?'eg-career-sheet':'eg-training-sheet'}" aria-label="${label}">
      <colgroup><col class="eg-history-no">${columns}<col></colgroup>
      <thead><tr><th scope="col"><label class="eg-row-select"><input type="checkbox" data-pick-row="${kind}" aria-label="${label}を選択"><span>No.</span></label></th><th scope="col" colspan="2">内容</th><th scope="col">記入欄</th></tr></thead>
      <tbody>${body}</tbody>
    </table>${admission}
  </div>`
 }
-function historyList(kind,items){
+function trainingIntro(courses){
+ const note=hint('訓練校やコースごとに入力します。受講中は修了・退校年月を空欄にしてください。訓練内容は実務経験に含めません。')
+ if(!courses.length)return note
+ const options=courses.map((c,i)=>`<option value="${i}">${h([c.start.slice(0,7),c.org,c.name].filter(Boolean).join('　'))}</option>`).join('')
+ return note+`<div class="eg-training-import">
+   <label>職業訓練・研修から転記<select class="form-select" data-training-source>
+     <option value="">登録済みの講座を選択</option>${options}
+   </select></label>
+   <button type="button" class="eg-btn" data-eg="importTraining" disabled>通学歴に転記</button>
+   <small>転記後に変更しても元の講座は変わりません。</small>
+ </div>`
+}
+function historyList(kind,items,courses=[]){
  const {title,action,add,limit,note}=entryTables[kind]
  const career=kind==='careers',slots=Math.max(1,items.length),used=items.filter(segmentStarted).length
  const {date,sort,quantity,unit,addOne,place}=historyTypes[kind]
@@ -446,8 +463,8 @@ function historyList(kind,items){
      <button type="button" class="eg-btn eg-primary" data-eg="${action}"${slots>=limit?' disabled':''}>${I('plus',16)}${add}</button>
      ${career?`<button type="button" class="eg-btn eg-primary" data-eg="careerSkills" aria-haspopup="dialog">${I('search',16)}開発・運用環境を選択</button>`:''}
    </div>`
- const records=(items.length?items:[{}]).map((item,i)=>historySheet(kind,item,i)).join('')
- const intro=career?`<div class="eg-career-example">${hint(note+' 追加する社数を選ぶと、末尾にまとめて追加できます。空欄の職歴は保存されません。')}<label class="cs-destination input-group" hidden><span class="input-group-text">反映先</span><select data-skill-target class="form-select" aria-label="スキルの反映先"></select></label>${commands('careerExample','架空の記入例を入力')}</div>`:hint('卒業年月が未入力の学校は、どちらの順でも最後に並びます。空欄の学歴は保存されません。')
+ const records=(items.length?items:[{}]).map((item,i)=>historySheet(kind,item,i,slots>=limit)).join('')
+ const intro=kind==='trainingSchools'?trainingIntro(courses):career?`<div class="eg-career-example">${hint(note+' 追加する社数を選ぶと、末尾にまとめて追加できます。空欄の職歴は保存されません。')}<label class="cs-destination input-group" hidden><span class="input-group-text">反映先</span><select data-skill-target class="form-select" aria-label="スキルの反映先"></select></label>${commands('careerExample','架空の記入例を入力')}</div>`:hint('卒業年月が未入力の学校は、どちらの順でも最後に並びます。空欄の学歴は保存されません。')
  const more=`<button type="button" class="eg-btn eg-history-more" data-eg="${addOne}">${I('plus',18)}${place}をもう1${unit}追加</button>`
  return card(title,`${intro}<div data-segments="${kind}">${records}</div>${more}`,tools,'eg-history-card eg-history-list')
 }
@@ -620,7 +637,9 @@ function education(p){
    <tbody><tr>${statusKeys.map(key=>`<td>${statusField(key)}</td>`).join('')}</tr></tbody>
  </table>`
  return card('就業状況',status,'','eg-history-card')+
-   historyList('schools',schoolRows(p.education))+historyList('careers',p.careers)
+   historyList('schools',schoolRows(p.education))+
+   historyList('trainingSchools',p.education.trainingSchools||[],p.courses)+
+   historyList('careers',p.careers)
 }
 function contract(w){
  const r=rows('contract',w.engineer.contract)
@@ -665,7 +684,8 @@ function sectionValues(form,tab,draft=false){
  if(tab==='skills')return {skills:readSegments(form,'skills',false,draft)}
  if(tab==='education')return {
    judge:form.elements.namedItem('judge').value,employment:form.elements.namedItem('employment').value,
-   schools:readSegments(form,'schools',false,draft),careers:readSegments(form,'careers',false,draft)
+   schools:readSegments(form,'schools',false,draft),trainingSchools:readSegments(form,'trainingSchools',false,draft),
+   careers:readSegments(form,'careers',false,draft)
  }
  if(travelPage(tab)){
    const kind=pageSheet(tab)
@@ -822,6 +842,13 @@ function readSegments(form,kind,refresh=false,keepBlanks=false){
    const key=inputKey
    const item=inputValues(kind,controls)
    if(kind==='careers')readProjects(row,item,keepBlanks,refresh)
+   if(refresh&&kind==='trainingSchools'){
+     controls.find(el=>key(el)==='to').setCustomValidity(trainingPeriodError(item))
+     for(const el of controls)if(el.type==='month'){
+       const text=el.parentElement.querySelector('.eg-training-month')
+       if(text.textContent!==trainingMonth(el.value))text.textContent=trainingMonth(el.value)
+     }
+   }
    if(refresh&&sheetKinds.includes(kind))syncDuration(row,item,segmentName(kind,i))
    if(kind==='interviewLegs'||kind==='routes'){
      const walk=item.by==='徒歩'
@@ -880,7 +907,7 @@ function readSegments(form,kind,refresh=false,keepBlanks=false){
  if(refresh){
    const counter=form.querySelector(`[data-trip-count="${kind}"]`)
    const count=historyKind(kind)?historyCount(kind,rows.length,items.length):items.length+' / '+entryLimit(kind)+' 件'
-   if(counter.textContent!==count)counter.textContent=count
+   if(counter&&counter.textContent!==count)counter.textContent=count
  }
  return items
 }
@@ -969,6 +996,7 @@ function setupForm(form,tab,w,save,drafts,syncClaim){
    if(tab==='skills')readSegments(form,'skills',true)
    if(tab==='education'){
      const schools=readSegments(form,'schools',true),careers=readSegments(form,'careers',true)
+     readSegments(form,'trainingSchools',true)
      const auto=val('judge')!=='手動設定'
      field('employment').disabled=auto
      if(auto)field('employment').value=employed({...w.engineer,education:{judge:'自動判定',schools},careers},w.today)
@@ -987,7 +1015,11 @@ function setupForm(form,tab,w,save,drafts,syncClaim){
    }
  }
  form.oninput=e=>{
-   if(tab==='education'&&(e.target.hasAttribute?.('data-project-select')||e.target.hasAttribute?.('data-skill-target')||e.target.hasAttribute?.('data-career-quantity')||e.target.hasAttribute?.('data-school-quantity')))return
+   if(tab==='education'&&e.target.hasAttribute?.('data-training-source')){
+     form.querySelector('[data-eg="importTraining"]').disabled=e.target.value===''
+     return
+   }
+   if(tab==='education'&&(e.target.hasAttribute?.('data-project-select')||e.target.hasAttribute?.('data-skill-target')||e.target.hasAttribute?.('data-career-quantity')||e.target.hasAttribute?.('data-school-quantity')||e.target.hasAttribute?.('data-training-quantity')))return
    if(travelPage(tab)&&e.target.closest?.('[data-claim-fields]'))return
    if(travelPage(tab)&&e.target.hasAttribute?.('data-duration')){
      if(!e.target.validity.badInput)writeDuration(e.target.closest('tr'),e.target.value,editFare)
@@ -1188,6 +1220,7 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
  }
  if(tab==='education'){
    syncHistoryTools('schools')
+   syncHistoryTools('trainingSchools')
    syncHistoryTools('careers')
  }
  function removeHistory(kind,targets){
@@ -1197,7 +1230,7 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
    if(!filled)return apply()
    const {tag,unit,record}=historyTypes[kind]
    const labels=targets.map(row=>`<li>${h(row.querySelector(`[data-${tag}-number]`).textContent)}　${h(row.querySelector(`[data-${tag}-name]`).textContent)}</li>`).join('')
-   const confirm=editForm(entryTables[kind].title+'を削除',`<p>次の${targets.length}${unit}分の${record}を削除しますか？</p><ul class="eg-removal-list">${labels}</ul><p>「変更を保存」を押すと、削除が確定します。</p>`,kind==='schools'?'removeSchools':'removeEmployers','','削除する')
+   const confirm=editForm(entryTables[kind].title+'を削除',`<p>次の${targets.length}${unit}分の${record}を削除しますか？</p><ul class="eg-removal-list">${labels}</ul><p>「変更を保存」を押すと、削除が確定します。</p>`,kind==='schools'?'removeSchools':kind==='trainingSchools'?'removeTrainingSchools':'removeEmployers','','削除する')
    confirm.onsubmit=e=>{
      e.preventDefault()
      confirm.closest('dialog').close()
@@ -1298,11 +1331,11 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
    })
    box.replaceChildren(...entries.map(entry=>entry.row))
    renumberSegments(kind,box.children)
-   if(kind==='careers')careerPicker.refresh()
+   if(kind==='careers'||kind==='trainingSchools')careerPicker.refresh()
    dirty()
    toast(`${historyTypes[kind].date}（${descending?'新しい順':'古い順'}）に並び替えました。`)
  }
- function segment(kind,removed,copied,amount=1){
+ function segment(kind,removed,copied,amount=1,notice=''){
    const box=view.querySelector(`[data-segments="${kind}"]`)
    const {action}=entryTables[kind],limit=entryLimit(kind)
    const button=view.querySelector(`[data-eg="${action}"]`)
@@ -1343,7 +1376,7 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
    }
    button.disabled=rows.length>=limit
    if(historyKind(kind))syncHistoryTools(kind)
-   if(kind==='careers')careerPicker.refresh()
+   if(kind==='careers'||kind==='trainingSchools')careerPicker.refresh()
    sheets[kind]?.sync()
    dirty()
    if(replaceRoute)return
@@ -1351,9 +1384,36 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
    if(historyKind(kind)){
      const {unit}=historyTypes[kind],{title}=entryTables[kind]
      focus.closest('[data-segment]').scrollIntoView({block:'start',inline:'nearest'})
-     if(copied)toast(`${title}を1${unit}複製しました。`)
+     if(copied)toast(notice||`${title}を1${unit}複製しました。`)
      else if(!removed)toast(`${title}を${amount}${unit}分追加しました。`)
    }else focus.scrollIntoView({block:'nearest',inline:'nearest'})
+ }
+ function importTraining(){
+   const source=view.querySelector('[data-training-source]')
+   if(source.value==='')return
+   const value=trainingSchoolFromCourse(p.courses[Number(source.value)])
+   const rows=[...view.querySelectorAll('[data-segment="trainingSchools"]')]
+   let blank
+   for(const row of rows){
+     const controls=segmentInputs(row)
+     const item=inputValues('trainingSchools',controls)
+     if(item.from===value.from&&item.course===value.course&&item.school===value.school){
+       row.scrollIntoView({block:'center'})
+       return toast('同じ訓練校・コース・入校年月の通学歴があります。')
+     }
+     if(!blank&&!row.querySelector('[data-pick-row]').checked&&controls.every(el=>!el.value&&el.validity.valid))blank=row
+   }
+   if(!blank&&rows.length>=entryLimit('trainingSchools'))return toast('通学歴は50校まで登録できます。')
+   source.value=''
+   view.querySelector('[data-eg="importTraining"]').disabled=true
+   const notice='講座を転記しました。内容を確認し「変更を保存」を押してください。'
+   if(!blank)return segment('trainingSchools',null,[value],1,notice)
+   for(const el of segmentInputs(blank))el.value=value[inputKey(el)]
+   careerPicker.refresh()
+   dirty()
+   blank.querySelector('[name$="-school"]').focus({preventScroll:true})
+   blank.scrollIntoView({block:'start'})
+   toast(notice)
  }
  function insertCareerExample(){
    const box=view.querySelector('[data-segments="careers"]')
@@ -1590,6 +1650,13 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
     case 'reuseInterview':return reuseInterview()
     case 'newRoute':return addRow('routes')
     case 'dropSegment':return segment(id,target.closest('[data-segment]'))
+    case 'importTraining':return importTraining()
+    case 'newTrainingSchool':return segment('trainingSchools',null,null,Number(view.querySelector('[data-training-quantity]').value))
+    case 'addTrainingSchool':return segment('trainingSchools')
+    case 'copyTrainingSchool':return copyHistory('trainingSchools',target.closest('[data-segment]'))
+    case 'sortTrainingSchoolsDesc':return sortHistory('trainingSchools',true)
+    case 'sortTrainingSchoolsAsc':return sortHistory('trainingSchools',false)
+    case 'removeTrainingSchool':return removeHistory('trainingSchools',[target.closest('[data-segment]')])
     case 'newSchool':return segment('schools',null,null,Number(view.querySelector('[data-school-quantity]').value))
     case 'newCareer':return segment('careers',null,null,Number(view.querySelector('[data-career-quantity]').value))
     case 'addSchool':return segment('schools')

@@ -161,7 +161,7 @@ export function orderedEnvironment(value){
 // Only changes in width trigger remeasurement, not our own height changes.
 function bindCareerHeight(root){
  if(globalThis.CSS?.supports?.('field-sizing','content'))return ()=>{}
- const selector='[data-segment="careers"] textarea'
+ const selector='[data-segment="careers"] textarea,[data-segment="trainingSchools"] textarea'
  const widths=new WeakMap()
  function fit(field){
    if(!field.clientWidth)return

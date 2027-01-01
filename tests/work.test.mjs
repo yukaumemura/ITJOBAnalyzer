@@ -4683,3 +4683,61 @@ test('本人基本情報は派遣社員・フリーランスともに生年月�
    }
  }
 })
+
+import {trainingSchoolFromCourse} from '../public/engineer-model.js'
+
+test('職業訓練校の通学歴を独立して保存し、既存の学歴・職歴・講座や他の会員に影響しない',async t=>{
+ const call=trial(t)
+ await call(ownDesk)
+ const course={org:'試作 <情報> 訓練校',name:'開発実習',start:'2020-04-12',end:'2020-10-22',status:'修了',skills:'Python、SQL',result:'設計課題'}
+ const log=await call(ownDesk,'training','',course)
+ const record=trainingSchoolFromCourse(log.engineer.courses.find(c=>c.name===course.name))
+ assert.deepEqual(record,{school:course.org,course:course.name,from:'2020-04',to:'2020-10',status:'修了',skills:course.skills,result:course.result})
+ const other={...record,school:'架空職業能力開発校',from:'2026-10',to:'',status:'受講中',result:'設計\n検証'}
+ const schools=[{school:'テスト高校',outYear:'2019',outMonth:'3'}]
+ const career={company:'架空会社',role:'運用',from:'2021-02',environment:'【OS】Linux'}
+ const save=(data,code)=>call(ownDesk,'engineerSection','education',data,code)
+ const saved=await save({schools,careers:[career],trainingSchools:[{},record,other]})
+ const {engineer}=await call(ownDesk)
+ assert.deepEqual(engineer.education.trainingSchools,[record,other])
+ assert.equal(engineer.education.schools[0].school,schools[0].school)
+ assert.equal(engineer.careers.length,1)
+ const html=engineerPage('education',saved)
+ assert.ok(html.indexOf('eg-school-sheet')<html.indexOf('eg-training-sheet')&&html.indexOf('eg-training-sheet')<html.indexOf('eg-career-sheet'))
+ assert.equal((html.match(/class="eg-training-sheet"/g)||[]).length,2)
+ assert.match(html,/試作 &lt;情報&gt; 訓練校/)
+ assert.match(html,/2020年10月/)
+ assert.match(html,/職業訓練校 2の入校年月を選択/)
+ assert.match(html,/name="trainingSchools-1-result"[^>]*>設計\n検証<\/textarea>/)
+ assert.match(html,/職業訓練・研修から転記/)
+ const profile=(await call(ownDesk+'&summary=matching')).profile
+ assert.deepEqual(profile.skills,['Linux'])
+ assert.equal(profile.count,1)
+ assert.doesNotMatch(JSON.stringify(await call('sales&desk=engineer&actor=e:E02')),/架空職業能力開発校/)
+ assert.doesNotMatch(JSON.stringify(await call('sales&desk=hr&summary=career')),/設計課題|架空職業能力開発校/)
+ const legacy=await save({schools,careers:engineer.careers})
+ assert.deepEqual(legacy.engineer.education.trainingSchools,[record,other])
+ const removed=await save({schools,trainingSchools:[]})
+ assert.deepEqual(removed.engineer.education.trainingSchools,[])
+ assert.deepEqual(removed.engineer.careers,engineer.careers)
+ assert.deepEqual(removed.engineer.courses,log.engineer.courses)
+})
+
+test('通学歴は期間・状況・文字数を検証し、最大50校、空行除外、旧画面からの更新にも対応',async t=>{
+ const call=trial(t)
+ await call(ownDesk)
+ const save=(trainingSchools,code)=>call(ownDesk,'engineerSection','education',{schools:[],trainingSchools},code)
+ const base={school:'検証校',from:'2021-04',to:'2021-09',status:'修了'}
+ const list=Array.from({length:50},(_,i)=>({...base,course:'コース'+i}))
+ const w=await save(list)
+ const page=engineerPage('education',w)
+ assert.match(page,/data-eg="newTrainingSchool" disabled/)
+ assert.equal((page.match(/data-eg="copyTrainingSchool"[^>]*disabled/g)||[]).length,50)
+ for(const change of [{from:'2021-10'},{to:'2021-13'},{from:'2021-00'},{from:'20-01'},{school:'  '},{status:'不明'},{course:'X'.repeat(151)},{result:'実'.repeat(1001)},{skills:[]}])
+   await save([{...base,...change}],400)
+ for(const invalid of [[null],{},null,[...list,base]])await save(invalid,400)
+ assert.deepEqual((await call(ownDesk)).engineer.education.trainingSchools,w.engineer.education.trainingSchools)
+ const draft=engineerPage('education',w,null,{schools:[],careers:[],trainingSchools:[{},base]})
+ assert.match(draft,/name="trainingSchools-1-school" value="検証校"/)
+ assert.equal((await save([{},base,{}])).engineer.education.trainingSchools.length,1)
+})

@@ -195,6 +195,12 @@ export const fields={
   inYear:['入学年',...year],inMonth:['入学月',...month],
   outYear:['卒業年',...year],outMonth:['卒業月',...month],graduation:['卒業区分',['卒業','修了','卒業見込み','在学中','中途退学']]
  },
+ trainingSchools:{
+  from:['入校年月','month'],to:['修了・退校年月','month'],
+  school:['職業訓練校名'],course:['訓練科・コース名'],
+  status:['受講状況',['受講予定','受講中','修了','中途退校','中止']],
+  skills:['習得スキル','textarea',0,1000],result:['訓練内容・成果','textarea',0,1000]
+ },
  careers:{
   from:['入社年月','month'],to:['退社年月','month'],company:['会社名'],role:['職種・業務'],
   industry:['該当業界'],projectName:['担当案件名'],workMode:['勤務形態',['出社','一部リモート','フルリモート']],...careerDetails
@@ -350,6 +356,17 @@ export function graduationYearError(value){
  return /^[0-9]{4}$/.test(value)&&value>=min&&value<=max?'':`卒業年は西暦4桁（${min}〜${max}年）で入力してください。`
 }
 // Existing profiles store one school alongside the employment settings.
+// Training history is independent of both work experience and the course log.
+export function trainingSchoolFromCourse(course){
+ return {
+   school:course.org||'',course:course.name,from:course.start.slice(0,7),
+   to:['修了','中途退校','中止'].includes(course.status)?(course.end||'').slice(0,7):'',
+   status:course.status,skills:course.skills||'',result:course.result||''
+ }
+}
+export function trainingPeriodError({from,to}){
+ return from&&to&&to<from?'修了・退校年月は入校年月以降にしてください。':''
+}
 export function schoolRows(education={}){
  if(Array.isArray(education.schools))return education.schools
  const first=Object.fromEntries(Object.keys(fields.schools).map(k=>[k,education[k]??'']))
