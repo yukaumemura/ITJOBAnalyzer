@@ -1103,6 +1103,39 @@ dialog.eg-stop-dialog[open]:has(.eg-destinations){height:min(805px,94dvh)}
 }
 
 /* 学歴・職務経歴の共通記入表 */
+.eg .eg-projects{
+ display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr);padding:14px;
+ border:1px solid #b7d9d4;border-block-width:0;background:#f9fcfc;
+ scroll-margin-block:calc(12px + var(--rv-height,0px))
+}
+.eg .eg-project-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#134442}
+.eg .eg-project-head strong{display:flex;align-items:center;gap:8px}
+.eg .eg-project-head [data-project-count]{background:#daf3ef;color:#076760;padding:2px 10px;border-radius:12px;font-size:.86rem}
+.eg .eg-project-switch{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;font-size:.88rem;font-weight:600;color:#34565e}
+.eg .eg-projects [data-project-select]{
+ display:block;appearance:auto;width:100%;min-width:0;max-width:100%;padding:8px;
+ color:#075f59;background:white;border:1px solid #77b5ad;min-height:44px;border-radius:7px;font-size:1rem;text-overflow:ellipsis
+}
+.eg .eg-project-fields{display:grid;gap:12px;grid-template-columns:minmax(0,2fr) repeat(2,minmax(175px,1fr))}
+.eg .eg-project-fields>div{display:grid;gap:5px;grid-template-columns:minmax(0,1fr);min-width:0}
+.eg .eg-project-fields>div>span{font-size:.88rem;font-weight:600;color:#34565e}
+.eg .eg-project-fields .eg-line{border:1px solid #bfcecd;border-radius:7px;background:white;display:flex;flex-flow:row nowrap;overflow:hidden;min-width:0}
+.eg .eg-project-fields .eg-line input{flex:1;min-width:0;font-size:1rem;min-height:44px}
+.eg .eg-project-fields .eg-line .eg-project-month{width:44px}
+.eg .eg-projects .eg-hint,.eg .eg-project-error{margin:0;line-height:1.6;font-size:.88rem}
+.eg .eg-project-error{color:#ab312c;font-weight:600}
+.eg .eg-career-sheet tbody tr:nth-child(5){border-top:2px solid #008077}
+@media(max-width:850px){
+ .eg .eg-project-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eg .eg-project-fields>div:first-child{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .eg .eg-projects{padding:12px 8px;gap:10px}
+ .eg .eg-project-head .eg-history-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+ .eg .eg-project-head .eg-btn{padding:6px 2px;min-height:44px}
+ .eg .eg-project-head .eg-btn:first-child{grid-column:1/-1;background:#087b72;color:white;border-color:#087b72}
+ .eg .eg-project-fields{grid-template-columns:minmax(0,1fr)}
+}
 .eg-history-card .eg-cap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .eg-history-card h2{grid-column:2;grid-row:1;text-align:center}
 .eg-history-card [data-trip-count]{grid-column:1;grid-row:1;color:#096761;font-weight:650;font-size:.92rem;font-variant-numeric:tabular-nums}

@@ -4332,6 +4332,116 @@ test('50社に達すると全社の複製ボタンが無効になり、上限を
  assert.equal(rows.length,50)
 })
 
+
+test('1社の複数案件を保存し、技能・工程・スタイルを勤務先や人員の重複なく照合する',async t=>{
+ const call=trial(t)
+ await call(ownDesk)
+ const save=(careers,code)=>call(ownDesk,'engineerSection','education',{schools:[],careers},code)
+ const employer={company:'派遣元テスト',role:'SE',from:'2019-03',to:'2025-12',projectName:'社内構築',
+   projectFrom:'2019-03',projectTo:'2020-03',environment:'【OS】Linux'}
+ const extra={projectName:'移行 <仮> & 検証',clientName:'派遣先テスト',projectFrom:'2020-04',projectTo:'2025-12',
+   phase:'【企画・上流工程】要件定義',style:'【案件スタイル】受託開発',workMode:'一部リモート',
+   environment:'【OS】Linux\n【言語・スクリプト】Python',detail:'データの検証'}
+ const result=await save([{...employer,additionalProjects:[extra]}])
+ const [saved]=(await call(ownDesk)).engineer.careers
+ assert.deepEqual(saved.additionalProjects,[extra])
+ const page=engineerPage('education',result)
+ assert.match(page,/data-project-count[^>]*>2件/)
+ assert.match(page,/2件目　移行 &lt;仮&gt; &amp; 検証/)
+ for(const action of ['addProject','copyProject','removeProject'])assert.ok(page.includes('data-eg="'+action+'"'))
+ assert.deepEqual(result.careerStats.profile.skills.map(s=>[s.name,s.people]),[['Linux',1],['Python',1]])
+ const profile=(await call(ownDesk+'&summary=matching')).profile
+ assert.equal(profile.count,1)
+ assert.deepEqual(profile.skills,['Linux','Python'])
+ assert.deepEqual(profile.phases,['要件定義'])
+ assert.deepEqual(profile.styles,['受託開発'])
+ assert.doesNotMatch(JSON.stringify(profile),/派遣元テスト|派遣先テスト|社内構築|移行|データの検証/)
+ for(const change of [{projectFrom:'2018-03'},{projectFrom:'2021-13'},{projectTo:'2019-06'},{projectTo:'2026-01'},{projectFrom:''},{workMode:'不正'}]){
+   await save([{...saved,additionalProjects:[{...extra,...change}]}],400)
+ }
+ for(const value of ['不正',[null],Array(50).fill({projectName:'上限確認'})]){
+   await save([{...saved,additionalProjects:value}],400)
+ }
+ assert.deepEqual((await call(ownDesk)).engineer.careers,[saved])
+ // A save from an earlier client must not silently erase the extra assignments.
+ await save([{...employer,id:saved.id}])
+ assert.deepEqual((await call(ownDesk)).engineer.careers,[saved])
+ const removed=await save([{...saved,additionalProjects:[]}])
+ assert.equal(removed.engineer.careers[0].id,saved.id)
+ assert.equal(removed.engineer.careers[0].additionalProjects,undefined)
+ assert.deepEqual((await call(ownDesk+'&summary=matching')).profile.skills,['Linux'])
+})
+
+test('案件の追加・切替・複製・削除で未保存の内容を分離し、会社の並べ替え・複製にも追従する',async t=>{
+ const employer={id:'A',company:'同じ会社',role:'開発',from:'2018-10',projectName:'旧案件',environment:'Linux'}
+ const meta=['clientName','projectFrom','projectTo'].map(projectField=>({dataset:{projectField},value:'',validity:{}}))
+ let saved,confirm,change
+ const select={options:[{}],selectedIndex:0,replaceChildren(...options){this.options=options},focus(){},
+   matches:s=>s==='[data-project-select]',closest:()=>sheet,dispatchEvent(){change({target:select})}}
+ const nodes={'[data-project-select]':select,'[data-project-count]':{},'.eg-project-error':{},'[data-eg="removeProject"]':{}}
+ const box={dataset:{projects:'[]'},removeAttribute(){},scrollIntoView(){},querySelector:s=>nodes[s],
+   querySelectorAll:s=>s==='[data-project-field]'?meta:[]}
+ const {rows,click,form,added}=careerEditor(t,[employer,{id:'B',from:'2021-05',company:'別会社',role:'管理'}],form=>{
+   const row=form.querySelectorAll('[data-segment="careers"]')[0]
+   const query=row.querySelector,find=form.querySelector
+   row.querySelector=s=>s==='[data-projects]'?box:query(s)
+   form.querySelector=s=>s==='.pt-error'?{}:find(s)
+   form.addEventListener=(type,fn)=>{if(type==='change')change=fn}
+   return {editForm(){return confirm={closest:()=>({close(){}})}},save:request=>{saved=request.data.careers}}
+ })
+ const sheet=rows[0],field=key=>sheet.controls.find(el=>el.name.endsWith('-'+key))
+ const choose=i=>{select.selectedIndex=i;change({target:select})}
+ const submit=()=>form.onsubmit({preventDefault(){}})
+ click('addProject')
+ assert.equal(field('projectName').value,'')
+ assert.equal(field('company').value,'同じ会社')
+ field('projectName').value='追加案件'
+ field('environment').value='Python'
+ meta[0].value='派遣先B'
+ meta[1].value='2020-01'
+ click('copyProject')
+ assert.equal(field('environment').value,'Python')
+ assert.equal(meta[0].value,'派遣先B')
+ field('environment').value='SQL'
+ choose(0)
+ assert.equal(field('environment').value,'Linux')
+ assert.equal(meta[0].value,'')
+ choose(1)
+ assert.equal(field('environment').value,'Python')
+ click('sortCareersDesc')
+ assert.equal(rows[1],sheet)
+ click('copyCareer',1)
+ assert.match(added[0],/data-project-count[^>]*>3件/)
+ assert.doesNotMatch(added[0],/data-career-id=/)
+ await submit()
+ assert.equal(saved[0].id,'B')
+ assert.equal(saved[1].id,'A')
+ assert.equal(saved[1].projectName,'旧案件')
+ assert.deepEqual(saved[1].additionalProjects.map(x=>x.environment),['Python','SQL'])
+ choose(2)
+ click('removeProject',1)
+ assert.equal(select.options.length,3)
+ confirm.onsubmit({preventDefault(){}})
+ assert.equal(select.options.length,2)
+ await submit()
+ assert.equal(saved[1].additionalProjects.length,1)
+ assert.equal(saved[1].additionalProjects[0].clientName,'派遣先B')
+ meta[1].value='2016-01'
+ choose(0)
+ saved=null
+ await submit()
+ assert.equal(saved,null)
+ assert.equal(select.selectedIndex,1)
+ assert.match(nodes['.eg-project-error'].textContent,/在籍期間/)
+ meta[1].value='2020-01'
+ choose(0)
+ click('removeProject',1)
+ confirm.onsubmit({preventDefault(){}})
+ await submit()
+ assert.equal(saved[1].projectName,'追加案件')
+ assert.deepEqual(saved[1].additionalProjects,[])
+})
+
 // Drive the real school actions alongside one employer to catch cross-list changes.
 function schoolEditor(t,records){
  const rows=[],added=[],confirmations=[],sort=[{},{}],quantity={value:'1'},add={},drop={}

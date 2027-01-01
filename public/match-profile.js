@@ -1,5 +1,5 @@
 // This projection is never used by the staff directory or aggregate reports.
-import {splitCareer} from './engineer-model.js'
+import {careerProjects} from './engineer-model.js'
 import {selectionDraft,registrationName} from './career-skills.js'
 import {skillKey,resolveSkillNames} from './career-skill-names.js'
 import {licenseList,split} from './work-model.js'
@@ -44,7 +44,8 @@ export function matchingProfile(w,me,today){
  const person=free?w.portal.free:w.people.find(x=>'e:'+x.id===me.key)
  if(!person)return null
  const saved=free?{}:w.portal.engineerProfiles?.[person.id]||{}
- const rows=(saved.careers||[]).map(splitCareer)
+ const employers=saved.careers||[]
+ const rows=employers.flatMap(careerProjects)
  const skills=free?(person.sample?[]:unique(split(person.skills).flatMap(v=>resolveSkillNames(v)))):selections('environment',rows)
  const phases=selections('phase',rows),styles=selections('style',rows)
  // Do not copy the prepared test staff's initial example licences and wishes.
@@ -57,6 +58,6 @@ export function matchingProfile(w,me,today){
    const value=saved.wishes?.[k]??fallback[k]
    return value==null||value===''?[]:[[k,value]]
  }))
- return {desk:me.desk,skills,phases,styles,certs,wishes,count:rows.length,expired:list.length-valid.length}
+ return {desk:me.desk,skills,phases,styles,certs,wishes,count:employers.length,expired:list.length-valid.length}
 }
 

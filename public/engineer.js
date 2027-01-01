@@ -22,7 +22,7 @@ import {states,certificates} from './development-model.js'
 import {lookupLicense,licenseId,matching} from './license-catalog.js'
 import {licenseFields,bindLicenses,licenseNote} from './license-fields.js'
 import {licenseState,norm} from './work-model.js'
-import {fields,careerExample,careerDetails,splitCareer,transportOperator,buildingDetails,isHouse,contactFullName,sharedPhones,samePhoneText,addressDigits,addressPartValues,streetFromParts,addressLineLimit,profileSections,overviewFields,birthText,ageOn,totals,legFare,commuteCost,interviewCost,interviewLegForEntry,asCommute,employed,schoolRows,legacyHomeFields,contactRows,skillGroups,licenseGroups,levels,completeness} from './engineer-model.js'
+import {fields,careerExample,careerDetails,splitCareer,projectKeys,projectMeta,projectLimit,projectPeriodError,careerProjects,transportOperator,buildingDetails,isHouse,contactFullName,sharedPhones,samePhoneText,addressDigits,addressPartValues,streetFromParts,addressLineLimit,profileSections,overviewFields,birthText,ageOn,totals,legFare,commuteCost,interviewCost,interviewLegForEntry,asCommute,employed,schoolRows,legacyHomeFields,contactRows,skillGroups,licenseGroups,levels,completeness} from './engineer-model.js'
 
 const day=v=>h(v||'').replaceAll('-','/')
 const number=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2})
@@ -43,7 +43,7 @@ const tiles=values=>`<div class="eg-tiles">${values.map(([label,value,sub,tab])=
  return tab?commands('to',html,tab,'eg-tile'):`<div class="eg-tile">${html}</div>`
 }).join('')}</div>`
 const links=(groups,op)=>groups.map(([group,items])=>`<div class="eg-group"><h3>${group}</h3><div class="eg-tools">${items.map(label=>commands(op,h(label),label)).join('')}</div></div>`).join('')
-const historyMonthButton=(row,label)=>`<button type="button" class="eg-month-open" aria-label="${row}の${label}を選択" title="${label}を選択" aria-haspopup="dialog">${I('calendar-days',18)}</button>`
+const historyMonthButton=(row,label,extra='')=>`<button type="button" class="eg-month-open${extra}" aria-label="${row}の${label}を選択" title="${label}を選択" aria-haspopup="dialog">${I('calendar-days',18)}</button>`
 function graduationDate({outYear,outMonth},index,label){
  const year=String(outYear||''),month=outMonth?String(outMonth).padStart(2,'0'):''
  const partial=Boolean(year)!==Boolean(month)
@@ -360,6 +360,41 @@ function historyBar(kind,item,index){
    </div>
  </div>`
 }
+// Each employer keeps one visible editor. Switching assignments only replaces
+// the project fields; employer dates, role, ID and selection stay on the sheet.
+const projectEditors=new WeakMap()
+const projectUsed=p=>Object.values(p).some(value=>String(value??'').trim())
+function projectLabel(p,i){
+ const name=p.projectName?.trim()||p.clientName?.trim()||'名称未入力'
+ const period=p.projectFrom?'　'+p.projectFrom.replace('-','/')+' 〜 '+(p.projectTo||'').replace('-','/'):''
+ return (i+1)+'件目　'+name+period
+}
+function projectPanel(item){
+ const projects=careerProjects(item)
+ const options=projects.map((p,i)=>`<option value="${i}">${h(projectLabel(p,i))}</option>`).join('')
+ const month=(key,title)=>`<div><span>${title}</span>
+   <div class="eg-line eg-contact-input input-group"><input type="month" class="form-control" min="1900-01" max="2099-12" aria-label="${title}" data-project-field="${key}" value="${h(item[key])}">${historyMonthButton('担当案件',title,' eg-project-month')}</div></div>`
+ return `<section class="eg-projects" aria-label="担当案件" data-projects="${h(JSON.stringify(projects.slice(1)))}">
+   <div class="eg-project-head">
+     <strong>担当案件 <span data-project-count aria-live="polite">${projects.length}件分の入力欄</span></strong>
+     <div class="eg-history-actions">
+       <button type="button" class="eg-btn" data-eg="addProject"${projects.length>=projectLimit?' disabled':''}>${I('plus',16)}案件を追加</button>
+       <button type="button" class="eg-btn" data-eg="copyProject"${projects.length>=projectLimit?' disabled':''}>${I('copy',16)}案件を複製</button>
+       <button type="button" class="eg-btn eg-danger" data-eg="removeProject">案件を削除</button>
+     </div>
+   </div>
+   <label class="eg-project-switch">編集する担当案件
+     <select class="form-select" data-project-select aria-label="編集する担当案件">${options}</select>
+   </label>
+   <div class="eg-project-fields">
+     <div><span>派遣先・就業先企業名</span><div class="eg-line"><input type="text" class="form-control" data-project-field="clientName" aria-label="派遣先・就業先企業名" maxlength="150" value="${h(item.clientName)}"></div></div>
+     ${month('projectFrom','案件開始年月')}${month('projectTo','案件終了年月')}
+   </div>
+   <p class="eg-hint">1〜4行目は会社共通、5行目以降は案件ごとに入力します。継続中は終了年月を空欄にしてください。空の案件は保存されません。</p>
+   <p class="eg-project-error" role="alert" hidden></p>
+ </section>`
+}
+
 function historySheet(kind,item,index){
  const school=kind==='schools',label=segmentName(kind,index)
  if(!school)item=splitCareer(item)
@@ -386,6 +421,7 @@ function historySheet(kind,item,index){
  }).join('')
  return `<div data-segment="${kind}"${id}>
    ${historyBar(kind,item,index)}
+   ${school?'':projectPanel(item)}
    <table class="${school?'eg-school-sheet':'eg-career-sheet'}" aria-label="${label}">
      <colgroup><col class="eg-history-no">${columns}<col></colgroup>
      <thead><tr><th scope="col"><label class="eg-row-select"><input type="checkbox" data-pick-row="${kind}" aria-label="${label}を選択"><span>No.</span></label></th><th scope="col" colspan="2">内容</th><th scope="col">記入欄</th></tr></thead>
@@ -709,6 +745,71 @@ function inputValues(kind,controls){
  }
  return item
 }
+function projectEditor(row){
+ if(projectEditors.has(row))return projectEditors.get(row)
+ const box=row.querySelector('[data-projects]')
+ if(!box?.dataset?.projects)return null
+ const extra=JSON.parse(box.dataset.projects)
+ const editor={
+   box,select:box.querySelector('[data-project-select]'),index:0,
+   meta:Array.from(box.querySelectorAll('[data-project-field]')),
+   items:[{},...extra.map(p=>({...p,environment:orderedEnvironment(p.environment||'')}))]
+ }
+ projectEditors.set(row,editor)
+ // After initialization keep one copy of the draft, attached to the employer.
+ box.dataset.projects=''
+ return editor
+}
+function snapshotProject(editor,values){
+ const {index,items,select,meta}=editor
+ const current=Object.fromEntries(projectKeys.map(key=>[key,values[key]??'']))
+ for(const el of meta)current[el.dataset.projectField]=el.value
+ items[index]=current
+ const option=select.options[index],label=projectLabel(current,index)
+ if(option.textContent!==label)option.textContent=label
+ return current
+}
+function projectIssue(editor,career){
+ for(const [i,p] of editor.items.entries()){
+   const message=projectPeriodError(p,career)
+   if(message)return {index:i,message:(i+1)+'件目　'+message}
+ }
+}
+function readProjects(row,values,keepBlanks,refresh){
+ const editor=projectEditor(row)
+ if(!editor)return values
+ snapshotProject(editor,values)
+ if(refresh){
+   const error=editor.box.querySelector('.eg-project-error')
+   const issue=projectIssue(editor,values)
+   error.hidden=!issue
+   if(error.textContent!==(issue?.message||''))error.textContent=issue?.message||''
+   editor.box.querySelector('[data-eg="removeProject"]').disabled=editor.items.length===1&&!projectUsed(editor.items[0])
+ }
+ // Skip unused slots on save, including a blank first slot. Retain them in drafts.
+ const projects=keepBlanks?editor.items:editor.items.filter(projectUsed)
+ const first=projects[0]||{}
+ for(const key of [...projectKeys,...projectMeta])values[key]=first[key]??''
+ values.additionalProjects=projects.slice(1)
+ return values
+}
+function showProject(row,editor,index){
+ const {items,meta,select,box}=editor
+ editor.index=index
+ select.selectedIndex=index
+ for(const el of segmentInputs(row)){
+   const key=inputKey(el)
+   if(projectKeys.includes(key))el.value=items[index][key]??''
+ }
+ for(const el of meta)el.value=items[index][el.dataset.projectField]??''
+ box.querySelector('[data-project-count]').textContent=items.length+'件分の入力欄'
+ for(const button of box.querySelectorAll('[data-eg="addProject"],[data-eg="copyProject"]'))button.disabled=items.length>=projectLimit
+}
+function projectHasEdits(row){
+ const editor=projectEditor(row)
+ return editor&&(editor.items.length>1||editor.meta.some(el=>el.value||el.validity.badInput))
+}
+
 // Blank input rows are UI only. Preserve 0 yen and keep validation on partially filled rows.
 function readSegments(form,kind,refresh=false,keepBlanks=false){
  const items=[]
@@ -720,6 +821,7 @@ function readSegments(form,kind,refresh=false,keepBlanks=false){
    const controls=segmentInputs(row)
    const key=inputKey
    const item=inputValues(kind,controls)
+   if(kind==='careers')readProjects(row,item,keepBlanks,refresh)
    if(refresh&&sheetKinds.includes(kind))syncDuration(row,item,segmentName(kind,i))
    if(kind==='interviewLegs'||kind==='routes'){
      const walk=item.by==='徒歩'
@@ -885,7 +987,7 @@ function setupForm(form,tab,w,save,drafts,syncClaim){
    }
  }
  form.oninput=e=>{
-   if(tab==='education'&&(e.target.hasAttribute?.('data-skill-target')||e.target.hasAttribute?.('data-career-quantity')||e.target.hasAttribute?.('data-school-quantity')))return
+   if(tab==='education'&&(e.target.hasAttribute?.('data-project-select')||e.target.hasAttribute?.('data-skill-target')||e.target.hasAttribute?.('data-career-quantity')||e.target.hasAttribute?.('data-school-quantity')))return
    if(travelPage(tab)&&e.target.closest?.('[data-claim-fields]'))return
    if(travelPage(tab)&&e.target.hasAttribute?.('data-duration')){
      if(!e.target.validity.badInput)writeDuration(e.target.closest('tr'),e.target.value,editFare)
@@ -926,6 +1028,19 @@ function setupForm(form,tab,w,save,drafts,syncClaim){
    }
    if(form.dataset.photoBusy)return
    const data=sectionValues(form,tab)
+   if(tab==='education'){
+     for(const row of form.querySelectorAll('[data-segment="careers"]')){
+       const editor=projectEditor(row)
+       if(!editor)continue
+       const issue=projectIssue(editor,inputValues('careers',segmentInputs(row)))
+       if(!issue)continue
+       editor.select.selectedIndex=issue.index
+       editor.select.dispatchEvent(new Event('change',{bubbles:true}))
+       editor.select.focus()
+       editor.box.scrollIntoView({block:'center'})
+       return
+     }
+   }
    const parking=tab==='vehicles'&&e.submitter?.dataset.applyParking
    const apply=tab==='vehicles'&&(parking||e.submitter?.dataset.applyVehicle)
    const change=apply?{action:parking?'parkingApply':'vehicleApply',data:{kind:apply,index:Number(e.submitter.dataset.index),vehicles:data}}:
@@ -1078,7 +1193,7 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
  function removeHistory(kind,targets){
    if(!targets.length)return
    const apply=()=>segment(kind,targets)
-   const filled=targets.some(row=>row.dataset.careerId||segmentInputs(row).some(el=>el.value||!el.validity.valid))
+   const filled=targets.some(row=>row.dataset.careerId||(kind==='careers'&&projectHasEdits(row))||segmentInputs(row).some(el=>el.value||!el.validity.valid))
    if(!filled)return apply()
    const {tag,unit,record}=historyTypes[kind]
    const labels=targets.map(row=>`<li>${h(row.querySelector(`[data-${tag}-number]`).textContent)}　${h(row.querySelector(`[data-${tag}-name]`).textContent)}</li>`).join('')
@@ -1112,9 +1227,59 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
      }
    }
  }
+ function editProject(op,row){
+   const editor=projectEditor(row)
+   const {box,select,index,items,meta}=editor
+   const invalid=meta.find(el=>el.validity.badInput)
+   if(invalid){
+     select.selectedIndex=index
+     invalid.reportValidity()
+     return
+   }
+   const current=snapshotProject(editor,inputValues('careers',segmentInputs(row)))
+   if(op==='selectProject'){
+     showProject(row,editor,select.selectedIndex)
+     dirty.refresh()
+     careerPicker.refresh(row)
+     return
+   }
+   function apply(next,message){
+     select.replaceChildren(...items.map((p,i)=>new Option(projectLabel(p,i),String(i))))
+     showProject(row,editor,next)
+     dirty()
+     careerPicker.refresh(row)
+     select.focus({preventScroll:true})
+     box.scrollIntoView({block:'nearest',inline:'nearest'})
+     toast(message)
+   }
+   if(op==='removeProject'){
+     const remove=()=>{
+       items.splice(index,1)
+       if(!items.length)items.push({})
+       apply(Math.min(index,items.length-1),'担当案件を削除しました。')
+     }
+     if(!projectUsed(current))return remove()
+     const confirm=editForm('担当案件を削除',`<p>${h(projectLabel(current,index))} を削除しますか？</p><p>勤務先とほかの案件は残ります。「変更を保存」で確定します。</p>`,'removeProject','','削除する')
+     confirm.onsubmit=e=>{
+       e.preventDefault()
+       confirm.closest('dialog').close()
+       remove()
+     }
+     return
+   }
+   if(items.length>=projectLimit)return toast('1社につき案件は'+projectLimit+'件までです。')
+   const copy=op==='copyProject'
+   items.push(copy?{...current}:{})
+   apply(items.length-1,copy?'担当案件を複製しました。':'担当案件を追加しました。')
+ }
+ if(tab==='education')view.addEventListener('change',event=>{
+   if(event.target.matches('[data-project-select]'))editProject('selectProject',event.target.closest('[data-segment]'))
+ })
  function copyHistory(kind,row){
    // Only copy editable values. The sheet's identity and deletion checkbox stay behind.
-   segment(kind,null,[inputValues(kind,segmentInputs(row))])
+   const values=inputValues(kind,segmentInputs(row))
+   if(kind==='careers')readProjects(row,values,true,false)
+   segment(kind,null,[values])
  }
  function sortHistory(kind,descending){
    const box=view.querySelector(`[data-segments="${kind}"]`)
@@ -1199,7 +1364,7 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
      return toast('記入例はすでにあります。入力済みの内容を残しました。')
    }
    // Do not reuse stored rows, partial month inputs, or rows marked for deletion.
-   let row=rows.find(row=>!row.dataset.careerId&&!row.querySelector('[data-pick-row]').checked&&
+   let row=rows.find(row=>!row.dataset.careerId&&!projectHasEdits(row)&&!row.querySelector('[data-pick-row]').checked&&
      segmentInputs(row).every(el=>!el.value&&el.validity.valid))
    if(!row){
      if(rows.length>=entryLimit('careers'))return toast('職務経歴は50件まで登録できます。')
@@ -1429,6 +1594,7 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
     case 'newCareer':return segment('careers',null,null,Number(view.querySelector('[data-career-quantity]').value))
     case 'addSchool':return segment('schools')
     case 'addEmployer':return segment('careers')
+    case 'addProject':case 'copyProject':case 'removeProject':return editProject(op,target.closest('[data-segment]'))
     case 'copySchool':return copyHistory('schools',target.closest('[data-segment]'))
     case 'copyCareer':return copyHistory('careers',target.closest('[data-segment]'))
     case 'sortSchoolsDesc':return sortHistory('schools',true)

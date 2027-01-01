@@ -195,11 +195,13 @@ export function careerSkillTargets(root){
  const rows=()=>Array.from(root.querySelectorAll('[data-segment="careers"]'))
  const company=row=>row.querySelector('[name$="-company"]').value.trim()
  let active
- function refresh(){
+ function refresh(targetRow){
    const list=rows()
+   if(targetRow)active=targetRow
    if(!list.includes(active))active=list[0]
    select.replaceChildren(...list.map((row,i)=>{
-     const label='職務経歴 '+(i+1)+(company(row)?'　'+company(row):'')
+     const project=row.querySelector('[data-project-select]')?.selectedOptions?.[0]?.text
+     const label='職務経歴 '+(i+1)+(company(row)?'　'+company(row):'')+(project?' ／ '+project:'')
      return new Option(label,String(i),false,active===row)
    }))
    select.parentElement.hidden=list.length<2
@@ -226,7 +228,7 @@ export function careerSkillTargets(root){
    refresh()
    const kind=button.dataset.careerPicker
    const field=row.querySelector('textarea[name$="-'+kind+'"]')
-   const target=select.options.length>1?select.options[select.selectedIndex].text:''
+   const target=select.options[select.selectedIndex].text
    if(kind==='phase')openPhasePicker(field,target)
    if(kind==='style')openSkillPicker(row.querySelector('[name$="-environment"]'),skillMaster,target,true)
  })
@@ -234,7 +236,7 @@ export function careerSkillTargets(root){
  return {refresh,open(){
    refresh()
    if(!active)return
-   const target=select.options.length>1?select.selectedOptions[0].text:''
+   const target=select.selectedOptions[0].text
    openSkillPicker(active.querySelector('[name$="-environment"]'),skillMaster,target)
  }}
 }

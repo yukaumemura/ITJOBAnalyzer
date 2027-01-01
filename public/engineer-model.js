@@ -55,6 +55,23 @@ export function splitCareer(row){
  return {...row,...Object.fromEntries(Object.entries(parts).map(([k,lines])=>[k,lines.join('\n').trim()]))}
 }
 
+// The original project stays at the top level so old careers need no migration.
+export const projectLimit=50
+export const projectKeys=['industry','projectName','workMode',...Object.keys(careerDetails)]
+export const projectMeta=['clientName','projectFrom','projectTo']
+export function careerProjects(career){
+ return [career,...(career.additionalProjects||[])].map(splitCareer)
+}
+export function projectPeriodError(project,career){
+ const start=project.projectFrom,end=project.projectTo
+ const valid=s=>/^(19|20)\d{2}-(0[1-9]|1[0-2])$/.test(s)
+ if((start&&!valid(start))||(end&&!valid(end)))return '案件の年月を確認してください。'
+ if(end&&!start)return '案件の開始年月を入力してください。'
+ if(end&&end<start)return '終了年月は開始年月以降にしてください。'
+ if(start&&((career.from&&start<career.from)||(career.to&&(end||start)>career.to)))return '案件の期間は在籍期間内で指定してください。'
+ return ''
+}
+
 export const engineerMenu=[
   ['basic','本人基本情報','user-round'],
   ['address','住所・連絡先','map-pin'],
@@ -362,7 +379,7 @@ export function completeness(profile,licenses){
   ['住所・連絡先',rate([...residence,a.mobile,a.email,a.contact]),'address'],
   ['ITスキル・経験',rate([s.length,s.some(v=>v.level),s.some(v=>v.months>0),s.some(v=>v.evidence)]),'skills'],
   ['ライセンス',rate([licenses.length,licenses.some(v=>v.earned),licenses.some(v=>v.term!=='未確認')]),'licenses'],
-  ['職務経歴',rate([c.length,c.some(v=>v.company),c.some(v=>v.role),c.some(v=>Object.keys(careerDetails).some(k=>v[k]))]),'education']
+  ['職務経歴',rate([c.length,c.some(v=>v.company),c.some(v=>v.role),c.flatMap(careerProjects).some(v=>Object.keys(careerDetails).some(k=>v[k]))]),'education']
  ]
  return {rows,percent:Math.round(rows.reduce((sum,v)=>sum+v[1],0)/rows.length)}
 }
