@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ITジョブアナライズ｜IT求人市場分析・人材マッチング</title>
+    <meta
+      name="description"
+      content="地図で見る地域別のIT求人と企業分析、スキル適合率によるマッチング、派遣業務管理をひとつに。"
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="./assets/mark.svg" />
+    <link rel="preload" href="./assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./assets/lib/leaflet.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./status.css" />
+    <link rel="stylesheet" href="./entry.css" />
+    <link rel="stylesheet" href="./membership.css" />
+    <link rel="stylesheet" href="./work.css" />
+    <link rel="stylesheet" href="./portal.css" />
+    <link rel="stylesheet" href="./agency.css" />
+    <link rel="stylesheet" href="./insights.css" />
+    <link rel="stylesheet" href="./qualification-paths.css" />
+    <link rel="stylesheet" href="./service.css" />
+    <link rel="stylesheet" href="./education.css" />
+    <link rel="stylesheet" href="./chappy.css" />
+    <link rel="stylesheet" href="./assets/lib/bootstrap-scoped.css" />
+    <link rel="stylesheet" href="./development.css" />
+    <link rel="stylesheet" href="./finder.css" />
+    <link rel="stylesheet" href="./dashboard.css" />
+    <link rel="stylesheet" href="./area.css" />
+    <link rel="stylesheet" href="./viz.css" />
+    <link rel="stylesheet" href="./planning.css" />
+    <link rel="stylesheet" href="./briefing.css" />
+    <link rel="stylesheet" href="./portraits.css" />
+    <link rel="stylesheet" href="./business.css" />
+    <link rel="stylesheet" href="./staff.css" />
+    <link rel="stylesheet" href="./license-picker.css" />
+    <link rel="stylesheet" href="./publication.css" />
+    <link rel="stylesheet" href="./atlas.css" />
+    <link rel="stylesheet" href="./regional.css" />
+    <link rel="stylesheet" href="./firm.css" />
+    <link rel="stylesheet" href="./launch.css" />
+    <link rel="stylesheet" href="./languages.css" />
+    <link rel="stylesheet" href="./access-pages.css" />
+    <link rel="stylesheet" href="./company-picker.css" />
+    <link rel="stylesheet" href="./calendar.css" />
+    <link rel="stylesheet" href="./member-rail.css" />
+    <link rel="stylesheet" href="./engineer.css" />
+    <link rel="stylesheet" href="./career-skills.css" />
+    <link rel="stylesheet" href="./indicator-report.css" />
+    <link rel="stylesheet" href="./entry-rail.css" />
+    <link rel="stylesheet" href="./entry-age-chart.css" />
+    <link rel="stylesheet" href="./input-groups.css" />
+    <link rel="stylesheet" href="./agency-suite.css" />
+    <script type="module" src="./input-groups.js"></script>
+    <script defer src="./assets/lib/leaflet.js"></script>
+    <script defer src="./assets/lib/chart.umd.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body data-signin="%%MEMBER_LOGIN%%" data-signout="%%MEMBER_LOGOUT%%">
+<style>html[data-intro] body > :is(header,main.wrap,footer.wrap,#popover,#toast){display:none!important}html[data-intro] body{background:#fff} #service-home[hidden]{display:none!important}</style>
+  <div id="service-home" hidden>
+<template><style>
+/*! tailwindcss v4.2.1 | MIT License | https://tailwindcss.com */
+@layer properties;
+:root, :host {
+  --spacing: 0.25rem;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.place-items-center {
+  place-items: center;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-center {
+  justify-content: center;
+}
+.gap-2 {
+  gap: calc(var(--spacing) * 2);
+}
+.gap-3 {
+  gap: calc(var(--spacing) * 3);
+}
+.gap-4 {
+  gap: calc(var(--spacing) * 4);
+}
+.gap-5 {
+  gap: calc(var(--spacing) * 5);
+}
+.gap-6 {
+  gap: calc(var(--spacing) * 6);
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.text-center {
+  text-align: center;
+}
+.ring {
+  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+.sm\:grid-cols-2 {
+  @media (width >= 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.md\:grid-cols-3 {
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.md\:grid-cols-4 {
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.lg\:grid-cols-3 {
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+    }
+  }
+}
+
+/* ITジョブアナライズ | サービス紹介 */
+:host{display:block;--green:#007c6b;--deep:#0d303c;--line:#d8e7e5;--muted:#4b6170;--pale:#f2faf8;--soft:#dff6ef;--sans:Inter,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic","Yu Gothic UI",Meiryo,sans-serif}
+:host([hidden]),[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+.lp{font:400 1rem/1.75 var(--sans);color:#142e40;background:white;letter-spacing:.012em;line-break:strict;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a,button,select{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;text-decoration:none;border:0;background:none;padding:0}
+a,button{transition:color .15s,background .15s,box-shadow .16s,transform .16s}
+:focus-visible{outline:3px solid #159aff;outline-offset:3px}
+svg{display:block;flex-shrink:0}
+h1,h2,h3,h4,p,ol{margin:0;padding:0}h1,h2,h3,h4,strong,b{font-weight:750}
+.bounds{width:min(89%,1300px);margin-inline:auto}
+.mast{position:sticky;top:var(--rv-height,0);z-index:30;background:#fffffffa;border-bottom:1px solid var(--line)}
+.mast>.bounds{min-height:78px;gap:18px}
+.brand{font-size:clamp(1.14rem,1.62vw,1.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.15;white-space:nowrap}
+.logo-mark{width:1.45em;height:1.45em}
+#links{display:flex;align-items:center;gap:clamp(20px,2.65vw,43px)}
+.mast a:not(.brand),.foot nav{font-weight:650;font-size:.9375rem;white-space:nowrap}
+#links a:hover,.foot a:hover,.sign:hover{color:var(--green)}
+.nav-buttons{gap:clamp(1rem,2vw,2rem)}
+.hamb{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;min-height:53px;text-align:center;line-height:1.6;border-radius:9px;border:1.5px solid transparent;font-weight:700;letter-spacing:0}
+.primary{background:var(--green);color:white;box-shadow:0 3px 7px #005e5021}
+.primary:hover{background:#00665b;transform:translateY(-1px)}
+.secondary{background:#fff;border-color:#158a7b;color:#007565}
+.secondary:hover{background:#edfbf7;transform:translateY(-1px)}
+.mast .btn{gap:0;padding:9px 15px;min-height:44px}
+.hero{background:linear-gradient(104deg,#fff 15%,#fbfffe 50%,#e0f8f2);border-bottom:1px solid #e0eeec;isolation:isolate}
+.hero::before{position:absolute;content:"";inset:0 0 0 38%;background-image:radial-gradient(#51bea951 1px,transparent 1.3px);background-size:17px 17px;mask-image:linear-gradient(90deg,transparent,#000 80%);z-index:-1}
+.waves{position:absolute;bottom:0;right:0;width:100%;height:78%;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 65%)}
+.hero-layout{grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:4.25%;padding-block:clamp(67px,6.6vw,103px) clamp(82px,7.9vw,122px)}
+.kicker{color:#006d5e;font-size:.94rem;line-height:1.55;font-weight:700;background:#e4f7f1;border-radius:6px;padding:.36rem .72rem;margin-bottom:1.35rem}
+h1{font-size:clamp(2rem,3.285vw,3.06rem);line-height:1.48;letter-spacing:-.045em;font-weight:800;color:#102b3b;margin:0 -.45em 0 0}
+h1 span{display:block}
+h1 em{color:var(--green);font-style:normal}
+.intro{font-size:clamp(1rem,1.23vw,1.15rem);line-height:1.95;color:#465c6c;margin:1.35rem 0 1.9rem;max-width:35em;font-weight:500;text-wrap:balance}
+.hero-actions .btn{font-size:clamp(.88rem,1.08vw,1rem);padding:13px clamp(.6rem,1vw,1.1rem);white-space:nowrap}
+.hero-note{font-size:.845rem;color:#576b73;line-height:1.65;margin-top:16px}
+.hero-note svg{color:var(--green);stroke-width:2.6}
+.preview{margin:0 1.6% 5% 2.6%;font-variant-numeric:tabular-nums;container:preview/inline-size}
+.map-frame{background:white;border:1px solid #d7e8e6;border-radius:18px;box-shadow:0 20px 50px -8px #074f5133,0 3px 12px #15545c0b;overflow:hidden}
+.map-bar{line-height:1.4;padding:3% 4%;border-bottom:1px solid #dfefeb}
+.map-bar svg,.feature h3 svg{color:var(--green)}
+.map-bar span{font-size:.84rem;color:#506878}
+.map-bar strong{font-size:1.06rem}
+.map-stage{background:linear-gradient(150deg,#ffffff,#f5fcfb);padding-bottom:1.2%}
+.national{top:6%;left:5%;line-height:1.4;color:#415667;font-size:.9rem;font-weight:600;pointer-events:none}
+.national b{display:block;font-size:clamp(1.35rem,6.5cqw,2.55rem);letter-spacing:-.035em;color:var(--deep);font-weight:750}
+.national small{font-size:.46em;font-weight:600}
+.scale{font-size:.76rem;gap:2px;margin-top:8px;color:#637882}
+.scale i{width:2.55cqw;height:9px}
+.scale i:first-child{margin-left:4px;border-radius:2px 0 0 2px}
+.scale i:last-child{margin-right:4px;border-radius:0 2px 2px 0}
+.japan{width:100%;height:auto}
+.japan path[data-pref]{cursor:pointer;transition:fill .13s}
+.japan path[data-pref]:hover{fill:#f5ac3e}
+.japan .target{fill:#03695d}
+.pref-label{background:#075f58;color:white;font-size:clamp(.8rem,2.55cqw,.97rem);padding:1.45% 2.15%;border-radius:9px;box-shadow:0 4px 14px #0b494325;line-height:1.52;transform:translate(-50%,-50%);white-space:nowrap}
+.pref-label label{position:relative}
+.pref-label select{display:block;appearance:none;font-weight:700;width:100%;min-width:5.75em;padding-right:1.6em;font-size:inherit}
+.pref-label label svg{position:absolute;right:0;pointer-events:none}
+.pref-label option{color:#162f3b;background:white}
+.pref-label output{display:block;font-size:1.18em;font-weight:700}
+.score-row{position:absolute;bottom:-8%;left:-5%;right:-5%;align-items:center;pointer-events:none}
+.score-box{line-height:1.5;background:white;padding:2.55% 3.75%;border-radius:14px;gap:2.45cqw;color:#445866;font-size:clamp(.78rem,2.7cqw,.94rem);font-weight:600;box-shadow:0 9px 28px #0b4c4e20,0 2px 8px #0b4c4e0a;border:1px solid #d5ebe6;min-width:37%}
+.score-box strong{display:flex;align-items:baseline;gap:5px;font-size:clamp(1.5rem,5.75cqw,2.35rem);font-weight:780;line-height:1.25;color:#007769}
+.score-box small{font-size:.56em;font-weight:700}
+.seal,.ring{width:10cqw;height:10cqw;max-width:60px;max-height:60px}
+.seal{border-radius:50%;background:#daf8ed;color:#008571}
+.seal svg{width:60%;height:60%}
+.pad{padding-block:clamp(68px,6vw,98px)}
+section[id]{scroll-margin-top:calc(90px + var(--rv-height,0px))}
+.tinted{background:#f4f9f8}
+.section-title{margin-bottom:2.5rem}
+.eyebrow{display:inline-flex;gap:.9rem;align-items:center;font-weight:700;color:var(--green);font-size:.94rem;letter-spacing:.11em;margin-bottom:.55rem}
+.eyebrow::before,.eyebrow::after{content:"";width:30px;height:2px;background:#54bea9}
+h2{font-size:clamp(1.65rem,2.4vw,2.19rem);line-height:1.5;letter-spacing:-.025em;text-wrap:balance;word-break:keep-all}
+.section-title p,.scene p,.steps p,.feature p,.ba p{color:var(--muted);font-size:1rem;line-height:1.8;text-wrap:pretty}
+.section-title p{margin:12px 0 0}
+h3{font-size:clamp(1.13rem,1.45vw,1.34rem);letter-spacing:-.018em;line-height:1.55}
+.point,.feature,.bars{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2vw,32px);box-shadow:0 5px 16px #21373a06}
+.point-icon{background:var(--soft);width:46px;height:46px;color:#007966;border-radius:12px;flex-shrink:0}
+.ba{margin-top:18px}
+.ba span{font-size:.8rem;letter-spacing:.035em;font-weight:700;color:#677882}
+.after{border-top:1px solid var(--line);padding-top:17px;position:relative}
+.after::before{content:"";position:absolute;top:-6px;left:calc(50% - 6px);width:12px;height:12px;border:solid var(--line);border-width:0 1px 1px 0;transform:rotate(45deg);background:#fff}
+.after span{color:#007864}
+.after p{color:#143b3e;font-weight:600}
+.feature{transition:transform .2s,box-shadow .2s,border-color .2s}
+.feature:hover{border-color:#74cbb9;box-shadow:0 10px 28px #10746614;transform:translateY(-3px)}
+.feature div{margin-top:auto}
+.feature div span{background:#edfaf6;border-radius:5px;color:#006e62;padding:2px 9px;font-size:.825rem;font-weight:550}
+.roles .bounds,.steps{max-width:1090px;margin-inline:auto}
+.role-tabs{border-bottom:1px solid var(--line)}
+.role-tabs button{padding:18px 6px;border-bottom:3px solid transparent;color:var(--muted);font-weight:650;line-height:1.55;border-radius:9px 9px 0 0}
+.role-tabs button[aria-selected=true],.role-tabs button:hover{background:#e9f8f4;color:#006d5f;border-color:#008775}
+.scene{grid-template-columns:1fr 1fr;gap:6%;padding:4% 3%;background:linear-gradient(#f5fbfa,white);border-radius:0 0 15px 15px}
+.scene h3{font-size:1.5rem;text-wrap:balance}
+.scene p{margin:1rem 0 1.55rem}
+.scene .btn{min-height:44px;font-size:.94rem;padding-block:10px}
+.bars{box-shadow:0 10px 28px #08423e0c}
+.bars h4{margin-bottom:22px;font-size:1.08rem}
+.bars small{color:var(--muted);font-size:.8rem;font-weight:500}
+.bar{grid-template-columns:9em 1fr 4.6em;gap:12px;margin:15px 0 0;font-size:.9rem;line-height:1.5}
+.bar b{text-align:right}
+.bar div{height:11px;background:#e5f3f0;border-radius:6px}
+.bar i{display:block;height:100%;background:#079683;border-radius:6px}
+.steps{list-style:none;text-align:center}
+.steps li{position:relative}
+.steps li+li::before{content:"";height:0;border-top:2px dashed #a1cfc7;position:absolute;top:30px;width:calc(100% - 70px);right:calc(50% + 47px)}
+.step-icon{color:var(--green);width:62px;height:62px;border-radius:50%;margin:0 auto 12px;background:white;border:1px solid #c9e3de}
+.steps small{color:#007362;font-size:.8rem;letter-spacing:.08em;font-weight:750}
+.steps p{margin:8px auto 0;max-width:19em}
+.final{padding:4.7rem 0;background:linear-gradient(112deg,#003e3e,#00796c);color:white}
+.final .waves{height:100%}
+.final p{color:#d7f6ef;margin:12px auto 29px}
+.final .primary{background:#fff;color:#00675e}
+.final .secondary{background:transparent;border-color:#b4e6dc;color:white}
+.final .secondary:hover{background:#ffffff1a}
+footer{padding:2.8rem 0 2rem}
+.foot{padding-bottom:1.65rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+footer p{color:#566975;margin-top:.55rem;font-size:.81rem}
+@media(max-width:1230px){
+ .bounds{width:92%}
+ .hero-layout{gap:3%}
+ .hero-actions .btn{font-size:.875rem;gap:5px;padding-inline:10px}
+ .mast>.bounds{min-height:70px}
+ #links{gap:19px}
+ .mast a:not(.brand){font-size:.875rem}
+}
+@media(min-width:961px) and (max-width:1130px){
+ .hero-actions{flex-direction:column;align-items:flex-start;gap:10px}
+ .hero-actions .btn{min-height:46px;padding:9px 14px;font-size:.95rem}
+ .hero-actions .secondary{min-height:32px;padding:3px 0;border:0;background:none}
+}
+@media(max-width:1040px){
+ #links{display:none;position:absolute;left:0;right:0;top:100%;background:white;padding:10px 4%;box-shadow:0 12px 20px #10352a14;border-bottom:1px solid var(--line)}
+ #links.show{display:grid;grid-template-columns:1fr 1fr;gap:0}
+ #links a{padding:13px 4px}
+ .hamb{display:grid;place-items:center;width:38px;height:44px}
+ .nav-buttons{gap:13px}
+}
+@media(max-width:960px){
+ .hero-layout{grid-template-columns:1fr;padding-block:54px 86px;gap:48px}
+ .hero-copy{max-width:690px;margin:auto;text-align:center}
+ h1{font-size:clamp(2rem,5.55vw,2.9rem);margin-right:0}
+ .intro{margin-inline:auto;max-width:37em;text-align:left}
+ .hero-actions,.hero-note{justify-content:center}
+ .preview{width:88%;max-width:555px;margin:0 auto}
+ .hero::before{inset:44% 0 0}
+ .scene{grid-template-columns:1fr;gap:30px;padding:30px}
+ .bar{grid-template-columns:9em 1fr 4.6em}
+}
+@media(max-width:767px){
+ .mast>.bounds{min-height:64px;gap:10px}
+ .mast .btn span{display:none}
+ .mast .btn{min-height:38px;padding:7px 10px}
+ .brand{font-size:1.12rem;gap:5px}
+ .points h2 span{display:block}
+ .steps li+li::before{display:none}
+ .steps{gap:36px}
+ .role-tabs button{font-size:.92rem;padding:14px 4px;gap:5px}
+ .point h3,.feature h3{font-size:1.2rem}
+ .pad,.final{padding:50px 0}
+ .section-title{margin-bottom:26px}
+ .scene{padding:23px 10px;gap:20px}
+ .scene h3{font-size:1.27rem}
+ .section-title p{max-width:21em;margin:10px auto 0}
+ .final .btn{width:min(100%,300px)}
+ .foot nav{font-size:.86rem}
+}
+#links .mobile-demo{display:none}
+@media(max-width:620px){
+ #links.show .mobile-demo{display:block;grid-column:1/-1;color:var(--green)}
+ .mast .btn{display:none}
+ .mast .sign{font-size:.82rem}
+ .nav-buttons{gap:6px}
+ .hero-layout{padding-top:38px;gap:36px;padding-bottom:69px}
+ .hero-copy{width:100%;min-width:0;container-type:inline-size;text-align:left}
+ .kicker{font-size:.82rem;margin-bottom:15px}
+ h1{font-size:6.1vw;font-size:7.25cqw;line-height:1.57;letter-spacing:-.045em}
+ .intro{margin:16px 0 21px;line-height:1.78;font-size:1rem}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+ .hero-actions .btn{font-size:clamp(.87rem,3.8vw,1rem);padding:11px 5px;min-height:48px}
+ .hero-note{font-size:.8rem;gap:4px;align-items:flex-start;margin-top:12px}
+ .hero-note svg{margin-top:2px}
+ .preview{width:93%}
+ .map-bar strong{font-size:.9rem;gap:5px}
+ .map-bar span{font-size:.75rem;gap:4px}
+ .map-frame{border-radius:12px}
+ .national{font-size:.75rem}
+ .scale{font-size:.75rem;margin-top:4px}
+ .scale i{width:2.35cqw;height:7px}
+ .score-box{gap:8px;border-radius:10px;padding:2% 3%;min-width:43%}
+ .score-row{left:-3%;right:-3%;bottom:-11%}
+ .pref-label{font-size:.75rem;border-radius:6px;padding:1% 2%}
+ .pref-label output{font-size:1.05em}
+ .bar{grid-template-columns:8.4em 1fr 4.2em;font-size:.81rem;gap:7px}
+ .bars{padding:17px 12px}
+ .foot nav{gap:13px}
+ h2{font-size:1.44rem;text-wrap:balance}
+}
+@media(max-width:380px){
+ .brand{font-size:1rem}
+ .mast>.bounds{width:96%;gap:2px}
+ .nav-buttons{gap:2px}
+ .hamb{width:30px}
+ .mast .sign{font-size:.75rem}
+ .map-bar strong{font-size:.8rem}
+ .hero-actions .btn{white-space:normal}
+ .map-bar span svg{display:none}
+ .score-box{font-size:.75rem}
+ .score-box strong{font-size:1.3rem}
+ .bar{grid-template-columns:8.4em 1fr 4.3em}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+</style>
+<div class="lp" id="top">
+ <header class="mast"><div class="bounds flex items-center justify-between">
+  <a class="brand inline-flex items-center gap-2" data-jump="top" href="#top"><svg class="logo-mark" aria-hidden="true" width="35" height="35" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<path fill="#44c8ac" d="M1 21.8q0-1.4 1.2-2.2l5.1-3.1q1.7-1 1.7 1v13.8Q9 33 7.3 33H2.7Q1 33 1 31.3z"/>
+<path fill="#0ca48b" d="M13 14.3q0-1.4 1.2-2.2L19.3 9Q21 8 21 10v21.3q0 1.7-1.7 1.7h-4.6Q13 33 13 31.3z"/>
+<path fill="#03766c" d="M25 6.8q0-1.4 1.2-2.2l5.1-3.1Q33 .5 33 2.5v28.8q0 1.7-1.7 1.7h-4.6Q25 33 25 31.3z"/></svg>
+ITジョブアナライズ</a>
+  <nav id="links" aria-label="サービス紹介"><a href="#points" data-jump="points">特徴</a><a href="#features" data-jump="features">6大機能</a><a href="#roles" data-jump="roles">利用メリット</a><a href="#start" data-jump="start">導入の流れ</a><a class="mobile-demo" href="#dashboard">無料で始める（デモ体験）</a></nav>
+  <div class="flex items-center gap-3 nav-buttons"><a href="#login" class="sign">ログイン</a>
+   <a href="#dashboard" class="btn primary">無料で始める<span>（デモ体験）</span></a>
+   <button class="hamb" type="button" aria-label="メニュー" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+ </div></header>
+ <main>
+  <section class="hero relative overflow-hidden">
+   <svg viewBox="0 0 1440 440" class="waves" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 362 C420 480 680 238 975 312 S1335 150 1480 42" stroke="#059e88" stroke-width=".95" opacity="0.080"/><path d="M0 368 C420 489 680 251 975 319 S1335 164 1480 54" stroke="#059e88" stroke-width=".95" opacity="0.084"/><path d="M0 374 C420 498 680 264 975 326 S1335 178 1480 66" stroke="#059e88" stroke-width=".95" opacity="0.088"/><path d="M0 380 C420 507 680 277 975 333 S1335 192 1480 78" stroke="#059e88" stroke-width=".95" opacity="0.092"/><path d="M0 386 C420 516 680 290 975 340 S1335 206 1480 90" stroke="#059e88" stroke-width=".95" opacity="0.096"/><path d="M0 392 C420 525 680 303 975 347 S1335 220 1480 102" stroke="#059e88" stroke-width=".95" opacity="0.100"/><path d="M0 398 C420 534 680 316 975 354 S1335 234 1480 114" stroke="#059e88" stroke-width=".95" opacity="0.104"/><path d="M0 404 C420 543 680 329 975 361 S1335 248 1480 126" stroke="#059e88" stroke-width=".95" opacity="0.108"/><path d="M0 410 C420 552 680 342 975 368 S1335 262 1480 138" stroke="#059e88" stroke-width=".95" opacity="0.112"/><path d="M0 416 C420 561 680 355 975 375 S1335 276 1480 150" stroke="#059e88" stroke-width=".95" opacity="0.116"/><path d="M0 422 C420 570 680 368 975 382 S1335 290 1480 162" stroke="#059e88" stroke-width=".95" opacity="0.120"/><path d="M0 428 C420 579 680 381 975 389 S1335 304 1480 174" stroke="#059e88" stroke-width=".95" opacity="0.124"/><path d="M0 434 C420 588 680 394 975 396 S1335 318 1480 186" stroke="#059e88" stroke-width=".95" opacity="0.128"/><path d="M0 440 C420 597 680 407 975 403 S1335 332 1480 198" stroke="#059e88" stroke-width=".95" opacity="0.132"/><path d="M0 446 C420 606 680 420 975 410 S1335 346 1480 210" stroke="#059e88" stroke-width=".95" opacity="0.136"/><path d="M0 452 C420 615 680 433 975 417 S1335 360 1480 222" stroke="#059e88" stroke-width=".95" opacity="0.140"/><path d="M0 458 C420 624 680 446 975 424 S1335 374 1480 234" stroke="#059e88" stroke-width=".95" opacity="0.144"/><path d="M0 464 C420 633 680 459 975 431 S1335 388 1480 246" stroke="#059e88" stroke-width=".95" opacity="0.148"/><path d="M0 470 C420 642 680 472 975 438 S1335 402 1480 258" stroke="#059e88" stroke-width=".95" opacity="0.152"/><path d="M0 476 C420 651 680 485 975 445 S1335 416 1480 270" stroke="#059e88" stroke-width=".95" opacity="0.156"/><path d="M0 482 C420 660 680 498 975 452 S1335 430 1480 282" stroke="#059e88" stroke-width=".95" opacity="0.160"/></svg>
+   <div class="bounds hero-layout grid items-center relative">
+    <div class="hero-copy">
+      <div class="kicker inline-flex items-center gap-2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-5m6 5V6m6 10V9"/></svg> IT求人分析・人材マッチング</div>
+      <h1><span>IT求人市場の<em>『リアル』</em>を、</span><span>地図とデータで<wbr>丸見えにする。</span></h1>
+      <p class="intro">都道府県・市区町村別のIT需要分析から、企業の現場健全度・炎上リスク可視化、スキル適合率マッチング、派遣業務管理（契約更新・3年ルール・交通費）まで一元化。</p>
+      <div class="hero-actions flex flex-wrap items-center gap-3">
+       <a class="btn primary" href="#dashboard"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" rx="2" width="20" height="14"/><path d="M12 17v4M8 21h8M6 13l4-4 3 2 5-5"/></svg>今すぐダッシュボードを体験（無料）</a>
+       <a class="btn secondary" data-jump="roles" href="#roles" data-for="1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="12" height="18" rx="1.5"/><path d="M15 9h5a1 1 0 0 1 1 1v11H2M7 7h.5m3 0h.5M7 11h.5m3 0h.5M7 15h.5m3 0h.5M9 21v-3"/></svg>法人・派遣会社の方はこちら</a>
+      </div>
+      <div class="hero-note flex items-center gap-2"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>登録不要。サンプルデータで試せます。</div>
+    </div>
+
+<div class="preview relative" aria-label="ダッシュボードのプレビュー">
+ <div class="map-frame">
+  <div class="map-bar flex items-center justify-between"><strong class="flex items-center gap-2"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>地域別IT求人マップ</strong><span class="flex items-center gap-2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2m3 0h2m-7 3h2"/></svg>2026年11月</span></div>
+  <div class="map-stage relative">
+   <div class="national absolute"><span>全国の求人数</span><b>16,485<small> 件</small></b>
+    <div class="scale flex items-center">少 <i style="background:#c7eee3"></i><i style="background:#a1e1d1"></i><i style="background:#70d2b8"></i><i style="background:#37bda1"></i><i style="background:#009e84"></i><i style="background:#00796b"></i><i style="background:#005d55"></i> 多</div>
+   </div>
+   <svg viewBox="0 0 540 328" aria-label="都道府県別の求人分布。緑が濃いほど求人数が多い地域" role="img" class="japan">
+     <path d="M23 237H68L89 199" fill="none" stroke="#74bdb4" stroke-dasharray="4 3"/>
+     <g stroke="#fff" stroke-width=".9" stroke-linejoin="round"><path data-pref="01" d="M349,75 349,76 349,77 350,77 351,76 352,75 353,74 353,73 353,74 350,74 349,75ZM358,72 359,73 360,74 361,75 364,75 365,77 365,79 365,80 365,81 364,81 363,81 363,82 361,83 360,86 361,88 362,88 364,88 365,89 366,87 370,86 371,85 372,83 374,82 376,81 377,80 379,80 379,81 378,81 379,81 380,81 383,81 384,82 386,81 388,80 390,80 389,79 385,78 384,76 382,76 381,74 380,74 376,75 373,73 370,72 370,71 372,69 374,67 376,66 378,66 381,65 383,66 383,67 385,67 386,69 388,69 387,70 386,70 387,70 391,68 396,65 399,64 403,63 405,63 403,63 408,63 410,64 412,65 416,66 418,67 421,68 422,69 429,71 433,71 434,72 436,73 437,73 439,74 439,73 441,72 442,69 441,68 444,65 450,60 458,55 463,53 467,52 469,53 471,53 475,53 479,53 477,52 478,51 480,51 481,51 480,52 481,52 483,52 485,52 485,51 486,51 487,50 488,50 487,50 488,49 489,49 491,48 495,47 496,47 496,48 497,48 497,47 498,47 498,45 499,45 500,45 501,45 502,44 503,44 505,43 503,43 502,43 501,43 498,45 497,46 494,45 492,44 491,40 493,40 492,40 494,40 493,41 494,41 493,41 494,41 494,40 490,39 489,37 489,36 490,36 490,34 491,33 494,31 495,30 496,29 498,27 497,26 493,29 489,31 483,34 478,35 473,34 471,34 471,33 471,32 470,32 464,31 455,30 451,29 451,28 443,25 436,20 435,19 435,18 434,17 434,16 432,15 427,11 424,10 424,9 422,8 421,9 420,10 418,11 416,11 415,10 415,11 415,12 412,14 412,16 415,20 415,24 415,25 413,29 410,31 410,36 409,38 408,39 407,40 402,41 401,43 401,45 401,47 402,49 401,50 398,53 397,53 394,54 391,54 391,53 386,54 386,53 383,53 382,52 381,52 380,51 379,51 378,52 376,52 375,54 377,55 379,57 379,58 375,59 373,61 373,62 371,63 371,62 370,62 369,63 367,64 366,64 363,65 362,65 361,66 361,68 361,69 358,72ZM399,11 400,11 399,12 400,13 399,14 400,14 401,11 400,11 399,11ZM402,16 402,17 404,17 405,17 406,16 406,15 404,14 402,15 402,16ZM497,35 497,37 500,37 499,38 501,34 503,33 506,33 507,31 509,31 509,30 510,29 513,28 514,27 515,26 520,26 523,24 525,24 526,23 527,22 524,23 521,23 519,22 518,21 517,21 513,24 512,25 510,27 506,30 506,31 504,31 501,33 499,34 498,35 497,35Z" fill="#009e84"><title>北海道　428件</title></path>
+<path data-pref="02" d="M350,112 351,112 352,112 353,111 354,112 359,111 360,111 361,110 362,111 364,111 363,112 364,112 365,111 366,112 368,111 369,111 370,111 371,110 372,109 372,111 374,111 374,112 373,113 373,114 373,115 374,115 376,114 376,113 377,113 379,113 382,111 383,112 385,111 387,112 388,111 388,110 391,109 389,108 388,108 387,108 386,105 386,101 387,96 390,91 388,92 385,93 383,92 382,91 379,91 377,90 377,91 375,92 374,94 372,97 373,98 374,97 376,97 377,96 379,96 382,95 381,95 382,94 383,95 384,95 384,97 383,98 382,100 381,102 379,102 378,101 376,101 376,100 374,100 374,101 373,101 374,101 373,102 372,103 370,104 369,102 369,99 369,97 367,96 365,97 363,96 362,98 361,98 360,98 360,99 361,99 361,100 360,102 359,105 358,105 357,105 355,106 354,106 352,106 350,108 349,109 350,109 350,110 350,112Z" fill="#a1e1d1"><title>青森県　84件</title></path>
+<path data-pref="03" d="M364,139 365,139 368,140 372,140 371,141 373,142 375,141 376,141 377,141 378,141 378,142 378,141 379,141 379,140 379,139 380,139 381,137 384,137 385,137 385,138 386,138 385,137 386,137 386,136 386,135 386,136 387,136 388,136 389,136 388,135 390,135 389,135 389,134 390,135 391,134 389,134 391,133 390,133 392,132 393,132 391,132 391,131 392,131 391,131 393,130 394,130 392,130 391,130 393,130 393,129 394,128 394,129 395,128 396,127 394,128 393,127 395,127 395,126 396,126 396,125 395,125 396,124 394,125 395,124 394,124 395,123 394,123 395,123 396,122 395,121 395,120 395,119 395,118 393,116 393,115 394,115 392,114 393,114 393,113 393,112 391,109 388,110 388,111 387,112 385,111 383,112 382,111 379,113 377,113 376,113 376,114 374,115 373,115 373,114 370,116 371,116 370,117 371,117 370,118 369,120 370,121 369,122 368,121 367,122 369,123 367,124 368,125 367,126 367,127 365,127 365,128 364,129 363,130 362,131 363,131 363,132 363,133 365,134 364,134 365,135 364,135 364,136 365,137 363,138 364,139Z" fill="#a1e1d1"><title>岩手県　68件</title></path>
+<path data-pref="04" d="M348,158 349,158 351,158 352,158 352,159 353,159 355,159 357,159 357,161 358,161 359,161 361,161 361,159 363,159 363,157 364,155 365,153 367,152 366,151 368,151 368,150 367,151 368,150 367,150 368,150 368,149 369,150 369,149 370,150 373,148 373,149 374,148 375,148 375,149 376,148 377,148 377,149 376,149 377,149 377,150 378,150 378,151 379,149 378,149 379,149 379,148 378,148 378,149 378,148 377,148 379,148 378,147 379,147 378,146 380,147 380,146 379,146 378,145 380,144 378,144 378,143 379,143 380,142 381,143 381,142 380,141 382,140 382,139 383,139 384,139 384,137 381,137 380,139 379,139 379,140 379,141 378,141 378,142 378,141 377,141 376,141 375,141 373,142 371,141 372,140 368,140 365,139 364,139 363,139 360,140 358,141 358,140 358,141 359,141 359,142 360,143 359,144 358,145 357,145 357,146 357,147 357,148 358,149 357,149 357,150 355,151 354,152 354,154 352,155 352,156 351,156 348,157 348,158Z" fill="#37bda1"><title>宮城県　298件</title></path>
+<path data-pref="05" d="M343,137 346,137 348,137 347,137 349,138 350,138 353,138 354,138 354,139 356,139 356,140 358,140 358,141 360,140 363,139 364,139 363,138 365,137 364,136 364,135 365,135 364,134 365,134 363,133 363,132 363,131 362,131 363,130 364,129 365,128 365,127 367,127 367,126 368,125 367,124 369,123 367,122 368,121 369,122 370,121 369,120 370,118 371,117 370,117 371,116 370,116 373,114 373,113 374,112 374,111 372,111 372,109 371,110 370,111 369,111 368,111 366,112 365,111 364,112 363,112 364,111 362,111 361,110 360,111 359,111 354,112 353,111 352,112 351,112 350,112 351,113 351,114 350,116 351,116 350,116 349,119 347,120 345,121 343,121 342,121 343,121 342,122 343,123 346,123 345,123 346,122 347,122 349,123 349,125 350,124 349,128 348,131 346,133 345,134 344,135 344,136 343,137Z" fill="#a1e1d1"><title>秋田県　70件</title></path>
+<path data-pref="06" d="M333,148 334,149 337,149 336,151 337,151 338,152 339,152 340,153 339,154 337,155 336,155 335,155 335,156 334,157 335,157 334,158 332,160 333,161 334,161 334,162 335,162 336,162 337,162 339,162 339,161 340,163 342,162 343,163 344,162 346,162 348,161 347,161 348,158 348,157 351,156 352,156 352,155 354,154 354,152 355,151 357,150 357,149 358,149 357,148 357,147 357,146 357,145 358,145 359,144 360,143 359,142 359,141 358,141 358,140 356,140 356,139 354,139 354,138 353,138 350,138 349,138 347,137 348,137 346,137 343,137 343,138 341,140 342,140 341,140 339,144 335,146 333,148Z" fill="#a1e1d1"><title>山形県　77件</title></path>
+<path data-pref="07" d="M319,179 323,179 324,179 325,178 327,178 330,176 332,176 333,176 334,176 334,175 336,174 339,174 341,175 342,175 342,176 343,176 343,178 344,178 345,178 346,179 347,180 348,180 350,179 351,179 350,178 351,177 352,178 356,178 358,177 359,177 360,176 362,171 364,166 364,163 364,160 363,160 363,159 361,159 361,161 359,161 358,161 357,161 357,159 355,159 353,159 352,159 352,158 351,158 349,158 348,158 347,161 348,161 346,162 344,162 343,163 342,162 340,163 339,161 339,162 337,162 336,162 335,162 334,162 335,162 332,163 331,164 330,165 330,168 326,168 325,169 324,169 321,170 320,170 321,171 321,172 320,173 319,174 320,174 321,175 320,176 320,177 320,178 319,179Z" fill="#70d2b8"><title>福島県　141件</title></path>
+<path data-pref="08" d="M327,193 327,195 329,194 331,196 332,197 335,198 336,198 336,199 339,198 340,198 342,197 344,197 345,197 345,196 347,197 348,198 349,198 350,199 352,200 353,199 350,196 349,197 349,196 350,196 349,195 348,193 348,190 350,188 350,186 353,182 354,180 355,179 356,179 356,178 352,178 351,177 350,178 351,179 350,179 348,180 347,180 346,179 345,178 344,178 343,178 343,180 343,181 343,182 341,183 342,186 341,186 340,188 337,188 337,189 335,189 334,189 333,190 332,190 331,190 330,192 327,193Z" fill="#37bda1"><title>茨城県　242件</title></path>
+<path data-pref="09" d="M326,192 327,193 330,192 331,190 332,190 333,190 334,189 335,189 337,189 337,188 340,188 341,186 342,186 341,183 343,182 343,181 343,180 343,178 343,176 342,176 342,175 341,175 339,174 336,174 334,175 334,176 333,176 332,176 330,176 327,178 325,178 324,179 323,179 322,181 323,181 321,182 322,183 321,184 320,185 322,185 323,185 324,186 323,186 322,187 322,188 321,188 320,189 322,191 323,191 324,191 326,191 326,192Z" fill="#70d2b8"><title>栃木県　143件</title></path>
+<path data-pref="10" d="M303,198 304,197 306,197 307,196 309,196 310,195 312,195 312,193 314,192 317,192 318,192 319,192 322,193 325,192 325,193 326,192 326,191 324,191 323,191 322,191 320,189 321,188 322,188 322,187 323,186 324,186 323,185 322,185 320,185 321,184 322,183 321,182 323,181 322,181 323,179 319,179 318,179 318,178 317,177 316,178 315,179 313,179 313,180 312,181 312,182 309,182 309,183 308,183 307,183 306,184 301,185 302,186 300,186 299,187 298,189 298,190 299,190 301,190 302,190 303,190 303,192 302,193 302,194 302,195 301,195 302,195 301,197 303,198Z" fill="#70d2b8"><title>群馬県　180件</title></path>
+<path data-pref="11" d="M303,199 307,200 308,200 310,199 314,200 316,200 317,201 318,201 321,201 322,200 322,201 321,201 322,201 323,201 324,201 325,200 326,200 327,200 330,200 331,198 329,197 329,195 329,194 327,195 327,193 326,192 325,193 325,192 322,193 319,192 318,192 317,192 314,192 312,193 312,195 310,195 309,196 307,196 306,197 304,197 303,198 304,199 303,199Z" fill="#009e84"><title>埼玉県　463件</title></path>
+<path data-pref="12" d="M353,199 352,200 350,199 349,198 348,198 347,197 345,196 345,197 344,197 342,197 340,198 339,198 336,199 336,198 335,198 332,197 331,196 329,194 329,195 329,197 331,198 330,200 330,202 329,203 330,203 331,203 330,202 331,202 332,202 334,203 335,203 334,204 335,204 334,204 333,204 332,206 331,206 330,206 329,207 329,208 328,208 329,208 327,208 328,208 327,208 327,209 326,209 327,210 327,211 326,211 326,212 326,213 326,214 325,214 326,214 326,215 324,215 324,216 325,216 325,217 327,217 328,216 329,215 332,213 333,212 335,212 337,211 337,212 338,211 339,211 340,208 340,206 342,204 345,202 348,201 352,200 353,200 353,199Z" fill="#009e84"><title>千葉県　417件</title></path>
+<path data-pref="13" d="M308,200 309,202 312,203 313,204 314,204 315,204 318,205 319,206 320,205 319,205 320,204 320,205 319,204 320,204 321,203 324,204 325,205 326,205 327,205 327,204 326,204 327,203 328,203 329,203 330,202 330,200 327,200 326,200 325,200 324,201 323,201 322,201 321,201 322,201 322,200 321,201 318,201 317,201 316,200 314,200 310,199 308,200ZM306,231 307,231 307,230 306,230 306,231ZM313,220 313,221 315,221 315,220 314,219 313,220ZM313,233 314,233 315,233 316,233 316,232 315,232 314,232 313,233ZM316,250 317,252 318,252 318,251 317,250 316,250Z" fill="#005d55"><title>東京都　3,557件</title></path>
+<path data-pref="14" d="M306,209 308,209 308,210 306,211 307,212 307,213 309,213 310,213 310,212 312,211 315,210 318,209 321,210 321,211 322,211 321,212 321,213 322,213 322,212 324,211 324,210 325,210 323,210 322,210 323,209 322,209 323,209 323,208 322,208 323,208 322,208 323,208 324,207 323,207 323,206 324,206 325,206 325,205 326,206 325,205 326,205 327,205 326,205 325,205 324,204 321,203 320,204 319,204 320,205 320,204 319,205 320,205 319,206 318,205 315,204 314,204 313,204 312,203 311,206 310,206 309,206 309,207 306,208 306,209Z" fill="#00796b"><title>神奈川県　1,142件</title></path>
+<path data-pref="15" d="M282,181 283,181 283,183 284,184 285,184 287,182 290,182 291,182 290,183 291,183 293,182 294,182 295,182 297,182 297,181 298,181 300,179 303,178 304,179 304,181 306,182 305,183 306,184 307,183 308,183 309,183 309,182 312,182 312,181 313,180 313,179 315,179 316,178 317,177 318,178 318,179 319,179 320,178 320,177 320,176 321,175 320,174 319,174 320,173 321,172 321,171 320,170 321,170 324,169 325,169 326,168 330,168 330,165 331,164 332,163 335,162 334,162 334,161 333,161 332,160 334,158 335,157 334,157 335,156 335,155 336,155 337,155 339,154 340,153 339,152 338,152 337,151 336,151 337,149 334,149 333,148 330,151 329,154 328,157 325,158 323,159 324,160 323,160 323,159 319,160 314,163 312,164 311,167 307,170 305,172 302,173 297,176 295,176 294,176 292,177 289,179 282,181ZM299,164 302,164 306,162 308,159 306,159 305,158 307,156 308,154 307,154 306,155 303,157 301,159 300,161 301,160 302,160 302,161 301,162 301,163 300,163 299,164Z" fill="#70d2b8"><title>新潟県　187件</title></path>
+<path data-pref="16" d="M259,195 260,195 261,194 261,193 261,194 262,193 263,194 264,194 263,195 264,195 266,194 266,193 267,193 269,191 270,192 271,191 272,191 272,192 274,191 275,192 277,191 277,192 278,192 280,191 281,189 282,189 281,188 283,188 284,184 283,183 283,181 282,181 277,182 275,184 274,185 273,185 270,185 269,185 269,186 268,185 269,185 267,184 266,183 268,182 267,182 266,182 264,183 263,185 262,186 261,187 262,188 260,188 260,190 261,190 260,191 260,192 259,192 260,194 259,194 259,195Z" fill="#70d2b8"><title>富山県　142件</title></path>
+<path data-pref="17" d="M246,196 248,197 249,198 250,198 251,198 252,198 253,198 255,199 258,199 258,198 258,197 259,197 261,196 259,195 259,194 260,194 259,192 260,192 260,191 261,190 260,190 260,188 262,188 261,187 262,186 263,185 264,183 266,182 267,182 268,182 269,179 268,179 267,180 266,180 264,180 264,179 265,179 265,178 266,177 267,177 268,178 268,177 270,177 270,176 272,175 274,175 275,174 274,174 275,173 277,172 277,171 276,171 272,172 269,173 267,174 265,174 262,175 262,176 260,178 260,179 261,179 261,181 262,181 261,183 260,185 258,187 254,191 251,193 248,194 246,196ZM265,178 266,179 267,179 268,179 269,178 268,179 267,178 267,179 266,178 266,179 265,178Z" fill="#70d2b8"><title>石川県　168件</title></path>
+<path data-pref="18" d="M231,214 233,213 235,213 236,211 237,211 238,211 238,210 240,210 241,209 242,209 241,207 242,207 243,207 245,207 246,206 246,205 248,205 250,205 251,205 252,205 254,204 254,205 256,204 257,204 258,203 258,202 258,201 257,201 257,200 257,199 258,199 255,199 253,198 252,198 251,198 250,198 249,198 248,197 246,196 245,196 243,197 243,198 241,200 240,201 238,202 239,203 239,204 241,205 240,208 239,208 239,207 239,206 237,207 238,207 237,208 238,208 238,209 235,209 234,208 234,209 235,209 234,210 233,210 234,210 233,211 232,210 231,210 230,210 231,211 232,211 231,211 229,212 228,212 229,212 229,211 230,211 226,212 226,211 225,211 226,211 225,211 225,212 225,213 226,213 226,214 230,214 231,214Z" fill="#a1e1d1"><title>福井県　85件</title></path>
+<path data-pref="19" d="M290,205 291,207 290,209 289,210 290,210 290,211 292,211 293,213 293,214 295,214 296,213 296,211 297,209 298,208 298,209 300,209 300,210 306,209 306,208 309,207 309,206 310,206 311,206 312,203 309,202 308,200 307,200 303,199 302,200 300,200 301,199 300,199 298,199 297,200 297,199 295,199 293,201 292,201 290,202 291,203 290,204 290,205Z" fill="#a1e1d1"><title>山梨県　73件</title></path>
+<path data-pref="20" d="M273,213 273,214 275,214 276,214 278,214 280,214 281,213 282,213 282,212 284,212 285,211 286,211 287,210 288,210 287,209 288,209 288,208 288,207 289,206 290,205 290,204 291,203 290,202 292,201 293,201 295,199 297,199 297,200 298,199 300,199 301,199 300,200 302,200 303,199 304,199 303,198 301,197 302,195 301,195 302,195 302,194 302,193 303,192 303,190 302,190 301,190 299,190 298,190 298,189 299,187 300,186 302,186 301,185 306,184 305,183 306,182 304,181 304,179 303,178 300,179 298,181 297,181 297,182 295,182 294,182 293,182 291,183 290,183 291,182 290,182 287,182 285,184 284,184 283,188 281,188 282,189 281,189 280,191 278,192 280,193 277,195 278,196 277,197 276,197 278,198 277,199 276,200 274,201 273,201 272,202 270,203 271,203 271,204 273,204 273,205 274,206 274,207 275,207 275,208 276,208 276,209 275,210 276,210 274,211 275,211 275,212 273,212 273,213Z" fill="#70d2b8"><title>長野県　197件</title></path>
+<path data-pref="21" d="M246,216 248,215 249,215 251,217 251,216 252,217 252,215 255,212 257,212 259,212 260,211 261,211 260,211 262,212 262,213 264,213 264,214 267,213 270,214 272,213 273,213 273,212 275,212 275,211 274,211 276,210 275,210 276,209 276,208 275,208 275,207 274,207 274,206 273,205 273,204 271,204 271,203 270,203 272,202 273,201 274,201 276,200 277,199 278,198 276,197 277,197 278,196 277,195 280,193 278,192 277,192 277,191 275,192 274,191 272,192 272,191 271,191 270,192 269,191 267,193 266,193 266,194 264,195 263,195 264,194 263,194 262,193 261,194 261,193 261,194 260,195 259,195 261,196 259,197 258,197 258,198 258,199 257,199 257,200 257,201 258,201 258,202 258,203 257,204 256,204 254,205 254,204 252,205 251,205 250,205 248,205 246,205 246,206 245,207 245,208 246,208 245,210 246,210 247,209 247,210 247,211 247,212 247,213 246,214 246,215 245,215 246,216Z" fill="#37bda1"><title>岐阜県　214件</title></path>
+<path data-pref="22" d="M269,224 271,224 276,225 280,224 286,225 286,224 287,222 289,221 288,221 290,220 290,219 291,219 295,217 295,216 294,217 294,216 295,216 296,215 299,214 302,214 304,215 304,216 301,216 301,217 300,217 301,218 300,219 299,220 300,221 299,222 300,223 299,223 300,224 301,224 304,222 304,223 304,222 305,221 306,220 307,219 309,218 309,217 308,216 309,215 308,215 309,213 307,213 307,212 306,211 308,210 308,209 306,209 300,210 300,209 298,209 298,208 297,209 296,211 296,213 295,214 293,214 293,213 292,211 290,211 290,210 289,210 290,209 291,207 290,205 289,206 288,207 288,208 288,209 287,209 288,210 287,210 286,211 285,211 284,212 282,212 282,213 281,213 280,214 279,214 279,215 278,215 278,216 276,217 276,218 274,219 274,220 272,221 271,221 270,222 269,224Z" fill="#009e84"><title>静岡県　481件</title></path>
+<path data-pref="23" d="M252,217 253,218 254,219 254,218 255,218 256,218 256,217 257,217 257,218 256,219 255,220 254,221 255,222 254,224 255,224 257,225 256,223 257,222 258,221 258,220 258,221 257,222 258,222 259,223 262,223 263,222 264,222 265,222 265,223 266,223 265,224 266,224 265,224 265,225 264,225 265,224 264,224 263,225 261,225 260,226 259,225 258,227 261,226 269,224 270,222 271,221 272,221 274,220 274,219 276,218 276,217 278,216 278,215 279,215 279,214 280,214 278,214 276,214 275,214 273,214 273,213 272,213 270,214 267,213 264,214 264,213 262,213 262,212 260,211 261,211 260,211 259,212 257,212 255,212 252,215 252,217Z" fill="#005d55"><title>愛知県　1,522件</title></path>
+<path data-pref="24" d="M231,244 233,241 235,241 234,241 235,240 235,241 236,240 235,240 237,240 237,239 236,240 236,239 237,239 238,239 237,239 238,238 237,238 238,238 237,238 237,237 238,236 238,237 239,237 239,236 240,235 241,235 242,235 243,234 244,234 245,234 244,233 245,233 245,234 246,233 247,233 246,233 247,234 249,232 248,232 249,232 248,232 249,232 250,232 249,232 249,233 250,232 251,233 251,232 251,233 252,232 253,232 252,232 253,233 252,233 253,233 250,233 252,233 254,233 253,232 254,231 253,232 253,231 252,231 253,231 254,231 255,230 254,229 254,230 254,229 253,229 249,228 249,227 246,227 247,226 247,225 247,224 250,222 250,221 251,221 250,220 251,220 253,219 254,219 253,218 252,217 251,216 251,217 249,215 248,215 246,216 247,217 246,217 246,218 246,219 245,220 244,221 244,222 241,223 238,222 237,223 238,223 237,223 237,224 235,224 235,225 236,225 236,226 236,227 235,227 236,227 235,228 236,229 237,228 238,229 239,229 239,230 238,230 235,231 235,232 236,233 235,233 236,234 234,236 235,236 234,237 235,238 234,238 234,239 233,238 232,239 232,240 231,240 231,241 230,240 229,241 230,241 229,241 228,241 228,242 229,242 228,242 227,243 228,243 228,244 230,245 230,244 231,244Z" fill="#70d2b8"><title>三重県　198件</title></path>
+<path data-pref="25" d="M235,224 237,224 237,223 238,223 237,223 238,222 241,223 244,222 244,221 245,220 246,219 246,218 246,217 247,217 246,216 245,215 246,215 246,214 247,213 247,212 247,211 247,210 247,209 246,210 245,210 246,208 245,208 245,207 243,207 242,207 241,207 242,209 241,209 240,210 238,210 238,211 237,211 236,211 235,213 233,213 231,214 233,215 232,216 233,218 232,219 231,220 232,220 231,221 232,221 232,222 232,223 233,223 234,222 234,223 235,223 235,224Z" fill="#70d2b8"><title>滋賀県　169件</title></path>
+<path data-pref="26" d="M221,220 221,221 223,221 223,222 224,223 225,222 226,221 226,222 227,222 227,223 228,224 229,224 228,225 229,226 231,226 232,226 233,225 234,225 235,226 236,225 235,225 235,224 235,223 234,223 234,222 233,223 232,223 232,222 232,221 231,221 232,220 231,220 232,219 233,218 232,216 233,215 231,214 230,214 226,214 226,213 225,213 225,212 225,211 226,211 225,210 224,210 222,211 222,212 223,211 223,212 222,212 221,213 222,212 220,211 221,211 220,211 220,210 219,211 221,209 222,209 222,208 220,207 217,208 216,208 214,209 213,210 212,209 212,210 211,211 212,212 215,211 215,212 215,214 213,214 212,214 211,216 214,217 215,217 216,217 217,217 217,218 219,218 219,219 221,218 221,219 222,219 221,220Z" fill="#009e84"><title>京都府　373件</title></path>
+<path data-pref="27" d="M211,235 212,235 213,235 214,235 216,234 216,235 217,234 218,234 221,233 221,234 223,233 225,232 226,231 226,230 225,229 226,229 226,228 227,226 228,225 229,224 228,224 227,223 227,222 226,222 226,221 225,222 224,223 223,222 223,221 221,221 221,220 220,221 220,222 223,222 221,223 222,223 221,225 222,226 220,227 221,227 220,228 221,228 220,228 221,229 220,229 221,229 220,229 221,229 220,230 219,231 219,230 219,231 215,234 211,235Z" fill="#005d55"><title>大阪府　1,754件</title></path>
+<path data-pref="28" d="M195,228 196,227 196,228 197,228 198,227 199,226 199,227 200,227 201,227 202,227 202,226 203,227 203,226 203,227 203,226 203,227 205,226 207,228 207,227 210,229 212,229 215,228 215,227 219,226 219,227 220,227 222,226 221,225 222,223 221,223 223,222 220,222 220,221 221,220 222,219 221,219 221,218 219,219 219,218 217,218 217,217 216,217 215,217 214,217 211,216 212,214 213,214 215,214 215,212 215,211 212,212 211,211 212,210 212,209 211,210 209,209 207,210 206,210 204,210 201,211 200,211 201,212 200,213 201,213 201,214 201,215 202,216 202,217 200,218 199,218 198,219 199,219 199,220 198,220 197,221 196,221 196,222 195,222 195,223 194,224 195,225 194,226 195,227 195,228ZM201,236 201,237 202,236 202,237 204,237 208,236 207,234 207,233 210,231 211,230 210,229 209,230 207,231 206,232 205,232 203,235 202,235 201,236Z" fill="#009e84"><title>兵庫県　561件</title></path>
+<path data-pref="29" d="M228,242 228,241 229,241 229,240 232,239 233,238 234,239 234,238 235,238 234,237 235,236 234,236 236,234 235,233 236,233 235,232 235,231 238,230 239,230 239,229 238,229 237,228 236,229 235,228 236,227 235,227 236,227 236,226 236,225 235,226 234,225 233,225 232,226 231,226 229,226 228,225 227,226 226,228 226,229 225,229 226,230 226,231 225,232 225,234 226,235 225,236 224,236 223,237 222,237 222,238 221,238 222,239 222,240 223,240 222,242 224,242 225,242 227,241 228,242Z" fill="#a1e1d1"><title>奈良県　86件</title></path>
+<path data-pref="30" d="M231,244 230,244 230,245 228,244 228,243 227,243 228,242 227,241 225,242 224,242 222,242 223,240 222,240 222,239 221,238 222,238 222,237 223,237 224,236 225,236 226,235 225,234 225,232 223,233 221,234 221,233 218,234 217,234 216,235 216,234 214,235 213,235 212,235 211,235 211,236 212,236 211,236 212,236 212,237 213,237 213,238 214,238 211,238 212,238 211,238 210,239 211,239 212,240 211,240 210,241 211,241 209,242 210,242 209,242 209,243 211,243 213,244 215,245 216,245 216,246 215,246 214,246 216,247 216,248 217,249 218,248 218,249 220,249 224,249 224,250 223,250 224,250 225,249 229,247 228,247 229,246 230,246 230,245 231,244ZM229,241 230,241 229,241 230,240 231,241 231,240 232,240 232,239 229,240 229,241Z" fill="#a1e1d1"><title>和歌山県　74件</title></path>
+<path data-pref="31" d="M172,223 172,222 173,222 175,222 175,221 178,220 179,219 180,217 184,217 185,218 186,219 186,218 188,217 190,216 190,217 192,217 193,218 193,219 193,220 195,219 197,219 198,218 199,218 200,218 202,217 202,216 201,215 201,214 201,213 200,213 201,212 200,211 195,213 191,213 189,214 185,214 180,214 177,215 176,215 174,215 173,214 174,214 173,214 172,214 172,215 174,216 174,217 173,218 173,219 169,220 170,221 169,222 169,223 171,223 172,223Z" fill="#a1e1d1"><title>鳥取県　68件</title></path>
+<path data-pref="32" d="M141,236 140,235 143,234 143,233 144,232 143,231 146,230 146,229 148,230 148,229 149,229 150,230 151,229 153,229 155,228 157,228 158,227 156,227 157,226 159,226 159,225 161,224 162,223 164,223 165,223 166,223 168,223 169,223 169,222 170,221 169,220 173,219 173,218 174,217 174,216 172,215 172,214 173,214 175,213 172,213 172,214 171,214 171,213 170,213 169,213 168,214 166,214 166,215 163,215 160,216 161,216 158,217 159,218 158,219 152,222 151,223 149,225 147,225 144,227 143,228 142,228 141,228 141,229 139,230 137,231 137,232 134,232 133,232 133,234 132,236 132,237 134,237 133,238 134,239 136,239 137,239 138,239 139,238 139,237 140,236 141,236ZM168,204 169,205 169,204 170,204 171,204 170,204 172,203 170,203 170,204 169,204 168,204ZM169,205 169,206 170,205 171,206 171,205 169,205ZM171,204 171,205 172,205 172,204 173,204 172,204 173,204 172,203 172,204 171,203 171,204ZM174,201 175,201 174,201 176,202 175,202 176,202 178,202 178,201 177,201 178,201 179,200 177,199 176,199 175,200 174,200 174,201Z" fill="#a1e1d1"><title>島根県　87件</title></path>
+<path data-pref="33" d="M173,234 174,234 175,234 174,233 176,234 177,234 177,233 179,233 180,233 179,233 180,234 180,233 180,232 181,234 182,234 183,233 185,234 185,233 186,233 186,232 187,232 188,231 186,231 187,230 188,231 188,230 188,231 190,231 191,230 191,229 193,229 193,228 192,228 193,228 194,228 195,228 195,227 194,226 195,225 194,224 195,223 195,222 196,222 196,221 197,221 198,220 199,220 199,219 198,219 199,218 198,218 197,219 195,219 193,220 193,219 193,218 192,217 190,217 190,216 188,217 186,218 186,219 185,218 184,217 180,217 179,219 178,220 175,221 175,222 173,222 172,222 172,223 173,224 172,225 172,226 172,227 173,228 172,229 173,230 173,231 174,232 173,234Z" fill="#37bda1"><title>岡山県　200件</title></path>
+<path data-pref="34" d="M141,236 141,238 142,238 142,240 143,240 143,241 144,241 144,240 147,238 148,237 149,238 151,237 150,238 151,239 152,240 151,240 152,240 153,240 154,240 155,239 156,239 157,239 156,239 156,238 157,238 158,238 159,238 160,237 163,237 164,237 165,236 166,236 168,235 169,235 168,236 169,235 169,236 171,236 172,235 173,235 172,234 173,234 174,232 173,231 173,230 172,229 173,228 172,227 172,226 172,225 173,224 172,223 171,223 169,223 168,223 166,223 165,223 164,223 162,223 161,224 159,225 159,226 157,226 156,227 158,227 157,228 155,228 153,229 151,229 150,230 149,229 148,229 148,230 146,229 146,230 143,231 144,232 143,233 143,234 140,235 141,236ZM145,240 146,240 147,239 147,238 145,240ZM147,239 148,241 149,241 148,242 150,241 149,241 150,239 149,239 149,240 149,239 150,240 149,240 148,239 147,239ZM148,242 149,243 150,242 151,243 151,242 152,242 151,242 151,241 150,241 151,241 151,240 150,241 150,242 148,242ZM157,241 158,241 159,240 158,240 157,241ZM158,239 158,240 160,240 161,238 160,238 160,239 159,239 158,239ZM164,238 166,238 165,237 164,237 164,238ZM166,237 167,238 167,237 166,236 166,237Z" fill="#37bda1"><title>広島県　311件</title></path>
+<path data-pref="35" d="M144,241 143,241 143,240 142,240 142,238 141,238 141,236 140,236 139,237 139,238 138,239 137,239 136,239 134,239 133,238 134,237 132,237 132,236 133,234 133,232 132,233 131,233 130,233 131,234 130,234 129,235 128,235 127,236 126,237 125,237 126,237 125,238 124,238 123,239 121,238 121,239 120,238 119,239 119,238 116,238 115,238 114,239 115,239 116,239 114,240 113,240 112,241 113,242 113,243 112,244 111,244 112,245 112,247 114,246 115,245 116,245 117,246 118,246 118,247 119,247 122,246 123,246 123,245 124,245 123,246 124,245 124,246 125,245 127,246 128,245 129,244 131,244 132,244 133,244 132,245 133,244 134,245 132,246 133,246 133,245 134,245 136,246 137,246 138,247 139,246 138,246 140,247 140,248 141,247 140,247 140,246 142,245 143,245 143,244 143,242 144,242 144,241ZM137,249 138,249 139,248 140,248 139,247 139,248 137,249ZM141,246 142,247 143,247 144,246 145,247 146,247 146,246 147,246 148,245 147,245 147,246 145,246 144,245 143,245 142,245 141,246Z" fill="#70d2b8"><title>山口県　125件</title></path>
+<path data-pref="36" d="M176,245 178,245 180,245 182,246 183,245 185,245 185,247 185,248 187,248 187,249 187,250 190,250 191,249 192,249 192,248 196,247 196,246 197,246 198,246 198,245 201,244 200,244 201,244 199,244 200,243 201,242 200,241 199,242 199,241 198,241 198,240 200,238 199,237 196,237 195,238 193,238 192,238 191,238 189,239 188,240 186,240 185,241 184,241 184,240 181,240 181,241 180,241 178,242 177,242 177,244 176,245ZM199,237 200,238 201,237 200,237 199,237Z" fill="#a1e1d1"><title>徳島県　67件</title></path>
+<path data-pref="37" d="M175,242 177,242 178,242 180,241 181,241 181,240 184,240 184,241 185,241 186,240 188,240 189,239 191,238 192,238 193,238 195,238 196,237 194,237 192,236 192,235 191,235 190,235 190,236 190,235 189,234 189,235 188,235 187,235 186,235 184,235 183,235 183,236 182,236 183,235 182,236 181,236 181,237 181,236 180,237 179,237 178,238 177,238 175,238 177,239 176,241 175,242ZM187,233 188,233 189,233 188,232 187,233ZM190,232 192,233 192,234 193,233 194,233 193,233 194,233 195,231 193,231 192,232 191,232 190,232Z" fill="#70d2b8"><title>香川県　128件</title></path>
+<path data-pref="38" d="M149,264 150,263 149,262 150,261 149,260 149,259 150,260 152,259 153,259 153,258 153,257 156,256 155,255 154,254 159,253 161,252 160,251 161,251 161,250 162,250 165,247 166,247 167,246 168,246 170,246 172,246 173,245 174,245 176,245 177,244 177,242 175,242 173,243 168,243 167,244 165,244 165,245 164,244 163,245 164,244 163,244 162,244 162,242 160,241 159,241 160,241 159,242 158,243 155,244 155,245 154,246 153,248 151,250 147,251 146,253 141,254 141,255 139,255 139,256 138,256 135,257 137,256 138,256 137,257 138,257 139,256 142,255 142,254 143,255 143,254 144,254 144,255 145,254 144,255 145,254 144,255 145,255 144,255 144,256 145,256 143,257 144,257 145,257 147,257 146,258 147,258 147,259 146,259 146,260 145,260 145,259 144,259 144,260 144,259 145,260 144,260 144,261 146,261 144,261 145,261 145,262 145,261 145,262 143,262 142,263 143,263 144,262 145,262 145,263 146,264 145,264 145,263 144,264 145,264 144,264 144,265 145,265 146,265 145,265 146,264 145,264 147,264 146,264 147,264 147,265 149,264ZM160,240 161,240 163,239 163,238 162,238 161,238 162,239 161,239 160,240ZM162,241 164,240 163,240 162,240 163,241 162,240 162,241ZM163,239 164,240 165,239 163,239Z" fill="#a1e1d1"><title>愛媛県　117件</title></path>
+<path data-pref="39" d="M149,264 150,264 150,265 149,265 148,266 149,266 148,266 148,267 147,267 148,267 147,267 149,267 150,267 151,267 153,266 153,267 153,266 155,266 155,267 155,268 156,268 156,266 155,266 155,265 156,265 157,265 157,263 157,262 158,262 159,262 160,261 162,259 163,259 163,258 164,257 164,256 165,256 165,255 165,254 166,255 167,254 168,254 169,254 170,254 169,253 168,254 167,254 172,252 172,251 173,251 172,252 177,251 177,252 181,252 181,253 183,253 183,254 184,255 185,255 186,256 187,253 190,250 187,250 187,249 187,248 185,248 185,247 185,245 183,245 182,246 180,245 178,245 176,245 174,245 173,245 172,246 170,246 168,246 167,246 166,247 165,247 162,250 161,250 161,251 160,251 161,252 159,253 154,254 155,255 156,256 153,257 153,258 153,259 152,259 150,260 149,259 149,260 150,261 149,262 150,263 149,264Z" fill="#a1e1d1"><title>高知県　82件</title></path>
+<path data-pref="40" d="M89,258 95,257 98,258 99,258 101,257 100,259 99,260 98,260 99,260 98,261 98,260 97,261 96,261 96,262 95,262 95,263 96,263 96,264 97,264 97,265 96,266 98,266 98,265 100,264 101,264 102,264 103,262 103,263 104,263 107,263 108,262 107,261 108,261 107,261 108,260 108,259 109,258 109,257 111,256 113,255 116,255 117,253 115,253 113,251 113,250 114,250 112,250 113,249 114,248 113,248 114,248 114,247 113,247 112,248 111,249 110,248 111,248 110,248 111,248 110,248 109,249 107,249 109,248 108,248 106,248 105,249 102,249 101,250 100,251 101,251 100,252 98,253 97,254 98,254 98,253 99,253 98,255 95,255 94,255 95,254 94,254 93,254 92,255 91,255 91,256 92,256 91,256 93,256 92,256 92,257 90,257 89,258Z" fill="#00796b"><title>福岡県　806件</title></path>
+<path data-pref="41" d="M91,267 92,267 91,266 90,264 92,264 93,262 94,263 95,263 95,262 96,262 96,261 97,261 98,260 98,261 99,260 98,260 99,260 100,259 101,257 99,258 98,258 95,257 89,258 88,258 88,257 87,258 88,257 86,256 86,257 85,256 85,257 85,258 84,258 85,258 84,258 83,258 84,259 85,259 84,260 84,261 83,260 82,261 83,262 83,263 84,264 86,264 85,265 88,267 91,267Z" fill="#a1e1d1"><title>佐賀県　88件</title></path>
+<path data-pref="42" d="M52,276 53,276 54,276 55,276 56,276 57,276 56,275 59,275 58,274 59,273 57,273 58,273 58,272 57,273 56,273 55,273 54,273 54,274 53,274 54,275 53,275 54,275 53,275 54,275 53,276 52,276 52,275 52,276ZM58,272 59,273 60,272 59,271 59,272 59,271 58,272ZM59,271 60,271 61,271 60,271 61,271 61,272 61,271 62,271 61,270 61,271 60,270 59,271ZM62,270 62,271 63,270 63,271 63,270 63,269 62,269 62,270 63,270 62,270ZM63,269 64,269 63,269 64,270 63,270 63,271 64,271 64,270 65,270 64,270 65,269 66,269 67,268 65,268 65,267 66,266 66,265 66,266 65,267 64,267 64,269 64,268 64,269 63,268 63,269ZM66,263 67,263 68,263 67,262 66,263ZM71,247 73,247 72,247 73,247 74,246 75,245 75,244 76,244 75,244 76,243 75,243 76,243 75,242 75,243 74,243 73,243 74,243 73,242 71,247ZM74,242 75,242 75,241 76,241 76,242 77,241 77,243 76,243 76,242 75,243 76,242 76,243 77,242 77,243 77,242 78,242 77,242 78,242 77,241 78,241 77,241 78,241 77,240 78,240 77,240 80,238 81,237 80,237 81,237 81,236 81,235 81,236 81,235 80,235 80,236 79,236 77,236 76,238 77,238 75,240 76,240 75,240 75,242 74,242ZM72,264 73,264 75,263 76,262 77,261 76,261 77,261 78,260 78,259 77,260 78,260 77,260 77,261 77,260 76,261 75,261 75,262 74,262 74,263 73,263 73,264 72,264ZM74,261 75,261 75,259 74,261ZM91,267 88,267 85,265 86,264 84,264 83,263 83,262 82,261 83,260 80,260 81,260 80,259 80,260 78,260 78,261 79,261 78,262 77,263 78,263 79,263 79,264 80,264 79,265 80,265 80,264 81,264 81,265 81,264 82,264 82,266 83,266 82,266 84,265 85,266 85,267 85,268 86,270 83,269 83,270 82,269 82,270 81,269 82,269 81,269 81,268 82,268 81,268 82,268 82,267 81,266 81,267 80,267 81,266 80,266 80,265 79,265 79,266 78,266 79,267 78,267 78,268 79,270 80,271 80,270 81,270 80,271 81,271 81,272 82,272 80,273 81,273 79,275 80,275 81,274 83,273 83,272 84,272 84,271 86,271 88,270 90,270 90,271 89,272 88,272 88,273 89,273 89,274 90,274 89,274 90,274 91,273 93,272 95,270 94,269 93,268 90,269 90,268 91,268 91,267ZM81,253 82,253 83,254 83,253 84,253 85,252 84,252 85,252 84,252 84,251 83,251 82,251 82,252 81,252 82,253 81,253ZM81,265 81,266 82,266 81,265 82,265 82,264 81,265Z" fill="#a1e1d1"><title>長崎県　96件</title></path>
+<path data-pref="43" d="M83,281 84,281 83,282 84,282 84,281 84,282 85,281 86,281 88,280 87,280 88,279 89,278 89,277 89,276 89,275 87,275 86,276 86,275 85,275 86,276 83,279 84,280 85,279 85,280 84,280 83,281ZM89,277 90,277 90,278 90,277 91,278 92,277 92,278 93,278 94,277 95,275 94,275 92,275 91,276 89,277ZM92,282 92,283 94,283 94,282 97,282 97,281 98,281 98,282 100,283 103,282 104,282 105,282 107,281 108,281 109,281 109,280 108,279 109,279 110,278 109,277 109,276 108,276 108,275 109,274 110,273 111,273 111,272 112,271 113,271 113,270 114,270 115,269 116,268 117,268 116,267 116,266 116,265 115,265 115,264 114,263 114,262 113,262 112,261 111,262 110,262 111,263 110,265 107,263 104,263 103,263 103,262 102,264 101,264 100,264 98,265 98,266 96,266 97,268 98,268 98,269 100,269 100,270 100,271 96,273 101,273 100,273 97,275 98,275 97,275 98,275 97,276 98,276 95,278 96,278 95,279 95,280 94,279 94,280 93,280 92,282ZM94,274 95,274 94,274 95,274 96,274 95,273 96,273 95,273 94,274Z" fill="#70d2b8"><title>熊本県　171件</title></path>
+<path data-pref="44" d="M107,263 110,265 111,263 110,262 111,262 112,261 113,262 114,262 114,263 115,264 115,265 116,265 116,266 116,267 117,268 118,268 121,268 121,269 122,269 123,269 126,268 127,267 129,267 129,269 130,269 130,268 131,268 132,267 132,268 133,267 132,267 133,266 133,265 133,266 134,265 135,265 134,265 133,265 133,264 132,265 131,264 132,263 134,263 134,262 133,263 132,262 132,263 132,262 131,263 130,262 132,261 129,262 130,261 131,260 131,259 132,259 131,259 129,260 127,259 125,260 123,259 123,258 125,258 126,257 127,257 127,256 128,256 129,255 130,254 129,252 128,251 125,251 123,253 122,253 122,254 119,254 119,253 118,253 117,253 116,255 113,255 111,256 109,257 109,258 108,259 108,260 107,261 108,261 107,261 108,262 107,263Z" fill="#a1e1d1"><title>大分県　98件</title></path>
+<path data-pref="45" d="M108,294 109,295 111,295 111,296 112,296 111,295 112,294 113,293 113,292 116,290 115,289 116,289 115,289 117,287 116,287 116,285 121,278 122,277 123,275 124,275 123,275 124,275 123,275 123,274 124,274 125,274 125,273 124,273 125,272 126,272 127,271 126,271 127,270 128,270 129,270 129,269 130,269 129,269 129,267 127,267 126,268 123,269 122,269 121,269 121,268 118,268 117,268 116,268 115,269 114,270 113,270 113,271 112,271 111,272 111,273 110,273 109,274 108,275 108,276 109,276 109,277 110,278 109,279 108,279 109,280 109,281 108,281 107,281 105,282 104,282 103,282 100,283 99,283 101,284 101,285 103,285 104,286 102,287 103,288 105,288 105,289 105,290 106,291 107,290 107,291 108,291 109,291 109,293 108,293 108,294Z" fill="#a1e1d1"><title>宮崎県　94件</title></path>
+<path data-pref="46" d="M73,292 73,293 74,293 75,292 75,291 76,291 77,290 76,291 74,291 74,292 73,292ZM78,288 78,289 78,288 79,288 78,288 79,289 80,289 80,288 81,288 80,288 80,289 79,288 78,288ZM85,282 86,282 86,283 87,284 87,283 88,282 88,281 87,281 86,281 85,282ZM108,294 108,293 109,293 109,291 108,291 107,291 107,290 106,291 105,290 105,289 105,288 103,288 102,287 104,286 103,285 101,285 101,284 99,283 100,283 98,282 98,281 97,281 97,282 94,282 94,283 92,283 92,282 91,282 90,283 88,283 87,283 87,284 88,284 87,285 87,287 86,289 86,290 87,290 89,291 89,293 88,294 87,296 85,296 84,296 83,296 85,297 84,298 85,298 84,299 85,299 86,299 88,299 90,299 91,300 92,301 92,300 93,301 93,300 94,300 94,299 95,299 95,298 94,298 93,297 93,296 92,295 93,295 93,294 94,293 94,292 96,291 96,290 98,289 100,290 100,291 99,292 98,293 97,293 98,293 98,292 97,291 96,292 95,292 96,293 97,293 97,295 98,295 99,297 98,298 97,299 97,300 97,301 94,302 95,302 94,303 97,302 99,301 102,300 103,299 104,299 106,298 105,298 106,297 104,296 106,294 107,294 108,294ZM80,314 81,314 81,315 82,315 82,314 80,314ZM85,316 86,318 88,318 89,318 91,317 92,315 89,314 88,314 87,314 86,315 85,315 85,316ZM96,313 96,315 99,315 99,314 99,313 100,311 101,311 102,310 102,309 103,309 103,307 103,306 101,307 101,308 99,309 99,311 97,313 96,313Z" fill="#70d2b8"><title>鹿児島県　139件</title></path>
+<path data-pref="47" d="M49.45399999999978,217.05120000000002 49.946799999999826,218.32800000000003 50.540400000000034,218.3472 49.94399999999973,218.51280000000003 50.075599999999724,218.95680000000002 50.51799999999969,218.79839999999996 50.181999999999675,219.97680000000003 50.76159999999982,220.212 55.07080000000002,217.99680000000004 54.78799999999978,217.39919999999998 53.57839999999982,217.86 53.23959999999971,217.08480000000003 54.6535999999997,215.3424 54.513599999999826,214.83839999999998 55.496399999999824,214.78080000000003 55.02039999999994,214.48320000000004 55.952799999999854,213.732 57.660799999999654,214.74960000000002 55.05959999999965,211.62960000000004 56.19639999999998,211.01760000000002 58.385999999999854,211.48800000000003 58.4951999999999,210.63119999999998 59.8167999999996,210.41279999999998 59.73559999999969,209.76720000000003 61.283999999999764,209.51040000000003 60.740800000000036,208.74960000000002 62.39840000000015,209.1216 63.68079999999975,208.716 64.03080000000023,208.356 63.27759999999989,207.52799999999996 64.0447999999999,207.6624 63.94399999999973,206.8944 66.60959999999989,206.71679999999998 68.9503999999996,204.01920000000004 68.3091999999998,201.696 66.70479999999986,201.17040000000003 66.27639999999997,202.8624 64.94359999999949,204.00959999999998 64.0839999999996,204.09840000000003 64.27719999999965,204.63839999999996 62.56640000000016,205.65839999999997 63.28879999999947,206.1168 61.172000000000025,206.7744 59.9875999999997,206.86559999999997 59.32119999999986,206.42399999999998 59.785999999999774,205.4232 56.43999999999971,204.96239999999997 56.857200000000034,207.444 59.19519999999966,207.88559999999998 59.24839999999983,208.40399999999997 57.467600000000004,209.61840000000004 55.42919999999998,209.90639999999996 55.45159999999993,210.46800000000002 54.17479999999972,211.5 53.39359999999965,211.29599999999996 52.39959999999968,211.85760000000002 51.77239999999995,211.40159999999997 52.99599999999998,214.91999999999996 50.9828,216.1776 50.52919999999966,215.98560000000003 50.59359999999981,217.07519999999997 50.0867999999997,216.77519999999998 49.45399999999978,217.05120000000002ZM52.7747999999998,204.64800000000002 54.30639999999971,205.07759999999996 55.07639999999981,204.78960000000004 54.42119999999994,204.2592 52.7747999999998,204.64800000000002ZM57.907199999999875,197.66160000000002 58.00239999999985,198.11999999999998 60.37959999999998,195.732 59.687999999999704,195.85919999999996 57.907199999999875,197.66160000000002Z" fill="#37bda1"><title>沖縄県　214件</title></path>
+</g>
+     <g class="target" pointer-events="none"><path id="leader" stroke="#027a6e" fill="none" stroke-width="1.8"/><circle r="11" fill="#009580" opacity=".18"/><circle r="5.2" fill="#006059" stroke="#fff" stroke-width="2.5"/></g>
+   </svg>
+   <div class="pref-label absolute"><label class="flex items-center"><select aria-label="都道府県別の求人数"><option value="01" data-count="428" data-x="424" data-y="53" >北海道</option><option value="02" data-count="84" data-x="371" data-y="104" >青森県</option><option value="03" data-count="68" data-x="382" data-y="128" >岩手県</option><option value="04" data-count="298" data-x="369" data-y="148" >宮城県</option><option value="05" data-count="70" data-x="358" data-y="124" >秋田県</option><option value="06" data-count="77" data-x="345" data-y="150" >山形県</option><option value="07" data-count="141" data-x="341" data-y="169" >福島県</option><option value="08" data-count="242" data-x="343" data-y="189" >茨城県</option><option value="09" data-count="143" data-x="331" data-y="184" >栃木県</option><option value="10" data-count="180" data-x="313" data-y="188" >群馬県</option><option value="11" data-count="463" data-x="318" data-y="197" >埼玉県</option><option value="12" data-count="417" data-x="334" data-y="205" >千葉県</option><option value="13" data-count="3,557" data-x="321" data-y="202" selected>東京都</option><option value="14" data-count="1,142" data-x="318" data-y="208" >神奈川県</option><option value="15" data-count="187" data-x="315" data-y="170" >新潟県</option><option value="16" data-count="142" data-x="269" data-y="189" >富山県</option><option value="17" data-count="168" data-x="262" data-y="185" >石川県</option><option value="18" data-count="85" data-x="240" data-y="207" >福井県</option><option value="19" data-count="73" data-x="298" data-y="205" >山梨県</option><option value="20" data-count="197" data-x="288" data-y="198" >長野県</option><option value="21" data-count="214" data-x="262" data-y="204" >岐阜県</option><option value="22" data-count="481" data-x="293" data-y="216" >静岡県</option><option value="23" data-count="1,522" data-x="263" data-y="219" >愛知県</option><option value="24" data-count="198" data-x="242" data-y="232" >三重県</option><option value="25" data-count="169" data-x="240" data-y="216" >滋賀県</option><option value="26" data-count="373" data-x="224" data-y="217" >京都府</option><option value="27" data-count="1,754" data-x="221" data-y="228" >大阪府</option><option value="28" data-count="561" data-x="207" data-y="220" >兵庫県</option><option value="29" data-count="86" data-x="230" data-y="233" >奈良県</option><option value="30" data-count="74" data-x="219" data-y="241" >和歌山県</option><option value="31" data-count="68" data-x="184" data-y="217" >鳥取県</option><option value="32" data-count="87" data-x="154" data-y="226" >島根県</option><option value="33" data-count="200" data-x="185" data-y="226" >岡山県</option><option value="34" data-count="311" data-x="158" data-y="233" >広島県</option><option value="35" data-count="125" data-x="129" data-y="241" >山口県</option><option value="36" data-count="67" data-x="190" data-y="243" >徳島県</option><option value="37" data-count="128" data-x="185" data-y="238" >香川県</option><option value="38" data-count="117" data-x="151" data-y="255" >愛媛県</option><option value="39" data-count="82" data-x="164" data-y="257" >高知県</option><option value="40" data-count="806" data-x="102" data-y="256" >福岡県</option><option value="41" data-count="88" data-x="90" data-y="261" >佐賀県</option><option value="42" data-count="96" data-x="83" data-y="268" >長崎県</option><option value="43" data-count="171" data-x="104" data-y="273" >熊本県</option><option value="44" data-count="98" data-x="123" data-y="262" >大分県</option><option value="45" data-count="94" data-x="114" data-y="280" >宮崎県</option><option value="46" data-count="139" data-x="96" data-y="293" >鹿児島県</option><option value="47" data-count="214" data-x="57" data-y="211" >沖縄県</option></select><svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="1.7"/></svg></label><output aria-live="polite"></output></div>
+  </div>
+ </div>
+ <div class="score-row flex justify-between">
+  <div class="score-box flex items-center"><div class="seal grid place-items-center"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 3v6q0 8-8 11-8-3-8-11V5z"/><path d="m8.5 11.75 2.4 2.4 4.9-5"/></svg></div>
+   <div><div>開発環境健全度</div><strong>S<small>ランク</small></strong></div>
+  </div>
+  <div class="score-box flex items-center"><svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="#e1f1ee" stroke-width="7"/><circle cx="29" cy="29" r="24" fill="none" stroke="#039a84" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="94 100" transform="rotate(-90 29 29)"/><path d="m21 29 5 5 11-12" fill="none" stroke="#008975" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div><div>スキル適合率</div><strong>94<small>%</small></strong></div>
+  </div>
+ </div>
+</div>
+   </div>
+  </section>
+  <section id="points" class="pad points"><div class="bounds">
+    <div class="section-title text-center"><div class="eyebrow">特徴</div><h2>現場の課題を解決する<span>3つのポイント</span></h2><p>感覚に頼りがちなIT派遣・採用を、客観的なデータで透明に。</p></div>
+    <div class="grid gap-6 md:grid-cols-3">
+    <article class="point">
+      <h3 class="flex items-center gap-3"><span class="point-icon grid place-items-center"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h2a6 6 0 0 1 4 1M15 19l2 2 5-7"/></svg></span>ミスマッチを防ぐ</h3>
+      <div class="ba"><span>Before</span><p>求人票の言葉だけでは、必要な経験や自分との相性がわからない。</p></div>
+      <div class="ba after"><span>After</span><p>職歴と必須スキルを照合。合う条件と、応募前に確認したい点が見える。</p></div>
+    </article><article class="point">
+      <h3 class="flex items-center gap-3"><span class="point-icon grid place-items-center"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 6 8 6-8M12 12v9M6 12h12M6 16h12"/></svg></span>適正な単価をつかむ</h3>
+      <div class="ba"><span>Before</span><p>提示された時給が、同じ地域や職種の相場に合っているか判断しづらい。</p></div>
+      <div class="ba after"><span>After</span><p>市区町村別の時給や商流を比較し、単価交渉の根拠を用意できる。</p></div>
+    </article><article class="point">
+      <h3 class="flex items-center gap-3"><span class="point-icon grid place-items-center"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>派遣業務の手間を減らす</h3>
+      <div class="ba"><span>Before</span><p>面談メモや更新予定が別々の表にあり、確認するたびに探し回っている。</p></div>
+      <div class="ba after"><span>After</span><p>案件の進捗、更新期限、交通費を一か所で管理。次の対応がわかる。</p></div>
+    </article>
+    </div>
+  </div></section>
+  <section id="features" class="pad tinted"><div class="bounds">
+    <div class="section-title text-center"><div class="eyebrow">6大機能</div><h2>求人探しから派遣業務まで、<wbr>ひとつのサービスで</h2></div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <a class="feature flex flex-col gap-4" href="#jobs">
+      <h3 class="flex gap-3 items-center"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>求人検索</h3>
+      <p>勤務地や技術、働き方を組み合わせて、希望に近い求人を絞り込みます。</p><div class="flex flex-wrap items-center gap-2"><span>求人一覧</span><span>詳細条件</span></div>
+    </a><a class="feature flex flex-col gap-4" href="#dashboard">
+      <h3 class="flex gap-3 items-center"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>地域分析マップ</h3>
+      <p>全国から市区町村まで。地図とグラフで求人数、給与、スキル需要を比べます。</p><div class="flex flex-wrap items-center gap-2"><span>ヒートマップ</span><span>地域ランキング</span></div>
+    </a><a class="feature flex flex-col gap-4" href="?tab=clients">
+      <h3 class="flex gap-3 items-center"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="12" height="18" rx="1.5"/><path d="M15 9h5a1 1 0 0 1 1 1v11H2M7 7h.5m3 0h.5M7 11h.5m3 0h.5M7 15h.5m3 0h.5M9 21v-3"/></svg>企業分析</h3>
+      <p>開発環境の健全度、商流、募集の継続状況から、現場で確認すべき点を探ります。</p><div class="flex flex-wrap items-center gap-2"><span>健全度レーダー</span><span>商流分布</span></div>
+    </a><a class="feature flex flex-col gap-4" href="#talent">
+      <h3 class="flex gap-3 items-center"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg>人材マッチング</h3>
+      <p>職歴・資格・希望条件から適合率を計算。一致する技術と不足項目を並べて確認できます。</p><div class="flex flex-wrap items-center gap-2"><span>適合率順</span><span>スキル比較</span></div>
+    </a><a class="feature flex flex-col gap-4" href="#entry">
+      <h3 class="flex gap-3 items-center"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-5 9 5-9 5zM6 12v5q6 4 12 0v-5M21 10v7"/></svg>未経験参入分析</h3>
+      <p>未経験を受け入れる求人を地域や職種で比べ、最初に学ぶ技術や資格を選べます。</p><div class="flex flex-wrap items-center gap-2"><span>参入難易度</span><span>資格別分析</span></div>
+    </a><a class="feature flex flex-col gap-4" href="#dispatchdesk">
+      <h3 class="flex gap-3 items-center"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 3 20 0M12 12v4"/></svg>派遣業務管理CRM</h3>
+      <p>職場見学から契約更新までを追跡。抵触日の目安や交通費、粗利も確認できます。</p><div class="flex flex-wrap items-center gap-2"><span>進捗ボード</span><span>更新アラート</span></div>
+    </a>
+    </div>
+  </div></section>
+  <section id="roles" class="pad roles"><div class="bounds">
+    <div class="section-title text-center"><div class="eyebrow">利用メリット</div><h2>立場に合わせたデータの使い方</h2></div>
+    <div class="role-tabs grid grid-cols-2 md:grid-cols-4" role="tablist" aria-label="利用する立場">
+    <button type="button" class="flex items-center justify-center gap-2" id="role0" role="tab" aria-controls="scene0" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>エンジニア</button><button type="button" class="flex items-center justify-center gap-2" id="role1" role="tab" aria-controls="scene1" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 3 20 0M12 12v4"/></svg>派遣会社の営業</button><button type="button" class="flex items-center justify-center gap-2" id="role2" role="tab" aria-controls="scene2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg>企業の人事</button><button type="button" class="flex items-center justify-center gap-2" id="role3" role="tab" aria-controls="scene3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="12" height="18" rx="1.5"/><path d="M15 9h5a1 1 0 0 1 1 1v11H2M7 7h.5m3 0h.5M7 11h.5m3 0h.5M7 15h.5m3 0h.5M9 21v-3"/></svg>派遣先企業</button>
+    </div>
+    <article class="scene grid items-center" role="tabpanel" id="scene0" aria-labelledby="role0" >
+      <div><h3>今の経験を活かせる案件を探す</h3><p>開発・運用環境や担当工程を登録して、求人との共通点をチェック。興味のある仕事に向けて、次に学ぶことを決められます。</p><a class="btn secondary" href="#talent">人材マッチングを開く</a></div>
+      <div class="bars"><h4 class="flex items-center justify-between">求人との適合率<small>表示例</small></h4>
+       <div class="bar grid items-center"><span>Webアプリ開発</span><div><i style="width:94%"></i></div><b>94%</b></div><div class="bar grid items-center"><span>業務システム保守</span><div><i style="width:82%"></i></div><b>82%</b></div><div class="bar grid items-center"><span>運用・監視</span><div><i style="width:71%"></i></div><b>71%</b></div>
+      </div>
+    </article><article class="scene grid items-center" role="tabpanel" id="scene1" aria-labelledby="role1" hidden>
+      <div><h3>提案先と交渉の根拠を一緒に探す</h3><p>エリアごとの求人需要と平均時給を比較。候補者に合う案件の紹介文や、取引先へ提示する相場レポートを作れます。</p><a class="btn secondary" href="#dashboard">地域の需要を調べる</a></div>
+      <div class="bars"><h4 class="flex items-center justify-between">地域別の平均時給<small>表示例</small></h4>
+       <div class="bar grid items-center"><span>東京都</span><div><i style="width:89%"></i></div><b>3,560円</b></div><div class="bar grid items-center"><span>愛知県</span><div><i style="width:77%"></i></div><b>3,080円</b></div><div class="bar grid items-center"><span>福岡県</span><div><i style="width:69%"></i></div><b>2,760円</b></div>
+      </div>
+    </article><article class="scene grid items-center" role="tabpanel" id="scene2" aria-labelledby="role2" hidden>
+      <div><h3>募集条件を地域の相場と比べる</h3><p>近隣企業の求人やリモート勤務の割合から、候補者が比較する条件を把握。提示単価や勤務形態の見直しに使えます。</p><a class="btn secondary" href="#compare">企業の条件を比較する</a></div>
+      <div class="bars"><h4 class="flex items-center justify-between">募集条件の比較<small>表示例</small></h4>
+       <div class="bar grid items-center"><span>フルリモート</span><div><i style="width:22%"></i></div><b>22%</b></div><div class="bar grid items-center"><span>ハイブリッド</span><div><i style="width:43%"></i></div><b>43%</b></div><div class="bar grid items-center"><span>出社</span><div><i style="width:35%"></i></div><b>35%</b></div>
+      </div>
+    </article><article class="scene grid items-center" role="tabpanel" id="scene3" aria-labelledby="role3" hidden>
+      <div><h3>現場に必要なスキルを整理する</h3><p>募集する工程と候補者の経験を照合し、配属後に必要なサポートを整理。商流や稼働状況も確認して受け入れ計画に役立てられます。</p><a class="btn secondary" href="?tab=clients">特定企業ステータスを開く</a></div>
+      <div class="bars"><h4 class="flex items-center justify-between">開発環境の健全度<small>表示例</small></h4>
+       <div class="bar grid items-center"><span>稼働安定度</span><div><i style="width:88%"></i></div><b>88点</b></div><div class="bar grid items-center"><span>開発ツールの導入</span><div><i style="width:92%"></i></div><b>92点</b></div><div class="bar grid items-center"><span>定着・継続率</span><div><i style="width:85%"></i></div><b>85点</b></div>
+      </div>
+    </article>
+  </div></section>
+  <section id="start" class="pad tinted"><div class="bounds">
+    <div class="section-title text-center"><div class="eyebrow">導入の流れ</div><h2>利用開始までの3ステップ</h2></div>
+    <ol class="steps grid gap-6 md:grid-cols-3">
+    <li><div class="step-icon grid place-items-center"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h2a6 6 0 0 1 4 1M15 19l2 2 5-7"/></svg></div><small>STEP 01</small>
+     <h3>会員登録</h3><p>個人または法人のプロフィールを設定します。</p></li><li><div class="step-icon grid place-items-center"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h5m5 0h6M4 12h9m5 0h2M4 19h3m5 0h8"/><circle cx="11.5" cy="5" r="2.4"/><circle cx="15.5" cy="12" r="2.4"/><circle cx="9.5" cy="19" r="2.4"/></svg></div><small>STEP 02</small>
+     <h3>条件を登録</h3><p>職歴や希望条件、調べたい地域・企業を選びます。</p></li><li><div class="step-icon grid place-items-center"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-5m6 5V6m6 10V9"/></svg></div><small>STEP 03</small>
+     <h3>分析・マッチングを開始</h3><p>求人の適合率や地域の相場を確認し、候補を比較します。</p></li></ol>
+  </div></section>
+  <section class="final relative overflow-hidden text-center">
+    <svg viewBox="0 0 1440 440" class="waves" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 362 C420 480 680 238 975 312 S1335 150 1480 42" stroke="#059e88" stroke-width=".95" opacity="0.080"/><path d="M0 368 C420 489 680 251 975 319 S1335 164 1480 54" stroke="#059e88" stroke-width=".95" opacity="0.084"/><path d="M0 374 C420 498 680 264 975 326 S1335 178 1480 66" stroke="#059e88" stroke-width=".95" opacity="0.088"/><path d="M0 380 C420 507 680 277 975 333 S1335 192 1480 78" stroke="#059e88" stroke-width=".95" opacity="0.092"/><path d="M0 386 C420 516 680 290 975 340 S1335 206 1480 90" stroke="#059e88" stroke-width=".95" opacity="0.096"/><path d="M0 392 C420 525 680 303 975 347 S1335 220 1480 102" stroke="#059e88" stroke-width=".95" opacity="0.100"/><path d="M0 398 C420 534 680 316 975 354 S1335 234 1480 114" stroke="#059e88" stroke-width=".95" opacity="0.104"/><path d="M0 404 C420 543 680 329 975 361 S1335 248 1480 126" stroke="#059e88" stroke-width=".95" opacity="0.108"/><path d="M0 410 C420 552 680 342 975 368 S1335 262 1480 138" stroke="#059e88" stroke-width=".95" opacity="0.112"/><path d="M0 416 C420 561 680 355 975 375 S1335 276 1480 150" stroke="#059e88" stroke-width=".95" opacity="0.116"/><path d="M0 422 C420 570 680 368 975 382 S1335 290 1480 162" stroke="#059e88" stroke-width=".95" opacity="0.120"/><path d="M0 428 C420 579 680 381 975 389 S1335 304 1480 174" stroke="#059e88" stroke-width=".95" opacity="0.124"/><path d="M0 434 C420 588 680 394 975 396 S1335 318 1480 186" stroke="#059e88" stroke-width=".95" opacity="0.128"/><path d="M0 440 C420 597 680 407 975 403 S1335 332 1480 198" stroke="#059e88" stroke-width=".95" opacity="0.132"/><path d="M0 446 C420 606 680 420 975 410 S1335 346 1480 210" stroke="#059e88" stroke-width=".95" opacity="0.136"/><path d="M0 452 C420 615 680 433 975 417 S1335 360 1480 222" stroke="#059e88" stroke-width=".95" opacity="0.140"/><path d="M0 458 C420 624 680 446 975 424 S1335 374 1480 234" stroke="#059e88" stroke-width=".95" opacity="0.144"/><path d="M0 464 C420 633 680 459 975 431 S1335 388 1480 246" stroke="#059e88" stroke-width=".95" opacity="0.148"/><path d="M0 470 C420 642 680 472 975 438 S1335 402 1480 258" stroke="#059e88" stroke-width=".95" opacity="0.152"/><path d="M0 476 C420 651 680 485 975 445 S1335 416 1480 270" stroke="#059e88" stroke-width=".95" opacity="0.156"/><path d="M0 482 C420 660 680 498 975 452 S1335 430 1480 282" stroke="#059e88" stroke-width=".95" opacity="0.160"/></svg>
+    <div class="bounds relative"><h2>気になる地域の求人を、<wbr>地図で見てみませんか？</h2>
+    <p>登録前でも、全国のサンプル求人を自由に比較できます。</p>
+    <div class="flex items-center justify-center gap-4 flex-wrap"><a class="btn primary" href="#register">無料で会員登録する</a><a class="btn secondary" href="#dashboard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" rx="2" width="20" height="14"/><path d="M12 17v4M8 21h8M6 13l4-4 3 2 5-5"/></svg>デモ画面を体験する</a></div>
+    </div>
+  </section>
+ </main>
+ <footer class="bounds">
+  <div class="foot flex flex-wrap items-center justify-between gap-4"><a class="brand inline-flex items-center gap-2" data-jump="top" href="#top"><svg class="logo-mark" aria-hidden="true" width="35" height="35" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<path fill="#44c8ac" d="M1 21.8q0-1.4 1.2-2.2l5.1-3.1q1.7-1 1.7 1v13.8Q9 33 7.3 33H2.7Q1 33 1 31.3z"/>
+<path fill="#0ca48b" d="M13 14.3q0-1.4 1.2-2.2L19.3 9Q21 8 21 10v21.3q0 1.7-1.7 1.7h-4.6Q13 33 13 31.3z"/>
+<path fill="#03766c" d="M25 6.8q0-1.4 1.2-2.2l5.1-3.1Q33 .5 33 2.5v28.8q0 1.7-1.7 1.7h-4.6Q25 33 25 31.3z"/></svg>
+ITジョブアナライズ</a><nav class="flex flex-wrap gap-5" aria-label="サービス紹介の目次"><a href="#points" data-jump="points">特徴</a><a href="#features" data-jump="features">6大機能</a><a href="#roles" data-jump="roles">利用メリット</a><a href="#start" data-jump="start">導入の流れ</a></nav></div>
+  <p>掲載している企業・求人・スコアはすべて架空のサンプルです。地図は国土交通省「国土数値情報 行政区域データ 2025年版」（CC BY 4.0）を共同通信社が加工した japan-choropleth をもとに簡略化し、一部の島を移動・省略しています。</p>
+  <p>© ITジョブアナライズ</p>
+ </footer>
+</div>
+</template>
+</div>
+  <script src="./landing.js"></script>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="#home"
+          ><img src="./assets/mark.svg" alt="" width="34" height="36" />ITジョブアナライズ</a
+        >
+        <nav aria-label="メインメニュー" id="nav"></nav>
+        <div id="help"></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="toolbar"></div>
+      <div id="filters"></div>
+      <div id="live" class="sr" role="status"></div>
+      <div id="content"><p class="loading">求人データを読み込んでいます…</p></div>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 ITジョブアナライズ Ver.56　<a href="#contact">お問い合わせ</a>　<a href="#chappy">チャッピーAI</a>　<a href="#iot">現場IoT</a></span
+      ><span>企業・求人はすべて架空のサンプルです。<button data-act="guide">集計方法・出典</button>　<button data-act="areaGuide">グラフ一覧</button></span>
+    </footer>
+    <div id="popover" hidden></div>
+    <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

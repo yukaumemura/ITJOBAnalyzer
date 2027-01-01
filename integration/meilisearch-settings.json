@@ -1,0 +1,6 @@
+{
+  "searchableAttributes": ["title", "company_name", "skill_names", "role_name", "city_name", "prefecture_name", "posting_id", "site_name", "department", "credential_names"],
+  "displayedAttributes": ["document_id", "posting_id", "as_of", "company_id", "company_name", "title", "prefecture_code", "prefecture_name", "city_code", "city_name", "skill_ids", "skill_names", "role_name", "contract_type", "work_style", "open_seats", "annual_min_man_yen", "days_open", "published_on", "is_sample", "site_id", "site_name", "department", "credential_names", "required_ids", "preferred_ids", "shift_type"],
+  "filterableAttributes": ["as_of", "is_sample", "company_id", "prefecture_code", "city_code", "role_name", "contract_type", "work_style", "skill_ids", "days_open", "site_id", "department", "shift_type", "required_ids", "preferred_ids"],
+  "sortableAttributes": ["published_on", "annual_min_man_yen", "days_open", "posting_id"]
+}

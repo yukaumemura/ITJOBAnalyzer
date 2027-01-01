@@ -1,0 +1,93 @@
+/* Bootstrap 5.3 input groups use the page's type, color and focus tokens. */
+.input-group{min-width:0;max-width:100%;flex-wrap:nowrap}
+.input-group[hidden],.input-group>[hidden],.eg-network .eg-key-search:has([hidden]){display:none!important}
+.input-group>.input-group-text{font-size:.89rem;font-weight:600;white-space:normal;overflow-wrap:anywhere;text-align:start;color:#284461;background:#edf3f9;border-color:#cdd9e6}
+.input-group>.input-group-text:is(output,[data-weekday]){white-space:nowrap;color:#086860}
+.input-group>output:empty,.input-group>[data-weekday]:empty{display:none}
+.input-group>:is(.form-select,.form-control){min-width:0;box-shadow:none}
+.input-group>svg:last-child{pointer-events:none;z-index:6}
+.input-group:has(>svg)>.form-select{background-image:none}
+.input-group.ij-field:not([hidden]){
+ display:flex;align-items:stretch;justify-content:flex-start;flex-flow:row nowrap;gap:0;
+ padding:0;border:1px solid #cdd9e6;border-radius:8px;overflow:hidden;background:white;color:#162e49;
+}
+.ij-field.input-group>.input-group-text{
+ display:flex;align-items:center;align-self:stretch;justify-content:flex-start;max-width:42%;width:auto;
+ padding:.46rem .72rem;line-height:1.4;flex:0 0 auto;margin:0;border:0;border-radius:0
+}
+.ij-field.input-group>.input-group-text:first-child{border-right:1px solid #cdd9e6}
+.ij-field.input-group>.input-group-text:last-child{border-left:1px solid #cdd9e6}
+.ij-field.input-group>:is(.ij-control,.form-control,.form-select){
+ margin:0;min-width:0;max-width:none;width:1%;flex:1 1 auto;border-radius:0;border:0;align-self:stretch
+}
+.ij-field.input-group>:is(.form-control,.form-select),.ij-control>:is(.form-control,.form-select){
+ border:0;border-radius:0;background-color:white;color:#1b354f;min-height:2.55rem;
+ padding:.45rem .68rem;font-size:.95rem;font-weight:400;outline:0;box-shadow:none
+}
+.ij-field.input-group :is(.form-control,.form-select):disabled{background-color:#eff3f6;color:#5e6c7e}
+.ij-field.input-group:focus-within{border-color:#3272d2;box-shadow:0 0 0 3px #2b6be823}
+.ij-control:not(.ws-range)>:is(.form-control,.form-select){height:100%;width:100%;max-width:100%;padding-right:2.1rem}
+.input-group.ij-field.ij-icon>.input-group-text{padding-inline:.76rem}
+.input-group.ij-icon>.input-group-text svg{position:static;transform:none;margin:0;color:#476585}
+.input-group.ij-field:is(.az-select,.ni-select,.dv-select,.vz-ctrl,.lic-rank-filter,.ci-market){width:auto;max-width:100%}
+.ij-field:is(.az-select,.ni-select,.dv-select,.vz-ctrl,.lic-rank-filter,.ci-market)>.form-select{width:auto;max-width:100%}
+.ij-field.input-group>.ij-control.ws-range{display:flex;align-items:stretch;gap:0}
+.ws-range.ij-control>input.form-control{flex:1;width:0}
+.ij-compact.input-group,.ij-solo.input-group{flex-wrap:nowrap;align-items:center}
+.ij-compact.input-group>.form-select{width:auto;max-width:100%}
+.eg-source.input-group>.input-group-text{font-size:inherit;padding:.37rem .6rem}
+.eg-network .eg-key-search.input-group{flex:1 0 100%}
+.eg-network .eg-key-search.input-group>input.form-control{min-height:2.3rem;flex:1 1 0}
+/* The existing employee and calendar forms supply an outer border and a
+   compact, two-tier spreadsheet layout. Keep that single cell border. */
+:is(.eg-line,.sc-field).input-group>.input-group-text{border:0;border-radius:0;margin:0}
+:is(.eg-line,.sc-field).input-group>.input-group-text:first-child{border-right:1px solid #d3dfe1;background-color:#e8f1f2;color:#224553}
+:is(.eg-line,.sc-field).input-group>.input-group-text:last-child{border-left:1px solid #d3dfe1}
+.input-group:not(:has(>svg))>select.form-select,.eg-network .eg-source.input-group>select.form-select{
+ appearance:none;background-image:var(--bs-form-select-bg-img);background-position:right .6rem center;
+ background-repeat:no-repeat;background-size:15px 11px;padding-right:1.85rem;text-overflow:ellipsis
+}
+.eg-line.input-group>select.form-select{appearance:none}
+.ij-compact.input-group:has(>svg)>select.form-select{appearance:none}
+.eg-line.input-group>small.input-group-text{font-size:.84rem;align-self:stretch;background:#edf5f5}
+.eg-line.input-group>.form-control:focus,.eg-line.input-group>.form-select:focus{box-shadow:none}
+.eg-visit .eg-line.input-group,.eg-trip .eg-line.input-group{flex-wrap:nowrap;flex-direction:row}
+.eg-visit .eg-line.input-group input,.eg-trip .eg-line.input-group input{flex:1 1 0;width:1%}
+@media(max-width:640px){
+ .ij-field.input-group>.input-group-text{font-size:.83rem;padding-inline:.5rem}
+ .ij-field.input-group>:is(.form-control,.form-select){font-size:.94rem;padding-inline:.46rem}
+ .ws-fields .ws-field.input-group:not(.ws-q,.ws-age){grid-column:1/-1}
+ .ac-field.input-group.ij-field{flex-direction:column}
+ .ac-field.input-group.ij-field>*{width:100%;max-width:none}
+}
+/* A compact vertical group keeps the full role visible in the side menu. */
+.es-switch .ij-field.input-group{flex-direction:column;border-color:#547489;background:#23465a}
+.es-switch .ij-field.input-group>.input-group-text{max-width:100%;color:#d1e4ee;background:#193c51;font-size:.85rem;border:0;border-bottom:1px solid #547489;padding:.36rem .7rem}
+.es-switch .ij-field.input-group>.pt-pick{width:100%}
+.es-switch .ij-field .pt-pick select{border:0;border-radius:0;min-height:42px}
+.es-switch .ij-compact.input-group>.form-select{width:100%;border-radius:8px}
+.eg-network .eg-source.input-group{align-items:stretch}
+.pt-month.input-group{width:auto}
+.pt-month.input-group>span.input-group-text{white-space:nowrap;border-radius:7px;padding:0 .65rem}
+.pt-month.input-group>input.form-control{position:absolute;width:100%;inset:0;opacity:0;cursor:pointer}
+.jf-n.input-group.ij-field>.ij-control{align-items:stretch;gap:0}
+.jf-n.input-group.ij-field>.ij-control>input{flex:1 1 0%;min-width:3rem;padding-right:.4rem}
+.jf-n .ij-control>.input-group-text{border:0;border-left:1px solid #cdd9e6;border-radius:0;padding:.4rem;font-size:.86rem}
+.jf-n.input-group>.input-group-text{max-width:40%}
+.sc-search-form label.sc-bound.input-group{border:1px solid #577890;border-radius:7px;overflow:hidden;gap:0}
+.sc-search-form label.sc-bound.input-group>.input-group-text{font-size:.82rem;color:#dfedf6;background:#25495d;align-self:stretch;border:0;border-radius:0;justify-content:center;padding:.3rem .2rem}
+.sc-search-form label.sc-bound.input-group>.form-control{width:100%;border:0;border-radius:0;margin:0}
+@media(max-width:620px),(max-height:680px){
+ .eg-stop-finder .eg-rail-tabs:not([hidden]){flex-wrap:nowrap;overflow:auto;padding-top:.22rem}
+ .eg-stop-finder .eg-rail-tabs button{flex-shrink:0;min-height:2.35rem}
+ .eg-stop-finder .eg-network:not([hidden]){gap:.22rem .45rem;padding-block:.38rem}
+ .eg-network .eg-source.input-group{flex-basis:9.2rem}
+ .eg-network .eg-source.input-group .input-group-text{padding-inline:.4rem}
+}
+.sc-form .sc-field.input-group>span.input-group-text{font-size:.85rem;padding-inline:9px}
+.sc-form .sc-field.input-group>output.input-group-text{align-self:stretch;justify-content:center;padding-inline:.55rem}
+.sc-search-form label.sc-bound.input-group:focus-within{outline:2px solid #8bbaff;outline-offset:2px}
+/* Draw the focus ring above Bootstrap's raised, focused cell and its suffix. */
+.eg:is([data-section=commute],[data-section=interviewExpense],[data-section=monthlyCommute]) .eg-trip .eg-line.input-group:focus-within::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:7;outline:2px solid #087d77;outline-offset:-2px
+}

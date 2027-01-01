@@ -1,0 +1,108 @@
+/* Regional dashboard only */
+.rg{--accent:#04776b;--ink:#15354a;--soft:#516a7a;--rule:#d7e5e5;color:var(--ink);font-size:15px;line-height:1.55;min-width:0;text-align:left}
+.rg *{box-sizing:border-box;min-width:0}
+.rg[hidden]{display:none!important}
+.rg.rg-card{padding:18px 20px;margin:0 0 18px;background:white;border:1px solid var(--rule);border-radius:14px;scroll-margin-top:84px;box-shadow:0 2px 6px #0d3a4c04}
+.rg :is(h2,h3,h4,p,ul){margin:0;padding:0;line-height:1.55}
+.rg h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:20px;font-weight:750;color:var(--ink)}
+.rg h3{font-size:17px;color:var(--ink);font-weight:700}
+.rg h4{font-size:14px;margin:12px 0 4px}
+.rg small,.rg .rg-tip{display:block;font-size:14px;font-weight:400;color:var(--soft);line-height:1.6;overflow-wrap:anywhere}
+.rg .rg-tip{margin-block:9px}
+.rg :is(.rg-heading,.rg-hr,.rg-filter,.rg-nav,.rg-page,.rg-bottom,.rg-tools,.rg-row-actions,.rg-lead){display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.rg .rg-filter,.rg .rg-nav{justify-content:flex-start;margin:14px 0}
+.rg .rg-tools{margin-left:auto}
+.rg .rg-hr,.rg .rg-bottom{margin-top:12px}
+.rg :is(.rg-btn,input,select,textarea){background:#fff;box-shadow:none;color:var(--ink);font:inherit;font-size:14px;border:1px solid #bcd1d3;padding:8px 12px;border-radius:8px;height:auto;min-height:37px;max-width:100%;margin:0}
+.rg select{appearance:none;padding-right:30px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23154151' stroke-width='1.6' d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/15px;cursor:pointer;text-overflow:ellipsis}
+.rg label{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:14px;color:var(--soft);font-weight:600}
+.rg .rg-hr select{max-width:19rem}
+.rg .rg-btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer;color:#05685e;letter-spacing:normal;white-space:normal}
+.rg .rg-btn:hover:not(:disabled){background:#e6f6f2;border-color:var(--accent);color:#04544f}
+.rg .rg-btn:disabled{cursor:default;opacity:.5}
+.rg .rg-btn.link{background:none;border-color:transparent;padding:4px 7px;min-height:29px}
+.rg .rg-modes{display:flex;padding:4px;gap:2px;background:#edf5f4;border-radius:11px}
+.rg .rg-modes button{background:transparent;border:0;color:#365c62;min-height:36px}
+.rg .rg-btn.solid,.rg .rg-btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+.rg .rg-btn.solid:hover:not(:disabled),.rg .rg-btn[aria-pressed=true]:hover:not(:disabled){background:#046357;color:white}
+.rg :focus-visible{outline:3px solid #129b8c;outline-offset:2px}
+.rg .rg-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px;margin:12px 0}
+.rg-tiles>div{background:#f4f9f9;border-radius:9px;padding:13px 15px;border:1px solid #dfebea}
+.rg-tiles>div:first-child{background:#e6f6f2;border-color:#b2dfd6}
+.rg-tiles span{font-weight:600;font-size:14px}
+.rg-tiles strong{font-size:clamp(19px,1.55vw,25px);color:#066b62;display:block;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rg .rg-warning{color:#a84729}
+.rg .rg-bottom>div{display:flex;gap:4px;flex-wrap:wrap}
+.rg summary{cursor:pointer;font-size:14px;color:var(--soft);padding:5px 0}
+.rg .rg-nav{gap:5px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.rg .rg-nav button{padding:6px 10px}
+.rg .rg-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rg-panel+.rg-panel{padding-left:20px;border-left:1px solid var(--rule)}
+.rg .rg-panel h3{margin-bottom:10px}
+.rg .rg-blank{padding:1.4rem;color:var(--soft);text-align:center;grid-column:1/-1}
+.rg .rg-scroll{overflow:auto;margin-top:12px}
+.rg table{width:100%;margin:0;border-collapse:collapse;font-size:14px;line-height:1.5;table-layout:auto}
+.rg table :is(td,th){font-size:14px;padding:10px 9px;white-space:normal;text-align:right;vertical-align:middle;border:0;border-bottom:1px solid var(--rule);color:var(--ink);font-variant-numeric:tabular-nums;background:white}
+.rg table th:first-child{text-align:left}
+.rg table thead th{background:#eaf5f3;color:#31585b;font-weight:600;white-space:nowrap}
+.rg .rg-table table th:first-child{min-width:150px}
+.rg .rg-row-actions{justify-content:flex-end;gap:6px}
+.rg .rg-row-actions .rg-btn{padding:6px 9px;white-space:nowrap}
+.rg .rg-pos{color:var(--accent);display:inline-block;min-width:1.8rem}
+.rg .rg-page{justify-content:flex-end;font-size:14px;margin-top:12px}
+.rg .rg-plot{position:relative;height:255px}
+.rg .rg-plot canvas{width:100%!important;height:100%!important}
+.rg ul li,.rg .rg-step,.rg .rg-rate{display:flex;align-items:center;gap:9px;margin:0;padding:7px 0;border-bottom:1px solid #ecf0f3;font-size:14px;overflow-wrap:anywhere}
+.rg ul li span,.rg .rg-rate span,.rg .rg-step b{margin-left:auto;color:var(--soft);flex:none}
+.rg ul li b{background:#eaf7f2;color:#036d5c;border-radius:6px;min-width:69px;text-align:center;padding:2px 6px}
+.rg ul li b.rg-fall{color:#a44c23;background:#fff1e6}
+.rg .rg-rate i{width:11px;height:11px;border-radius:3px}
+.rg .rg-rate b{min-width:4em;text-align:right}
+.rg .rg-bar{margin:23px 0 10px;display:flex;height:24px;gap:2px;border-radius:5px;overflow:hidden}
+.rg .rg-line{height:5px;background:#0c9386;display:block;margin:6px 0 0 auto;border-radius:3px}
+.rg .rg-feature{font-size:20px;font-weight:700;color:#066b62}
+.rg .rg-panel>.rg-btn{margin-top:16px}
+.rg-modal textarea{width:100%;height:auto;line-height:1.7;resize:vertical;font-size:16px}
+.rg .rg-lead{padding:12px 0;border-bottom:1px solid var(--rule)}
+.rg-lead>div{flex:1;overflow-wrap:anywhere}
+.rg .rg-print h2,.rg .rg-print h3{margin:18px 0 8px}
+.rg .rg-print .rg-heading{border-bottom:2px solid var(--accent);padding-bottom:12px;color:var(--accent)}
+@media(max-width:1160px){
+ .rg .rg-panels{grid-template-columns:1fr}
+ .rg-panel+.rg-panel{border:0;padding:18px 0 0;border-top:1px solid var(--rule)}
+ .rg .rg-tools{margin-left:0}
+}
+@media(max-width:720px){
+ .rg.rg-card{padding:12px}
+ .rg .rg-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .rg-tiles>div{padding:9px}
+ .rg-tiles strong{font-size:18px}
+ .rg .rg-modes{width:100%}
+ .rg .rg-modes button{flex:1;padding:6px 3px;word-break:keep-all;overflow-wrap:anywhere}
+ .rg .rg-filter label,.rg .rg-hr label{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr)}
+ .rg .rg-filter label select,.rg .rg-hr label select{width:100%;max-width:none}
+ .rg .rg-nav{flex-wrap:nowrap;overflow-x:auto}
+ .rg .rg-nav .rg-btn{white-space:nowrap;flex:none}
+ .rg .rg-table :is(table,tbody){display:block}
+ .rg .rg-table thead{display:none}
+ .rg .rg-table tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 0;border-bottom:1px solid var(--rule)}
+ .rg .rg-table table :is(th,td){display:block;padding:0;border:none;text-align:left}
+ .rg .rg-table table th{flex:1 0 65%}
+ .rg .rg-table table td:nth-child(3),.rg .rg-table table td:nth-child(4){width:48%;color:var(--soft)}
+ .rg .rg-table table td[data-label]::before{content:attr(data-label) " ";display:block;font-size:13px}
+ .rg .rg-row-actions{justify-content:flex-start}
+ .rg .rg-row-actions .rg-btn{white-space:normal}
+}
+@media print{
+ @page{size:A4;margin:14mm}
+ body:has(dialog[open] .rg-print) :is(header,main,footer,.modalHd,.rg-page){display:none!important}
+ body:has(.rg-print),html:has(.rg-print){overflow:visible!important;height:auto!important}
+ body:has(dialog[open] .rg-print)>:not(dialog){display:none!important}
+ dialog[open]:has(.rg-print),dialog[open]:has(.rg-print) .modalContent{display:block!important;position:static!important;transform:none!important;height:auto!important;max-height:none!important;max-width:none!important;width:100%!important;overflow:visible!important;box-shadow:none!important;padding:0!important;border:0!important;margin:0!important}
+ dialog:has(.rg-print)::backdrop{background:transparent!important}
+ .rg .rg-print,.rg .rg-scroll{overflow:visible!important;print-color-adjust:exact}
+ .rg .rg-print table :is(td,th){padding:6px!important;font-size:10pt!important}
+ .rg .rg-print .rg-tiles{grid-template-columns:repeat(4,1fr)}
+ .rg .rg-print .rg-tiles strong{font-size:15pt}
+ .rg .rg-print .rg-tiles>div{padding:7px}
+}
