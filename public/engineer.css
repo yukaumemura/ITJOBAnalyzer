@@ -1382,3 +1382,42 @@ dialog.eg-month-picker{position:fixed;inset:auto;margin:0;padding:12px;width:min
  .eg-profile-actions .eg-btn{flex:1 1 auto}
  .eg-birth>button svg{padding-inline:10px}
 }
+
+/* 学歴・職務経歴の本人向けキャリア分析 */
+.eg-portrait{padding:19px 22px 14px;overflow-wrap:anywhere;border-color:#bbdcd7;background:linear-gradient(110deg,#f6fffc,#fff 68%)}
+.eg-portrait-head,.eg-portrait summary,.eg-portrait dt,.eg-portrait-tip{display:flex;align-items:center;gap:10px}
+.eg-portrait-head{flex-wrap:wrap;gap:10px 12px}
+.eg-portrait-head>span{display:grid;place-items:center;width:42px;height:42px;background:#d9f5ef;border-radius:11px;color:#08716a}
+.eg-portrait-head>div{flex:1 1 auto}
+.eg-portrait-head h2{line-height:1.4;color:#096d67}
+.eg-portrait-head small{display:block;font-size:.82rem}
+.eg-portrait-head .eg-btn{color:#086e67;border-color:#aed5d0;background:white}
+.eg-portrait-head .eg-btn[hidden]{display:none}
+.eg-portrait [data-portrait-result]{margin-top:12px}
+.eg-portrait [data-portrait-text] h3{font-size:clamp(1.06rem,1rem + .4cqw,1.26rem);line-height:1.55}
+.eg-portrait [data-portrait-text] p{margin-top:5px;color:#2f4b59;line-height:1.85;font-size:.98rem}
+.eg-portrait-tip{margin-top:13px;padding:11px 14px;background:#e9f7f4;border-radius:8px;align-items:baseline;font-size:.91rem;line-height:1.7}
+.eg-portrait-tip strong{color:#086c65;flex-shrink:0}
+.eg-portrait details{margin-top:10px;border-top:1px solid var(--border);padding-top:5px}
+.eg-portrait summary{cursor:pointer;color:#096e68;list-style:none;font-size:.9rem;min-height:36px;font-weight:600;width:fit-content}
+.eg-portrait summary::-webkit-details-marker{display:none}
+.eg-portrait summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.eg-portrait details[open] summary svg{transform:rotate(180deg)}
+.eg-portrait dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:7px 0 12px;gap:12px}
+.eg-portrait dl>div{border-left:3px solid #98d4c9;padding-left:12px}
+.eg-portrait dt{color:#11645f;gap:6px;flex-wrap:wrap;font-size:.9rem;font-weight:650}
+.eg-portrait dt span{color:var(--muted);font-size:.84rem;font-weight:500}
+.eg-portrait dd{margin:4px 0 0;font-size:.91rem}
+.eg-portrait details small{font-size:.83rem}
+@container employee (max-width:760px){
+ .eg-portrait dl{grid-template-columns:1fr}
+ .eg-portrait-tip{display:grid;gap:2px}
+}
+@container employee (max-width:510px){
+ .eg-portrait{padding:15px 14px 9px}
+ .eg-portrait-head{gap:8px}
+ .eg-portrait-head>span{width:36px;height:36px}
+ .eg-portrait-head .eg-btn{width:100%;min-height:42px;margin-top:3px}
+ .eg-portrait-tip{padding:10px 12px}
+ .eg-portrait summary{min-height:42px}
+}

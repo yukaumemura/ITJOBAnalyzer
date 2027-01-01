@@ -4,6 +4,7 @@ import {durationText,durationCell,openTravelClock,syncDuration,writeDuration} fr
 import {editFare,setEndpoint,fillFare,journeyKey,savedFlight} from './fare-form.js'
 import {bindStopTransfers,unchangedCopies,sheetPages,sheetEntry,setHomeOrigin,syncHomeOrigin,sheetHeader,sheetActionsHTML,bindTransportSheet,savedSlot,sheetKinds,displayColumns,journeyChoices,stopNameText,syncStopName} from './transport-sheet.js'
 import {openStopSearch,endpointValues} from './stop-search.js'
+import {portraitCard,bindPortrait} from './career-portrait.js'
 import {careerSkillTargets,orderedEnvironment} from './career-skills.js'
 import {bindHistoryMonths,graduationMaxYear,graduationParts} from './career-month.js'
 import {railChoices} from './calendar-rail.js'
@@ -637,6 +638,7 @@ function education(p){
    <tbody><tr>${statusKeys.map(key=>`<td>${statusField(key)}</td>`).join('')}</tr></tbody>
  </table>`
  return card('就業状況',status,'','eg-history-card')+
+   portraitCard({schools:schoolRows(p.education),trainingSchools:p.education.trainingSchools,careers:p.careers})+
    historyList('schools',schoolRows(p.education))+
    historyList('trainingSchools',p.education.trainingSchools||[],p.courses)+
    historyList('careers',p.careers)
@@ -941,7 +943,8 @@ function bindStreet(box){
  sync()
  return sync
 }
-function setupForm(form,tab,w,save,drafts,syncClaim){
+function setupForm(form,tab,w,save,drafts,syncClaim,toast){
+ const updatePortrait=tab==='education'?bindPortrait(form,toast):null
  const field=k=>form.elements.namedItem(k)
  const val=k=>field(k).value
  let postal
@@ -996,7 +999,8 @@ function setupForm(form,tab,w,save,drafts,syncClaim){
    if(tab==='skills')readSegments(form,'skills',true)
    if(tab==='education'){
      const schools=readSegments(form,'schools',true),careers=readSegments(form,'careers',true)
-     readSegments(form,'trainingSchools',true)
+     const trainingSchools=readSegments(form,'trainingSchools',true)
+     updatePortrait?.({schools,trainingSchools,careers})
      const auto=val('judge')!=='手動設定'
      field('employment').disabled=auto
      if(auto)field('employment').value=employed({...w.engineer,education:{judge:'自動判定',schools},careers},w.today)
@@ -1143,7 +1147,7 @@ export function bindEngineer({root,w,account,tab,plans,staff,field,nav,save,moda
  const p=w.engineer??w.salesVehicle??w.freelanceVehicle
  let claim
  const monthly=tab==='monthlyCommute'
- const dirty=view.matches('form')?setupForm(view,tab,w,save,drafts,()=>claim?.sync()):null
+ const dirty=view.matches('form')?setupForm(view,tab,w,save,drafts,()=>claim?.sync(),toast):null
  if(['vehicles','vehicleRegister','vehicleInbox','vehicleChecks'].includes(tab))bindOperations(view,w,field,editForm)
  if(tab==='vehicleChecks')return
  if(tab==='vehicleRegister'||tab==='vehicleInbox'){
